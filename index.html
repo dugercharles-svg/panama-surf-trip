@@ -53,7 +53,7 @@ h1 em{font-style:normal;color:var(--sun);display:block;font-size:.46em;letter-sp
 /* Navigation par sections */
 .nav{position:sticky;top:0;z-index:20;background:rgba(242,248,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .navin{display:flex;gap:8px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
-.navb{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800;font-size:14.5px;white-space:nowrap}
+.navb{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800;font-size:14.5px;white-space:nowrap}
 .navb span{font-family:var(--display);font-size:12px;width:22px;height:22px;border-radius:50%;background:var(--foam);display:grid;place-items:center}
 .navb i{font-style:normal;font-size:12px;background:var(--move-soft);color:var(--coral);border-radius:999px;padding:1px 8px}
 .navb[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -71,6 +71,19 @@ h1 em{font-style:normal;color:var(--sun);display:block;font-size:.46em;letter-sp
 .lnk{background:none;border:0;padding:0;font-weight:800;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-size:14px}
 .arr{background:var(--pac-soft);border-radius:14px;padding:11px 15px;display:flex;flex-direction:column;gap:2px}
 .arr .k{font-size:12px;font-weight:800;color:var(--wave);text-transform:uppercase;letter-spacing:.06em}
+
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:10px 0 20px}
+.vid{display:flex;flex-direction:column;gap:3px;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 8px 10px}
+.vid:hover{border-color:var(--coral)}
+.vid .th{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#0a3d5c,#0aa694)}
+.vid .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .th em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;background:#ff2a2a;color:#fff;width:44px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:14px}
+.vid small{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-top:4px}
+.vid b{font-size:14px;line-height:1.25}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;align-items:start}
+.lcol{display:flex;flex-direction:column;gap:10px}
+.lcol .grp{margin-top:0}
+.ytb{background:#ff2a2a!important}
 
 /* Corps */
 main{display:flex;flex-direction:column;gap:34px;padding:22px 0 56px}
@@ -238,7 +251,8 @@ ul.list .d{grid-column:1/-1;color:var(--muted);font-size:14.5px}
     <button type="button" class="navb" data-view="itineraire"><span>1</span>Itinéraire jour par jour</button>
     <button type="button" class="navb" data-view="logements"><span>2</span>Logements <i>51</i></button>
     <button type="button" class="navb" data-view="trajets"><span>3</span>Trajets à réserver <i>4</i></button>
-    <button type="button" class="navb" data-view="infos"><span>4</span>À savoir</button>
+    <button type="button" class="navb" data-view="surplace"><span>4</span>Restos, bars, activités <i>47</i></button>
+    <button type="button" class="navb" data-view="infos"><span>5</span>À savoir</button>
   </div>
 </nav>
 
@@ -334,6 +348,11 @@ ul.list .d{grid-column:1/-1;color:var(--muted);font-size:14.5px}
         <p class="alt">Sans avion : bateau puis bus de nuit Almirante → Panama City, une dizaine d'heures (non vérifié).</p>
       </article>
     </div>
+  </section>
+
+  <section class="in view" id="v-surplace" hidden>
+    <div class="sechead"><span>Sur place</span><h2>Où manger, où sortir, quoi faire, et les spots en vidéo</h2><p class="sub">Choisissez l'étape. Chaque carte ouvre l'adresse dans Maps ou la page de réservation, chaque vignette ouvre la vidéo YouTube du spot.</p></div>
+    <div id="local"></div>
   </section>
 
   <section class="in view" id="v-infos" hidden>
@@ -505,14 +524,14 @@ var D=[
  ["Mar",12,"venao","Shuttle vers Playa Venao","Départ 8 h, arrivée vers 13 h. Installation, puis première session en fin d'après-midi sur le beach break.",[0]],
  ["Mer",13,"venao","Playa Venao","Session du matin avec le vent offshore, pause aux heures chaudes, deuxième session avant le coucher du soleil."],
  ["Jeu",14,"venao","Journée à Cambutal","Environ 1 h de taxi. Pointes et reefs avec peu de monde, à surfer selon la marée. Retour à Venao le soir."],
- ["Ven",15,"venao","Venao ou Isla Iguana","Surf le matin. L'après-midi, sortie en bateau à Isla Iguana depuis Pedasí si la houle est petite. Venao s'anime le week-end."],
+ ["Ven",15,"venao","Venao ou Isla Iguana","Surf le matin. L'après-midi, sortie en bateau à Isla Iguana depuis Pedasí si la houle est petite. Le soir, soirée électro sur la plage au Selina."],
  ["Sam",16,"catalina","Transfert vers Santa Catalina","4 h à 5 h 30 de route par Chitré, Santiago et Soná. Session du soir à El Estero.",[1]],
  ["Dim",17,"catalina","La Punta","La vague phare du Pacifique panaméen, à surfer autour de la marée haute. El Estero pour ceux qui veulent plus facile."],
  ["Lun",18,"catalina","Isla Coiba ou Punta Brava","Journée bateau et snorkeling au parc national de Coiba (environ 1 h de traversée), ou surf à Punta Brava si la houle est là."],
  ["Mar",19,"bocas","La grande traversée","Environ 8 h : shuttle par la cordillère jusqu'à Almirante, puis bateau vers Bocas Town. Journée sans surf.",[2,3]],
  ["Mer",20,"bocas","Paunch et Carenero","Paunch le matin (reef, chaussons), puis water-taxi vers Isla Carenero pour la gauche de Carenero Point."],
  ["Jeu",21,"bocas","Bluff et Dumpers","Playa Bluff à 10 km de Bocas Town : shorebreak puissant, pour surfeurs confirmés. Dumpers juste avant, gauche sur reef."],
- ["Ven",22,"bocas","Isla Bastimentos","Bateau vers Bastimentos : Wizard Beach et Red Frog Beach, beach breaks accessibles. Silverbacks seulement pour un niveau expert."],
+ ["Ven",22,"bocas","Isla Bastimentos","Bateau vers Bastimentos : Wizard Beach et Red Frog Beach, beach breaks accessibles. Silverbacks seulement pour un niveau expert. C'est aussi le jour du Filthy Friday, la tournée festive des îles."],
  ["Sam",23,"bocas","Jour joker","Retournez sur le spot qui a le mieux marché selon la houle du jour. Soirée à Bocas Town."],
  ["Dim",24,"pc","Vol vers Panama City","Dernière session le matin, vol Air Panama l'après-midi (1 h), soirée à Casco Viejo.",[4]],
  ["Lun",25,"pc","Départ","Si le vol est le soir : écluses de Miraflores ou balade à Casco Viejo avant de filer à Tocumen."]
@@ -574,10 +593,109 @@ var F={
   links:[["Booking, 19 au 24 janv.",bk("Bocas del Toro, Panama","2027-01-19","2027-01-24")],["Airbnb, 19 au 24 janv.",ab("Bocas del Toro, Panama","2027-01-19","2027-01-24")]],
   next:["Dimanche 24","Vol Air Panama vers Panama City (Albrook)","1 h de vol, plusieurs départs par jour, le dernier vers 18 h 15. Comptez 130 à 240 $ selon la date de réservation."]}
 };
+function gm(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);}
+function yt(id){return "https://www.youtube.com/watch?v="+id;}
+var VID={
+ "Playa Venao":[["ZlZW2NX8gGE","Deux sessions à Playa Venao"],["PSgfR1_DQVA","Surf trip Venao et Santa Catalina"]],
+ "Cambutal":[["U57Nn3JckQ0","Cambutal Surf Trip"],["AHso_ZFLDyg","Surfology, guide surf du Panama : Cambutal"]],
+ "La Punta":[["QugMza1G11w","La Punta à marée haute"],["CYPiAnRgekg","Surfing « The Point », Santa Catalina"]],
+ "El Estero":[["VNzJ3JjTNt8","Surf à Playa El Estero (brut)"],["UoPmjQs4Pc8","El Estero vu du drone"]],
+ "Punta Brava":[["iknGjZDsbY8","Surf check à Punta Brava"]],
+ "Paunch":[["uiHv_0fn8hA","Journée de rêve à Paunch (2023)"],["JNHZEZhw-ks","Paunch : la marche sur le reef"]],
+ "Carenero Point":[["d1xa39qVzGs","Session de rêve à Isla Carenero"],["Gez_IpKOb8I","Carenero point break, session glassy"]],
+ "Dumpers":[["5RYLSjMJLgM","Inner Dumpers"]],
+ "Playa Bluff":[["mJtl2AJ80aM","Playa Bluff, gros jour"],["RQlmQ949grA","3 jours de tubes sur les beach breaks de Bocas"]],
+ "Wizard Beach":[["ttuVcMPG5S0","Wizard Beach en longboard, petite houle"]],
+ "Red Frog Beach":[["drFhbzS8JcE","Red Frog Beach, Bastimentos"]],
+ "Silverbacks":[["WI3FGQnxNcw","Silverbacks, plus grosse houle de l'année"],["EAbiUjFPp1M","Taking on Silverbacks"]]
+};
+var LOCAL={
+ venao:{note:"Venao est un hameau de plage : tout est à pied le long de la baie. Prévoyez des espèces, le distributeur le plus sûr est à Pedasí, à 30 min.",
+  extra:[["Bocas, guide surf complet","7e6TB4RQWqM"]],
+  eat:[
+   ["Pizza Gavilán","La pizzeria du Beach Break Surf Camp, sur la plage. Pizzas, mexicain, grill.",[["Maps",gm("Pizza Gavilan Playa Venao")]]],
+   ["Coleos Café","Juste à côté du Selina, cuisine simple, pratique après la session.",[["Maps",gm("Coleos Playa Venao")]]],
+   ["Restaurant d'El Sitio","La table de l'hôtel historique, face à la vague.",[["Maps",gm("El Sitio Playa Venao restaurant")]]],
+   ["La Barca (Eco Venao)","Bar-resto de plage où l'on mange pieds nus dans le sable. Eco Venao a aussi une table « de la ferme à l'assiette » et un café artisanal.",[["Maps",gm("La Barca Eco Venao")]]],
+   ["Wao Venao","Une placette de plage qui regroupe plusieurs restos et un bar, bon point de rendez-vous.",[["Maps",gm("Wao Venao Playa Venao")]]]],
+  bars:[
+   ["Selina Playa Venao","Les soirées électro sur la plage, le week-end. Votre vendredi 15 tombe bien.",[["Maps",gm("Selina Playa Venao")]]],
+   ["Bar d'El Sitio","Bar de plage au coucher du soleil, musique techno le soir d'après les avis.",[["Maps",gm("El Sitio Playa Venao")]]],
+   ["La Barca","Le bar de plage d'Eco Venao, on y danse pieds nus.",[["Maps",gm("La Barca Eco Venao")]]],
+   ["Wao Venao","Beach bar et activités, facile pour rencontrer du monde.",[["Maps",gm("Wao Venao Playa Venao")]]]],
+  todo:[
+   ["Isla Iguana","Journée bateau depuis Pedasí : plage blanche, snorkeling sur le plus grand récif corallien de la péninsule. Environ 6 h, dès 104 $.",[["Réserver","https://amf.rezdy.com/index?lang=es"],["Tours du Beach Break","https://bbsc.webflow.com/playa-venao-tours"]]],
+   ["Cascade El Zumbón","Près de Tonosí : baignade en eau profonde et sauts de falaise. Environ 4 h, dès 50 $.",[["Réserver","https://amf.rezdy.com/index?lang=es"]]],
+   ["Tyrolienne de Venao","Parcours de tyroliennes proposé par le même opérateur.",[["Réserver","https://amf.rezdy.com/index?lang=es"]]],
+   ["Balade à cheval sur la plage","Départs à cinq minutes à pied du Beach Break, au coucher du soleil de préférence.",[["Maps",gm("horseback riding Playa Venao")]]],
+   ["Sentier de la cascade d'Eco Venao","Petite rando dans la réserve jusqu'à une cascade et un point de vue.",[["Maps",gm("Eco Venao")]]],
+   ["Cambutal","La sortie surf de la semaine, à 1 h de route.",[["Maps",gm("Playa Cambutal Panama")]]]],
+  guides:[["Guide complet de Venao (Vista Cañas)","https://vistacanas.com/?p=607"],["Guide PTY Life","https://pty.life/?p=15412"]]},
+ catalina:{note:"Santa Catalina se couche tôt : trois ou quatre bars en plein air le long de la rue principale, et une bière Balboa autour de 2 $.",
+  eat:[
+   ["Pizzeria Jammin'","L'institution du village : pizzas fines au four de pierre sous un rancho ouvert. C'est aussi là que la soirée se passe.",[["Maps",gm("Pizzeria Jammin Santa Catalina Panama")]]],
+   ["Tiki Lodge Bar & Restaurant","Pizzas au feu de bois, en terrasse derrière l'hôtel Vista Coiba. 4,4 sur Google.",[["Maps",gm("Tiki Lodge Santa Catalina Panama")]]],
+   ["Pescao","Poisson et fruits de mer, l'une des tables les plus citées du village.",[["Maps",gm("Pescao Restaurant Santa Catalina Panama")]]],
+   ["Los Pibes","Grillades argentines et burgers, Calle Los Pibes.",[["Maps",gm("Restaurante Los Pibes Santa Catalina Panama")]]],
+   ["Café Panachocolat","Café, petits-déjeuners et pâtisseries.",[["Maps",gm("Cafe Panachocolat Santa Catalina Panama")]]],
+   ["Mama Inés","Le restaurant familial de l'hôtel, face à la plage côté El Estero.",[["Maps",gm("Restaurante Mama Ines Santa Catalina Panama")]]]],
+  bars:[
+   ["Beyond Waves Bar","Le bar à cocktails du village, à pied des deux plages. Les avis en font le meilleur bar de Santa Catalina.",[["Maps",gm("Beyond Waves Bar Santa Catalina Panama")]]],
+   ["Jammin'","Pizzeria le soir, bar ensuite : le point de ralliement.",[["Maps",gm("Pizzeria Jammin Santa Catalina Panama")]]],
+   ["La Chamba Surf House","Animations du mercredi au samedi, ambiance auberge.",[["Maps",gm("La Chamba Surf House Santa Catalina")]]],
+   ["Bar de l'Oasis Surf Camp","Une bière les pieds dans le sable à El Estero, au coucher du soleil.",[["Maps",gm("Oasis Surf Camp Santa Catalina Panama")]]]],
+  todo:[
+   ["Parc national de Coiba, snorkeling","La sortie à ne pas manquer : trois îles dans la journée, départ 8 h de la plage du village. 60 $ + 20 $ d'entrée au parc.",[["Réserver (Panalive)","https://www.wetravel.com/trips/1-day-coiba-snorkeling-tour-panalive-tours-coiba-83216842"],["Autre tour (Expedia)","https://www.expedia.co.uk/things-to-do/from-santa-catalina-coiba-national-park-boat-trip.a52245859.activity-details"]]],
+   ["Plongée à Coiba","Pour les plongeurs certifiés, journée avec Scuba Coiba, 140 $.",[["Réserver","https://www.wetravel.com/i/69ca791f4d299c96425bff52"]]],
+   ["Kayak ou paddle vers Isla Santa Catalina","L'îlot de sable blanc en face du village, accessible à la rame.",[["Maps",gm("Isla Santa Catalina Panama")]]],
+   ["Isla Cébaco","À 20 minutes de bateau, plages désertes.",[["Maps",gm("Isla Cebaco Panama")]]],
+   ["Cours de surf et location","Cours autour de 35 $ et planches dès 10 $ à El Estero.",[["Maps",gm("surf school Playa Estero Santa Catalina Panama")]]]],
+  guides:[["8 choses à faire (Gecko Routes)","https://www.geckoroutes.com/panama/things-to-do-in-santa-catalina-panama/"],["Où manger à Santa Catalina","https://santacatalinarentals.squarespace.com/wheretoeatindex"]]},
+ bocas:{note:"Bocas est l'étape festive du voyage. On passe d'île en île en water-taxi, y compris le soir.",
+  eat:[
+   ["El Último Refugio","Fruits de mer en bord d'eau à Bocas Town, la table la plus citée.",[["Maps",gm("El Ultimo Refugio Bocas del Toro")]]],
+   ["The Blue Coconut","Bar-resto sur pilotis au milieu de l'eau, on y va en bateau et on se baigne entre deux plats.",[["Maps",gm("Blue Coconut Bocas del Toro")]]],
+   ["Bibi's on the Beach","Sur Isla Carenero, à côté du spot : poisson, ceviche, vue sur la vague. 4,4 sur Google (1 255 avis).",[["Maps",gm("Bibi's on the Beach Carenero")]]],
+   ["Om Café","Cuisine indienne à l'étage d'une boutique, pour changer du poisson.",[["Maps",gm("Om Cafe Bocas del Toro")]]],
+   ["Bocas Brewery","Bières artisanales, burgers, concerts certains soirs.",[["Maps",gm("Bocas Brewery Bocas del Toro")]]],
+   ["Pier 19","Restaurant sur l'eau dans l'hôtel Divers Paradise.",[["Maps",gm("Pier 19 Restaurant Bocas del Toro")]]]],
+  bars:[
+   ["Filthy Friday","La fête de Bocas : tournée de trois îles en bateau, chaque vendredi de 11 h 30 à 21 h environ. Le vendredi 22 janvier tombe pendant votre séjour. À réserver avant, ça affiche complet en haute saison.",[["Guide et infos","https://lorenzigo.com/best-nightlife-bocas-del-toro/"],["Maps",gm("Filthy Friday Bocas del Toro")]]],
+   ["Barco Hundido","La boîte à ciel ouvert de Bocas Town, reggaeton et dancehall. 4,3 sur Google (1 012 avis).",[["Instagram","https://instagram.com/barcohundido_bocas"],["Maps",gm("Barco Hundido Bocas del Toro")]]],
+   ["Aqua Lounge","Sur Isla Carenero, un ponton-bar au-dessus de l'eau avec plongeoirs, toujours du monde.",[["Maps",gm("Aqua Lounge Bocas del Toro")]]],
+   ["Klika (ex-Selina)","Bar et boîte de nuit sur l'eau au centre de Bocas Town.",[["Maps",gm("Klika Bocas del Toro")]]],
+   ["Bookstore Bar","Mi-librairie mi-bar, la meilleure adresse pour la musique live.",[["Maps",gm("Bookstore Bar Bocas del Toro")]]],
+   ["Skully's House","Bar de plage près de Paunch, animations tous les soirs.",[["Maps",gm("Skully's House Bocas del Toro")]]]],
+  todo:[
+   ["Tour de bioluminescence","Sortie de nuit en bateau et baignade dans le plancton lumineux. Départ 19 h 30, 2 h, environ 49 $.",[["Réserver","https://www.orbitz.com/things-to-do/bioluminescence-tour-bocas-del-toro.a51680780.activity-details"]]],
+   ["Cayos Zapatilla","La journée île déserte : bateau, snorkeling, deux à trois heures sur l'île.",[["Réserver (Pangea)","https://pangeabocas.rezdy.com/index"]]],
+   ["Starfish Beach et Isla Pájaros","Plage aux étoiles de mer à l'autre bout d'Isla Colón, souvent combinée avec l'île aux oiseaux et Boca del Drago.",[["Réserver (Pangea)","https://pangeabocas.rezdy.com/index"],["Maps",gm("Playa Estrella Bocas del Toro")]]],
+   ["Grotte de La Gruta","Petite grotte aux chauves-souris au milieu d'Isla Colón, à faire à vélo.",[["Maps",gm("La Gruta Bocas del Toro")]]],
+   ["Red Frog Beach","Plage et sentier dans la jungle de Bastimentos pour voir les grenouilles rouges, à combiner avec le surf.",[["Maps",gm("Red Frog Beach Bastimentos")]]]],
+  guides:[["Guide des soirées à Bocas","https://lorenzigo.com/best-nightlife-bocas-del-toro/"],["Restos et bars (The Bocas Breeze)","https://thebocasbreeze.com/businesses/restaurants/"],["Guide surf de Bocas en vidéo","https://www.youtube.com/watch?v=7e6TB4RQWqM"]]}
+};
+var LORDER=["venao","catalina","bocas"],localStage="venao",localEl=document.getElementById("local");
+function lcount(k){var l=LOCAL[k];return l.eat.length+l.bars.length+l.todo.length;}
+function vidsFor(k){var out=[];F[k].spots.forEach(function(s){(VID[s[0]]||[]).forEach(function(v){out.push([s[0],v[0],v[1]]);});});return out;}
+function lcol(title,cls,items){var h="<div class=\"lcol "+cls+"\"><div class=\"grp "+cls+"\"><span>"+title+"</span><i>"+items.length+"</i></div>";
+  items.forEach(function(x){h+="<article class=\"card "+cls+"\"><b>"+x[0]+"</b><p>"+x[1]+"</p><div class=\"go\">"+x[2].map(function(l){return "<a href=\""+l[1]+"\" target=\"_blank\" rel=\"noopener\">"+(l[0]==="Maps"?"Voir sur Maps":l[0])+" ↗</a>";}).join("")+"</div></article>";});
+  return h+"</div>";}
+function renderLocal(){
+  var k=localStage,l=LOCAL[k],v=vidsFor(k);
+  var h="<div class=\"staybar\"><div class=\"tabs\" role=\"tablist\">";
+  LORDER.forEach(function(x){h+="<button type=\"button\" class=\"tab\" role=\"tab\" data-k=\""+x+"\" aria-selected=\""+(x===k)+"\" style=\"--c:"+COL[S[x].coast][0]+"\">"+S[x].name+" · "+lcount(x)+"</button>";});
+  h+="</div><span class=\"when\" style=\"font-weight:700;color:var(--muted)\">"+F[k].when+"</span></div><p class=\"sub\" style=\"margin:10px 0 14px\">"+l.note+"</p>";
+  h+="<h3>Les spots en vidéo · "+v.length+"</h3><div class=\"vids\">";
+  v.forEach(function(x){h+="<a class=\"vid\" href=\""+yt(x[1])+"\" target=\"_blank\" rel=\"noopener\"><span class=\"th\"><img src=\"https://i.ytimg.com/vi/"+x[1]+"/mqdefault.jpg\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\"><em>▶</em></span><small>"+x[0]+"</small><b>"+x[2]+"</b></a>";});
+  h+="</div><div class=\"lgrid\">"+lcol("Restaurants","g0",l.eat)+lcol("Bars et soirées","g2",l.bars)+lcol("Activités","g3",l.todo)+"</div>";
+  h+="<div class=\"sec\" style=\"margin-top:16px\"><h3>Pour aller plus loin</h3><div class=\"links\">"+l.guides.map(function(g){return "<a href=\""+g[1]+"\" target=\"_blank\" rel=\"noopener\">"+g[0]+" ↗</a>";}).join("")+"</div></div>";
+  localEl.innerHTML=h;
+  localEl.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){localStage=b.getAttribute("data-k");renderLocal();});});
+}
 var CATS=["Surf camps et surf houses","Auberges","Airbnb","Hôtels et B&B"],CATSHORT=["Surf camps","Auberges","Airbnb","Hôtels"];
 var NEXT={pc:"https://12go.asia/en/travel/panama-city/playa-venao-transfer",venao:"https://www.bookaway.com/routes/panama/playa-venao-to-santa-catalina",catalina:"https://shuttleinpanama.rezdy.com/595019/santa-catalina-to-bocas-del-toro",bocas:"https://www.flightconnections.com/flights-from-boc-to-pac"};
 var ARR={pc:"Vol Paris → Panama City (Tocumen), puis taxi ou Uber vers Casco Viejo.",venao:"Mardi 12 : shuttle depuis Panama City, départ 8 h, ≈ 5 h, ≈ 60 $ par personne.",catalina:"Samedi 16 : shuttle depuis Playa Venao, 4 h à 5 h 30, ≈ 45 $ par personne.",bocas:"Mardi 19 : shuttle + bateau depuis Santa Catalina, ≈ 8 h, dès 70 $ par personne."};
-var ORDER=["pc","venao","catalina","bocas"],VIEWS=["itineraire","logements","trajets","infos"];
+var ORDER=["pc","venao","catalina","bocas"],VIEWS=["itineraire","logements","trajets","surplace","infos"];
 var panel=document.getElementById("panel"),staysEl=document.getElementById("stays"),stayStage="venao",stayCat=-1;
 function count(k){return F[k].stays.reduce(function(a,g){return a+g[1].length;},0);}
 function show(v,scroll){
@@ -596,9 +714,10 @@ function renderPanel(k,dayIdx){
   h+="</div><div class=\"phead\"><span class=\"tag\">"+(s.coast==="pac"?"Côte Pacifique":s.coast==="car"?"Côte Caraïbe":"Arrivée et départ")+"</span><h2>"+s.name+"</h2><span class=\"when\">"+f.when+"</span><p>"+f.intro+"</p></div>";
   h+="<div class=\"arr\"><span class=\"k\">Pour y arriver</span><span>"+(k==="pc"&&dayIdx>=13?"Dimanche 24 : vol Air Panama depuis Bocas del Toro, 1 h, 130 à 240 $ par personne.":ARR[k])+"</span></div>";
   h+="<div class=\"sec\"><h3>"+f.spotsTitle+"</h3><ul class=\"list\">";
-  f.spots.forEach(function(x){var p=x[1]?x[1].split(":"):null;h+="<li><span class=\"n\">"+x[0]+"</span>"+(p?"<span class=\"pill "+p[0]+"\">"+p[1]+"</span>":"<span></span>")+"<span class=\"d\">"+x[2]+"</span></li>";});
+  f.spots.forEach(function(x){var p=x[1]?x[1].split(":"):null;h+="<li><span class=\"n\">"+x[0]+"</span>"+(p?"<span class=\"pill "+p[0]+"\">"+p[1]+"</span>":"<span></span>")+"<span class=\"d\">"+x[2]+"</span>"+(VID[x[0]]?"<span class=\"go\"><a class=\"ytb\" href=\""+yt(VID[x[0]][0][0])+"\" target=\"_blank\" rel=\"noopener\">▶ Voir le spot en vidéo</a></span>":"")+"</li>";});
   h+="</ul></div>";
   h+="<button type=\"button\" class=\"cta wide\" style=\"background:var(--c)\" data-open=\"logements\">Voir les "+count(k)+" logements à "+s.name+" →</button>";
+  if(LOCAL[k])h+="<button type=\"button\" class=\"cta wide\" style=\"background:var(--ink);margin-top:-8px\" data-open=\"surplace\">Restos, bars, soirées et activités ("+lcount(k)+") →</button>";
   var nx=f.next,last=k==="pc"&&dayIdx>=13;if(last)nx=["Lundi 25","Vol retour depuis Tocumen","Prévoyez 45 min de trajet depuis Casco Viejo, plus aux heures de pointe."];
   h+="<div class=\"next\"><span class=\"k\">Trajet suivant · "+nx[0]+"</span><span class=\"t\">"+nx[1]+"</span><span class=\"x\">"+nx[2]+"</span>"+(last?"":"<a class=\"cta\" href=\""+NEXT[k]+"\" target=\"_blank\" rel=\"noopener\">Réserver ce trajet ↗</a><button type=\"button\" class=\"lnk\" data-open=\"trajets\">Comparer les options des 4 trajets</button>")+"</div>";
   panel.innerHTML=h;
@@ -606,6 +725,8 @@ function renderPanel(k,dayIdx){
   panel.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-open"),true);});});
   if(stayStage!==k){stayStage=k;stayCat=-1;}
   renderStays();
+  if(LOCAL[k])localStage=k;
+  renderLocal();
 }
 function renderStays(){
   var k=stayStage,f=F[k],c=COL[S[k].coast];
