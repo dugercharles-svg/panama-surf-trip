@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surf trip Panama janvier 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Un seul univers visuel : ouverture de nuit sur l'océan avec le globe, puis le carnet de route sur fond d'écume. */
+:root{
+  --abyss:#04202f; --deep:#0a3d5c; --foam:#f2f8f6; --surface:#ffffff; --ink:#0c2530; --muted:#4f6a73; --line:#d3e3e0;
+  --sun:#ffb627; --coral:#ff5a3c; --lagoon:#0aa694; --wave:#2356d8; --palm:#2e9a55; --plum:#7a4fb5;
+  --pac:var(--wave); --car:var(--lagoon); --city:var(--plum); --move:var(--coral);
+  --pac-soft:#e3ebff; --car-soft:#d9f5f0; --city-soft:#eee6fa; --move-soft:#ffe9e2;
+  --display:"Dela Gothic One","Arial Black",Impact,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--foam);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.5}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* Ouverture */
+.hero{background:radial-gradient(120% 90% at 78% 30%,#12607a 0,#0a3d5c 38%,#04202f 78%);color:#eaf6f7;padding:26px 0 0;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--sun)}
+.eyebrow i{width:34px;height:2px;background:var(--sun);display:block}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7.2vw,92px);line-height:.95;letter-spacing:-.01em;margin:14px 0 12px}
+h1 em{font-style:normal;color:var(--sun);display:block;font-size:.46em;letter-spacing:.02em;margin-top:10px}
+.lede{max-width:52ch;color:#c5dfe3;font-size:17px}
+.crew{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 6px;padding:0;list-style:none}
+.crew li{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.crew img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid var(--r);box-shadow:0 6px 18px rgba(0,0,0,.35);display:block;background:#123}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fact{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-weight:600;font-size:13.5px;background:rgba(255,255,255,.06)}
+.fact b{color:var(--sun);font-variant-numeric:tabular-nums}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pillbtn{background:var(--sun);color:#1b1300;border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block}
+.pillbtn.ghost{background:transparent;color:#eaf6f7;border:1.5px solid rgba(255,255,255,.45)}
+.pillbtn:hover{filter:brightness(1.08)}
+.globebox{position:relative;max-width:540px;width:100%;justify-self:center}
+#globe{display:block;width:100%;aspect-ratio:1/1}
+.globebar{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}
+.swell{display:block;width:100%;height:46px;margin-top:18px}
+
+/* Navigation par sections */
+.nav{position:sticky;top:0;z-index:20;background:rgba(242,248,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navin{display:flex;gap:8px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+.navb{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800;font-size:14.5px;white-space:nowrap}
+.navb span{font-family:var(--display);font-size:12px;width:22px;height:22px;border-radius:50%;background:var(--foam);display:grid;place-items:center}
+.navb i{font-style:normal;font-size:12px;background:var(--move-soft);color:var(--coral);border-radius:999px;padding:1px 8px}
+.navb[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.navb[aria-current="true"] span{background:var(--sun);color:#1b1300}
+.navb[aria-current="true"] i{background:rgba(255,255,255,.2);color:#fff}
+.view{width:100%}
+.view[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{border:2px solid var(--g,var(--ink));color:var(--g,var(--ink));background:#fff;border-radius:999px;padding:6px 13px;font-weight:800;font-size:13.5px}
+.chip[aria-pressed="true"]{background:var(--g,var(--ink));color:#fff}
+.staybar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+#stays .cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:10px}
+#stays .card small{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.wide{align-self:stretch;text-align:center;border:0}
+.lnk{background:none;border:0;padding:0;font-weight:800;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-size:14px}
+.arr{background:var(--pac-soft);border-radius:14px;padding:11px 15px;display:flex;flex-direction:column;gap:2px}
+.arr .k{font-size:12px;font-weight:800;color:var(--wave);text-transform:uppercase;letter-spacing:.06em}
+
+/* Corps */
+main{display:flex;flex-direction:column;gap:34px;padding:22px 0 56px}
+.sechead{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.sechead span{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--coral)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3.4vw,38px);line-height:1.05}
+h3{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sub{color:var(--muted);max-width:70ch}
+.season{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:18px}
+.coast{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.coast small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px;opacity:.9}
+.coast strong{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.15}
+.coast span{font-size:14.5px;opacity:.95}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--s);color:var(--c);width:max-content}
+
+.main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.mapcol{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px}
+.mapbox{border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(6,54,95,.22);background:#1c7fb0}
+svg#map{display:block;width:100%;height:auto}
+.shoal{fill:none;stroke:#c6fff3;stroke-width:16;opacity:.5;filter:url(#b6);stroke-linejoin:round}
+.land{fill:url(#landg);stroke:#1c6a3a;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ridge{fill:none;stroke:#1f5c33;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;opacity:.55;filter:url(#b6)}
+.crest{fill:none;stroke:#f3ffd2;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.55;vector-effect:non-scaling-stroke;stroke-dasharray:1 5}
+.peak path{fill:#f6f2e4;stroke:#1f5c33;stroke-width:1.2}
+.peak text{font-family:var(--body);font-size:10.5px;font-weight:700;fill:#103a22;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:3px}
+.leg{fill:none;stroke:#ff4a2c;stroke-width:3.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.3;transition:opacity .4s}
+.leg.done{opacity:1}
+.leg.air{stroke-dasharray:7 7;stroke:#ffe14d}
+.leg.boat{stroke-dasharray:2 6;stroke:#fff}
+.ocean{font-family:var(--body);font-size:11px;font-weight:800;letter-spacing:.24em;fill:#fff;opacity:.8;transition:opacity .3s}
+svg[data-view]:not([data-view="all"]) .ocean{opacity:0}
+.hub{cursor:pointer}
+.hub circle{stroke:#fff;stroke-width:3}
+.hub.on circle{stroke:var(--sun);stroke-width:4}
+.hub text,.spot text{font-family:var(--body);font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.hub text{font-size:13.5px}
+.spot{opacity:0;transition:opacity .35s;pointer-events:none}
+.spot text{font-size:11.5px;font-weight:700}
+.spot circle{stroke:#fff;stroke-width:1.5}
+svg[data-view="venao"] .spot[data-s="venao"],svg[data-view="catalina"] .spot[data-s="catalina"],svg[data-view="bocas"] .spot[data-s="bocas"],svg[data-view="pc"] .spot[data-s="pc"]{opacity:1}
+#trav circle{fill:var(--sun);stroke:#fff;stroke-width:3}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px}
+.btn.alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;border-top:3px solid #ff4a2c;vertical-align:middle;margin-right:6px}
+.legend i.b{border-top:3px dotted #7aa}.legend i.a{border-top:3px dashed #d9b400}
+.days{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.day{background:var(--s);border:2px solid transparent;border-radius:10px;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1}
+.day small{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.day b{font-size:15.5px;font-variant-numeric:tabular-nums;color:var(--c)}
+.day .mv{width:6px;height:6px;border-radius:50%;background:var(--coral);visibility:hidden}
+.day.t .mv{visibility:visible}
+.day[aria-pressed="true"]{background:var(--c);border-color:var(--c)}
+.day[aria-pressed="true"] b,.day[aria-pressed="true"] small{color:#fff}
+.daynote{background:var(--surface);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-height:88px;box-shadow:0 4px 14px rgba(12,37,48,.06)}
+.daynote .k{font-size:12.5px;font-weight:800;color:var(--c)}
+.daynote .t{font-family:var(--display);font-size:18px;line-height:1.15}
+.daynote .x{color:var(--muted);font-size:14.5px}
+
+.panel{background:var(--surface);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:18px;border-top:8px solid var(--c);box-shadow:0 14px 34px rgba(12,37,48,.08)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px}
+.tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.phead{display:flex;flex-direction:column;gap:6px}
+.phead h2{font-size:30px}
+.phead .when{color:var(--muted);font-weight:700;font-size:14px}
+.sec{display:flex;flex-direction:column;gap:10px}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ul.list li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0;padding-top:2px}
+ul.list .n{font-weight:800}
+ul.list .d{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;align-self:start}
+.pill.l1{background:var(--car-soft);color:#067a6c}
+.pill.l2{background:var(--pac-soft);color:var(--wave)}
+.pill.l3{background:#fff1cf;color:#8a5a00}
+.pill.l4{background:var(--ink);color:#fff}
+.grp{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:7px 12px;border-radius:10px;color:#fff;font-weight:800;font-size:13.5px;background:var(--g)}
+.grp i{font-style:normal;background:rgba(255,255,255,.25);border-radius:999px;padding:0 9px;font-variant-numeric:tabular-nums}
+.g0{--g:var(--coral)}.g1{--g:var(--wave)}.g2{--g:var(--plum)}.g3{--g:var(--palm)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{border:1.5px solid var(--line);border-top:5px solid var(--g);border-radius:12px;padding:11px 12px 12px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.card b{font-size:15px;line-height:1.25}
+.card p{color:var(--muted);font-size:13.8px;flex:1}
+.go{display:flex;flex-wrap:wrap;gap:6px}
+.go a,.links a,.cta{font-size:12.8px;font-weight:800;text-decoration:none;border-radius:999px;padding:6px 11px;background:var(--g,var(--ink));color:#fff;display:inline-block}
+.go a:hover,.links a:hover,.cta:hover{filter:brightness(1.12)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{background:var(--surface);color:var(--ink);border:1.5px solid var(--ink)}
+.next{background:var(--move-soft);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.next .k{font-size:12px;font-weight:800;color:var(--coral);text-transform:uppercase;letter-spacing:.06em}
+.next .t{font-weight:800;font-size:16px}
+.next .x{font-size:14.5px}
+.cta{background:var(--coral);margin-top:6px;font-size:13.5px;padding:8px 14px}
+
+/* Trajets */
+.legs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.legcard{background:var(--surface);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 26px rgba(12,37,48,.08);position:relative;overflow:hidden}
+.legcard::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,var(--a),var(--b))}
+.legcard .n{font-family:var(--display);font-size:13px;color:var(--muted);letter-spacing:.04em}
+.legcard h3{font-family:var(--display);font-weight:400;text-transform:none;letter-spacing:0;font-size:19px;color:var(--ink);line-height:1.15}
+.legcard .how{font-size:14.5px;color:var(--muted)}
+.nums{display:flex;gap:16px}
+.nums div{display:flex;flex-direction:column}
+.nums b{font-family:var(--display);font-weight:400;font-size:21px;font-variant-numeric:tabular-nums}
+.nums small{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.legcard .alt{font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.legcard .go a{background:var(--ink)}
+.legcard .go a:first-child{background:var(--coral)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.block{background:var(--surface);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 26px rgba(12,37,48,.06)}
+.block h2{font-size:24px}
+.checks{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;max-width:68ch}
+.src{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+@media (max-width:920px){
+  .hero .in,.main{grid-template-columns:1fr}
+  .mapcol{position:static}
+  .days{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .globebox{max-width:420px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <div>
+      <span class="eyebrow"><i></i>11 → 25 janvier 2027 · Paris → Panama City</span>
+      <h1>Panama<em>deux océans, quatre planches</em></h1>
+      <p class="lede">Sept nuits sur le Pacifique, cinq dans les Caraïbes, une nuit à Panama City à chaque bout. Tout se réserve depuis cette page : logements, shuttles, bateau et vol intérieur.</p>
+      <ul class="crew">
+        <li><img src="crew-charles.jpg" alt="Charles" style="--r:var(--sun)" width="74" height="74">Charles</li>
+        <li><img src="crew-guillaume.jpg" alt="Guillaume" style="--r:var(--coral)" width="74" height="74">Guillaume</li>
+        <li><img src="crew-gregoire.jpg" alt="Grégoire" style="--r:var(--lagoon)" width="74" height="74">Grégoire</li>
+        <li><img src="crew-jean.jpg" alt="Jean" style="--r:#6f9bff" width="74" height="74">Jean</li>
+      </ul>
+      <div class="facts">
+        <span class="fact"><b>15</b> jours</span>
+        <span class="fact"><b>4</b> étapes</span>
+        <span class="fact"><b>12</b> spots</span>
+        <span class="fact"><b>51</b> logements repérés</span>
+        <span class="fact">trajets ≈ <b>305 à 415 $</b> / pers.</span>
+      </div>
+      <div class="jump">
+        <button class="pillbtn" type="button" data-view="itineraire">Voir l'itinéraire</button>
+        <button class="pillbtn ghost" type="button" data-view="logements">Choisir les logements</button>
+        <button class="pillbtn ghost" type="button" data-view="trajets">Réserver les trajets</button>
+      </div>
+    </div>
+    <div class="globebox">
+      <canvas id="globe" aria-label="Globe animé : vol de Paris à Panama City puis zoom sur les quatre étapes" role="img"></canvas>
+      <div class="globebar">
+        <button class="pillbtn" type="button" id="replay">▶ Rejouer le vol</button>
+        <button class="pillbtn ghost" type="button" id="planet">Voir la planète</button>
+      </div>
+    </div>
+  </div>
+  <svg class="swell" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 C150 2 300 46 450 24 S750 4 900 24 1100 44 1200 20 V46 H0Z" fill="#0aa694" opacity=".55"/><path d="M0 34 C180 12 320 50 520 30 S820 14 980 32 1120 46 1200 30 V46 H0Z" fill="#f2f8f6"/></svg>
+</header>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="in navin">
+    <button type="button" class="navb" data-view="itineraire"><span>1</span>Itinéraire jour par jour</button>
+    <button type="button" class="navb" data-view="logements"><span>2</span>Logements <i>51</i></button>
+    <button type="button" class="navb" data-view="trajets"><span>3</span>Trajets à réserver <i>4</i></button>
+    <button type="button" class="navb" data-view="infos"><span>4</span>À savoir</button>
+  </div>
+</nav>
+
+<main>
+  <section class="in view" id="v-itineraire">
+    <div class="sechead"><span>Itinéraire</span><h2>Le Pacifique d'abord, les Caraïbes pour finir</h2><p class="sub">Cliquez sur un jour ou une étape : la carte zoome et la fiche à droite donne les spots, le trajet à réserver et les logements.</p></div>
+    <div class="main">
+      <div class="mapcol">
+        <div class="mapbox">
+          <svg id="map" viewBox="0 0 992 456" data-view="all" role="img" aria-label="Carte du Panama avec l'itinéraire">
+            <defs>
+              <radialGradient id="sea" cx="45%" cy="40%" r="80%"><stop offset="0" stop-color="#6fd3e6"/><stop offset=".55" stop-color="#2a9fd0"/><stop offset="1" stop-color="#15699f"/></radialGradient>
+              <linearGradient id="landg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5dc7b"/><stop offset="1" stop-color="#4fae5f"/></linearGradient>
+              <filter id="b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <rect x="-400" y="-300" width="1800" height="1100" fill="url(#sea)"/>
+            <g id="g-land"></g>
+            <text class="ocean" x="430" y="52">MER DES CARAÏBES</text>
+            <text class="ocean" x="560" y="410">OCÉAN PACIFIQUE</text>
+            <g id="g-legs"></g>
+            <g id="g-spots"></g>
+            <g id="g-hubs"></g>
+            <g id="trav" style="display:none"><circle r="7"></circle></g>
+          </svg>
+        </div>
+        <div class="mapbar">
+          <button class="btn" id="play" type="button">▶ Lancer le trajet</button>
+          <button class="btn alt" id="all" type="button">Vue d'ensemble</button>
+          <span class="legend"><span><i></i>Route</span><span><i class="b"></i>Bateau</span><span><i class="a"></i>Vol</span><span>Carte schématique</span></span>
+        </div>
+        <div class="days" id="days"></div>
+        <div class="daynote" id="daynote" aria-live="polite"></div>
+      </div>
+      <section class="panel" id="panel" aria-live="polite"></section>
+    </div>
+  </section>
+
+  <section class="in view" id="v-logements" hidden>
+    <div class="sechead"><span>Logements</span><h2>51 adresses, les surf camps en premier</h2><p class="sub">Choisissez l'étape, filtrez par type, puis cliquez sur le bouton d'une carte pour ouvrir la fiche de réservation.</p></div>
+    <div id="stays"></div>
+  </section>
+
+  <section class="in view" id="v-trajets" hidden>
+    <div class="sechead"><span>Les trajets</span><h2>Quatre réservations et vous êtes partis</h2>
+      <p class="sub">Aucun train utile sur ce parcours. Le plus simple : trois shuttles partagés, porte à porte, puis un vol intérieur pour revenir de Bocas. Le premier bouton de chaque carte est celui que je prendrais.</p></div>
+    <div class="legs">
+      <article class="legcard" style="--a:#7a4fb5;--b:#2356d8">
+        <span class="n">TRAJET 1 · MARDI 12 JANVIER</span>
+        <h3>Panama City → Playa Venao</h3>
+        <p class="how">Shuttle partagé, départ 8 h (MyPinkBus ou Venao Tours).</p>
+        <div class="nums"><div><b>≈ 5 h</b><small>durée</small></div><div><b>≈ 60 $</b><small>par personne</small></div></div>
+        <div class="go">
+          <a href="https://12go.asia/en/travel/panama-city/playa-venao-transfer" target="_blank" rel="noopener">Réserver sur 12Go ↗</a>
+          <a href="https://www.bookaway.com/suppliers/venao-tours-and-shuttles" target="_blank" rel="noopener">Venao Tours ↗</a>
+          <a href="https://pelago.com/en/activity/pc9gg8y69-shuttle-from-panama-city-to-playa-venao-panama-city" target="_blank" rel="noopener">MyPinkBus ↗</a>
+          <a href="https://myguidepanama.com/experiences/shared-shuttle-bus-from-panama-city-to-playa-venao" target="_blank" rel="noopener">My Guide Panama ↗</a>
+        </div>
+        <p class="alt">Moins cher : bus Albrook → Las Tablas → Pedasí, environ 15 $ et 8 h.</p>
+      </article>
+      <article class="legcard" style="--a:#2356d8;--b:#3b8fe8">
+        <span class="n">TRAJET 2 · SAMEDI 16 JANVIER</span>
+        <h3>Playa Venao → Santa Catalina</h3>
+        <p class="how">Shuttle (Shuttle in Panama) ou transfert privé à quatre.</p>
+        <div class="nums"><div><b>4 à 5 h 30</b><small>durée</small></div><div><b>≈ 45 $</b><small>par personne</small></div></div>
+        <div class="go">
+          <a href="https://www.bookaway.com/routes/panama/playa-venao-to-santa-catalina" target="_blank" rel="noopener">Réserver sur Bookaway ↗</a>
+          <a href="https://shuttleinpanama.rezdy.com/595020/santa-catalina-to-playa-venao" target="_blank" rel="noopener">Shuttle in Panama ↗</a>
+        </div>
+        <p class="alt">La fiche Shuttle in Panama est affichée dans le sens inverse : demandez-leur le départ depuis Venao.</p>
+      </article>
+      <article class="legcard" style="--a:#2356d8;--b:#0aa694">
+        <span class="n">TRAJET 3 · MARDI 19 JANVIER</span>
+        <h3>Santa Catalina → Bocas del Toro</h3>
+        <p class="how">Shuttle par la cordillère, puis bateau depuis Almirante.</p>
+        <div class="nums"><div><b>≈ 8 h</b><small>durée</small></div><div><b>dès 70 $</b><small>par personne</small></div></div>
+        <div class="go">
+          <a href="https://shuttleinpanama.rezdy.com/595019/santa-catalina-to-bocas-del-toro" target="_blank" rel="noopener">Réserver chez Shuttle in Panama ↗</a>
+          <a href="https://www.bookaway.com/fr/routes/panama/santa-catalina-to-bocas-del-toro-1" target="_blank" rel="noopener">Bookaway ↗</a>
+          <a href="https://www.checkmybus.com/santa-catalina/bocas-del-toro" target="_blank" rel="noopener">CheckMyBus ↗</a>
+        </div>
+        <p class="alt">En bus publics par Santiago et David : faisable, mais prévoyez deux jours.</p>
+      </article>
+      <article class="legcard" style="--a:#0aa694;--b:#ffb627">
+        <span class="n">TRAJET 4 · DIMANCHE 24 JANVIER</span>
+        <h3>Bocas del Toro → Panama City</h3>
+        <p class="how">Vol Air Panama vers Albrook, dernier départ vers 18 h 15.</p>
+        <div class="nums"><div><b>1 h</b><small>durée</small></div><div><b>130 à 240 $</b><small>par personne</small></div></div>
+        <div class="go">
+          <a href="https://12go.asia/en/operator/air-panama" target="_blank" rel="noopener">Réserver Air Panama sur 12Go ↗</a>
+          <a href="https://flights.idealo.com/route/Bocas-Del-Toro-BOC/Panama-City-Paitilla-Albrook-PAC/" target="_blank" rel="noopener">Comparer sur idealo ↗</a>
+          <a href="https://www.flightconnections.com/flights-from-boc-to-pac" target="_blank" rel="noopener">Horaires ↗</a>
+        </div>
+        <p class="alt">Sans avion : bateau puis bus de nuit Almirante → Panama City, une dizaine d'heures (non vérifié).</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="in view" id="v-infos" hidden>
+    <div class="sechead"><span>À savoir</span><h2>La houle de janvier et les points à vérifier</h2></div>
+    <div class="season">
+      <div class="coast" style="--c:#2356d8;--c2:#3b8fe8">
+        <small>Pacifique en janvier</small><strong>Propre mais plus petit</strong>
+        <span>Saison sèche et vent offshore. Les grosses houles du sud arrivent d'avril à octobre, janvier et février sont les mois les plus petits à Santa Catalina.</span>
+      </div>
+      <div class="coast" style="--c:#078d7e;--c2:#19c2a0">
+        <small>Caraïbes en janvier</small><strong>Pleine saison à Bocas del Toro</strong>
+        <span>Les houles les plus régulières tombent de décembre à mars. C'est là que vous avez le plus de chances de trouver de la taille.</span>
+      </div>
+    </div>
+
+  <div class="two">
+    <section class="block">
+      <h2>Avant de payer</h2>
+      <ul class="checks">
+        <li><b>La houle.</b> Aucune prévision n'existe encore pour janvier. Regardez <a href="https://www.surfline.com/travel/panama-surfing-and-beaches/3703430" target="_blank" rel="noopener">Surfline</a> ou <a href="https://www.surf-forecast.com/breaks/Bluff/reviews" target="_blank" rel="noopener">surf-forecast</a> 5 à 7 jours avant et décalez d'une nuit entre Santa Catalina et Bocas si besoin.</li>
+        <li><b>Les planches.</b> Demandez à chaque shuttle et à Air Panama s'ils prennent les boardbags et à quel prix. Louer sur place à Bocas évite le problème sur le vol.</li>
+        <li><b>Les logements.</b> Chaque adresse a son lien, mais je n'ai vérifié ni la disponibilité ni le prix pour vos dates. Janvier est la haute saison : réservez tôt.</li>
+        <li><b>Le vol retour du 25.</b> Le plan vous ramène à Panama City la veille pour ne pas dépendre d'un vol intérieur le jour du départ.</li>
+      </ul>
+    </section>
+    <section class="block">
+      <h2>Et avec une voiture ?</h2>
+      <p class="sub">À quatre, louer une voiture pour la partie Pacifique coûte souvent moins cher que trois shuttles et ouvre El Palmar, Cambutal et Playa Morrillo. Il faudrait la rendre à Panama City et prendre un aller-retour en avion pour Bocas, ce qui réduit les Caraïbes à 3 ou 4 nuits.</p>
+      <h3>Sources</h3>
+      <div class="src">
+        <a href="https://thesurfatlas.com/panama-surf/bocas-del-toro-surf/">The Surf Atlas</a>
+        <a href="https://anywhere.com/panama/travel-guide/surfing-guide">Anywhere</a>
+        <a href="https://www.tourismpanama.com/blog/post/the-best-surf-spots-in-bocas-del-toro">Tourism Panama</a>
+        <a href="https://www.gamintraveler.com/2024/04/01/playa-venao-to-panama-city/">Gamin Traveler</a>
+        <a href="https://www.flightsfrom.com/BOC-PAC">FlightsFrom</a>
+        <a href="https://www.lonelyplanet.com/articles/best-time-to-visit-panama">Lonely Planet</a>
+      </div>
+    </section>
+  </div>
+  </section>
+</main>
+
+<script>
+
+(function(){
+"use strict";
+var K=160, P=function(lon,lat){return [(lon+83.2)*K,(9.85-lat)*K];};
+var NS="http://www.w3.org/2000/svg";
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;}
+function path(pts,close){return pts.map(function(p,i){var q=P(p[0],p[1]);return (i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1);}).join(" ")+(close?" Z":"");}
+
+/* Contours simplifiés */
+var LAND=[[-82.56,9.57],[-82.42,9.46],[-82.4,9.41],[-82.39,9.3],[-82.3,9.18],[-82.22,9.05],[-82.12,8.96],[-82,8.93],[-81.88,8.97],[-81.82,9.08],[-81.9,9.17],[-81.76,9.1],[-81.6,8.82],[-81.2,8.78],[-80.85,8.88],[-80.5,9.05],[-80.15,9.2],[-79.92,9.36],[-79.65,9.58],[-79.5,9.62],[-79.1,9.55],[-78.95,9.56],[-78.5,9.42],[-78.05,9.25],[-77.7,8.95],[-77.37,8.67],[-77.2,8.2],[-77.17,7.93],[-77.35,7.7],[-77.72,7.6],[-77.89,7.22],[-78.17,7.52],[-78.43,8.05],[-78.25,8.3],[-78.45,8.42],[-78.6,8.65],[-79.05,8.95],[-79.52,8.97],[-79.75,8.85],[-79.88,8.55],[-80.17,8.37],[-80.42,8.2],[-80.47,8.07],[-80.37,7.99],[-80.2,7.8],[-80,7.47],[-80.19,7.43],[-80.43,7.26],[-80.5,7.25],[-80.89,7.21],[-80.95,7.45],[-81.05,7.63],[-81.05,7.85],[-81.12,7.95],[-81.2,7.76],[-81.25,7.62],[-81.5,7.72],[-81.62,8],[-81.78,8.12],[-82.2,8.22],[-82.43,8.28],[-82.7,8.3],[-82.86,8.22],[-82.87,8.03],[-82.92,8.06],[-82.93,8.25],[-82.83,8.47],[-82.83,8.63],[-82.92,8.75],[-82.72,8.93],[-82.94,9.07],[-82.93,9.47],[-82.72,9.5]];
+var ISLES=[
+ [[-82.335,9.425],[-82.3,9.455],[-82.25,9.445],[-82.234,9.42],[-82.236,9.38],[-82.236,9.352],[-82.243,9.337],[-82.27,9.342],[-82.31,9.37],[-82.34,9.4]],
+ [[-82.236,9.346],[-82.228,9.349],[-82.222,9.343],[-82.228,9.336],[-82.236,9.339]],
+ [[-82.215,9.352],[-82.19,9.358],[-82.165,9.347],[-82.12,9.312],[-82.07,9.272],[-82.09,9.258],[-82.14,9.29],[-82.19,9.33],[-82.215,9.343]],
+ [[-81.9,7.63],[-81.72,7.62],[-81.62,7.42],[-81.72,7.32],[-81.86,7.42]],
+ [[-80.0,7.64],[-79.985,7.64],[-79.985,7.62],[-80.0,7.62]]
+];
+var gl=document.getElementById("g-land");
+gl.appendChild(el("path",{class:"shoal",d:path(LAND,true)}));
+gl.appendChild(el("path",{class:"land",d:path(LAND,true)}));
+var RIDGES=[[[-82.85,8.95],[-82.45,8.78],[-82.05,8.62],[-81.55,8.5],[-81.05,8.55],[-80.6,8.66],[-80.2,8.7],[-79.9,8.85]],[[-80.55,7.75],[-80.7,7.55],[-80.85,7.4]],[[-79.5,9.35],[-78.9,9.3],[-78.3,9.1],[-77.75,8.75]],[[-78.1,8.0],[-77.8,7.85],[-77.6,7.7]]];
+RIDGES.forEach(function(r){gl.appendChild(el("path",{class:"ridge",d:path(r)}));});
+RIDGES.forEach(function(r){gl.appendChild(el("path",{class:"crest",d:path(r)}));});
+(function(){var b=P(-82.54,8.81),g=el("g",{class:"peak"});g.appendChild(el("path",{d:"M-6 5 L0 -6 L6 5 Z"}));g.appendChild(el("text",{x:9,y:4},"Volcán Barú 3 475 m"));g._p=b;window.__peak=g;})();
+ISLES.forEach(function(i){gl.appendChild(el("path",{class:"land",d:path(i,true)}));});
+
+/* Étapes */
+var S={
+ pc:{name:"Panama City",coast:"city",at:[-79.535,8.955],lab:[0,-14,"middle"],view:[-79.5,8.9,1.5]},
+ venao:{name:"Playa Venao",coast:"pac",at:[-80.19,7.43],lab:[12,16,"start"],view:[-80.25,7.55,1.5]},
+ catalina:{name:"Santa Catalina",coast:"pac",at:[-81.25,7.63],lab:[-12,18,"end"],view:[-81.45,7.65,1.4]},
+ bocas:{name:"Bocas del Toro",coast:"car",at:[-82.243,9.34],lab:[-12,-10,"end"],view:[-82.23,9.365,0.42]}
+};
+var COL={pac:["var(--pac)","var(--pac-soft)"],car:["var(--car)","var(--car-soft)"],city:["var(--city)","var(--city-soft)"]};
+
+/* Trajets */
+var LEGS=[
+ {cls:"",pts:[[-79.535,8.955],[-79.75,8.9],[-80.36,8.52],[-80.55,8.24],[-80.69,8.13],[-80.43,7.96],[-80.28,7.77],[-80.03,7.53],[-80.19,7.43]]},
+ {cls:"",pts:[[-80.19,7.43],[-80.03,7.53],[-80.28,7.77],[-80.43,7.96],[-80.69,8.13],[-80.97,8.1],[-81.32,8.01],[-81.25,7.63]]},
+ {cls:"",pts:[[-81.25,7.63],[-81.32,8.01],[-81.67,8.24],[-82,8.3],[-82.33,8.4],[-82.3,8.53],[-82.22,8.75],[-82.12,8.93],[-82.26,9.1],[-82.385,9.3]]},
+ {cls:"boat",pts:[[-82.385,9.3],[-82.3,9.32],[-82.243,9.34]]},
+ {cls:"air",curve:true,pts:[[-82.243,9.34],[-80.9,9.75],[-79.535,8.955]]}
+];
+var ggl=document.getElementById("g-legs");
+LEGS.forEach(function(l){
+  var d;
+  if(l.curve){var a=P.apply(null,l.pts[0]),c=P.apply(null,l.pts[1]),b=P.apply(null,l.pts[2]);d="M"+a[0]+" "+a[1]+" Q"+c[0]+" "+c[1]+" "+b[0]+" "+b[1];}
+  else d=path(l.pts);
+  l.el=el("path",{class:"leg "+l.cls,d:d});ggl.appendChild(l.el);
+});
+
+/* Lieux secondaires, visibles au zoom */
+var SPOTS=[
+ ["venao",-80.5,7.26,"Cambutal",-8,16,"end"],["venao",-80.03,7.53,"Pedasí",-10,4,"end"],["venao",-79.99,7.63,"Isla Iguana",10,4,"start"],
+ ["catalina",-81.76,7.47,"Isla Coiba",0,-12,"middle"],["catalina",-81.32,8.01,"Soná",10,4,"start"],
+ ["pc",-79.38,9.07,"Aéroport Tocumen",10,-6,"start"],["pc",-79.555,8.975,"Albrook (vols intérieurs, bus)",-10,-8,"end"],
+ ["bocas",-82.385,9.3,"Almirante (bateau)",10,-8,"start"],
+ ["bocas",-82.236,9.38,"Paunch",-10,4,"end"],["bocas",-82.235,9.397,"Dumpers",10,4,"start"],["bocas",-82.236,9.42,"Bluff",10,-2,"start"],
+ ["bocas",-82.226,9.346,"Carenero",12,20,"start"],["bocas",-82.205,9.362,"Silverbacks",-9,-3,"end"],
+ ["bocas",-82.183,9.356,"Wizard Beach",9,-5,"start"],["bocas",-82.163,9.345,"Red Frog",10,8,"start"]
+];
+var marks=[];if(window.__peak){gl.appendChild(window.__peak);marks.push(window.__peak);}
+function mark(g,lon,lat){var p=P(lon,lat);g._p=p;marks.push(g);return g;}
+var gs=document.getElementById("g-spots");
+SPOTS.forEach(function(s){
+  var c=COL[S[s[0]].coast][0];
+  var g=el("g",{class:"spot","data-s":s[0]});
+  g.appendChild(el("circle",{r:4,fill:c}));
+  g.appendChild(el("text",{x:s[4],y:s[5],"text-anchor":s[6]},s[3]));
+  gs.appendChild(mark(g,s[1],s[2]));
+});
+var gh=document.getElementById("g-hubs");
+Object.keys(S).forEach(function(k){
+  var s=S[k],g=el("g",{class:"hub","data-k":k,tabindex:0,role:"button","aria-label":s.name});
+  g.appendChild(el("circle",{r:8,fill:COL[s.coast][0]}));
+  g.appendChild(el("text",{x:s.lab[0],y:s.lab[1],"text-anchor":s.lab[2]},s.name));
+  gh.appendChild(mark(g,s.at[0],s.at[1]));s.el=g;
+  g.addEventListener("click",function(){selectStage(k);});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();selectStage(k);}});
+});
+var trav=document.getElementById("trav");
+
+/* Zoom */
+var svg=document.getElementById("map"),FULL=[0,0,992,456],vb=FULL.slice(),raf=0;
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function applyVB(){
+  svg.setAttribute("viewBox",vb.map(function(n){return n.toFixed(2);}).join(" "));
+  var s=vb[2]/(svg.clientWidth||992);
+  marks.forEach(function(g){g.setAttribute("transform","translate("+g._p[0].toFixed(2)+" "+g._p[1].toFixed(2)+") scale("+s.toFixed(4)+")");});
+  if(trav._p)trav.setAttribute("transform","translate("+trav._p[0].toFixed(2)+" "+trav._p[1].toFixed(2)+") scale("+s.toFixed(4)+")");
+}
+function target(view){
+  if(view==="all")return FULL.slice();
+  var v=S[view].view,c=P(v[0],v[1]),w=v[2]*K,h=w*456/992;
+  return [c[0]-w/2,c[1]-h/2,w,h];
+}
+function zoom(view){
+  svg.setAttribute("data-view",view);
+  var to=target(view),from=vb.slice(),t0=null;
+  cancelAnimationFrame(raf);
+  if(reduce){vb=to;applyVB();return;}
+  function step(ts){
+    if(t0===null)t0=ts;var t=Math.min(1,(ts-t0)/850),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    for(var i=0;i<4;i++)vb[i]=from[i]+(to[i]-from[i])*e;
+    applyVB();if(t<1)raf=requestAnimationFrame(step);
+  }
+  raf=requestAnimationFrame(step);
+}
+var travRaf=0;
+function travel(legIdx,then){
+  cancelAnimationFrame(travRaf);
+  var els=legIdx.map(function(i){return LEGS[i].el;}),lens=els.map(function(e){return e.getTotalLength();});
+  var total=lens.reduce(function(a,b){return a+b;},0),t0=null,dur=reduce?1:1900;
+  trav.style.display="";
+  function at(d){var i=0;while(i<els.length-1&&d>lens[i]){d-=lens[i];i++;}var p=els[i].getPointAtLength(Math.min(d,lens[i]));trav._p=[p.x,p.y];applyVB();}
+  function step(ts){
+    if(t0===null)t0=ts;var t=Math.min(1,(ts-t0)/dur);at(total*t);
+    if(t<1)travRaf=requestAnimationFrame(step);else{trav.style.display="none";if(then)then();}
+  }
+  travRaf=requestAnimationFrame(step);
+}
+
+/* Jours */
+var D=[
+ ["Lun",11,"pc","Arrivée à Panama City","Taxi ou Uber de l'aéroport de Tocumen vers Casco Viejo. Dîner sur place, coucher tôt : le shuttle part à 8 h."],
+ ["Mar",12,"venao","Shuttle vers Playa Venao","Départ 8 h, arrivée vers 13 h. Installation, puis première session en fin d'après-midi sur le beach break.",[0]],
+ ["Mer",13,"venao","Playa Venao","Session du matin avec le vent offshore, pause aux heures chaudes, deuxième session avant le coucher du soleil."],
+ ["Jeu",14,"venao","Journée à Cambutal","Environ 1 h de taxi. Pointes et reefs avec peu de monde, à surfer selon la marée. Retour à Venao le soir."],
+ ["Ven",15,"venao","Venao ou Isla Iguana","Surf le matin. L'après-midi, sortie en bateau à Isla Iguana depuis Pedasí si la houle est petite. Venao s'anime le week-end."],
+ ["Sam",16,"catalina","Transfert vers Santa Catalina","4 h à 5 h 30 de route par Chitré, Santiago et Soná. Session du soir à El Estero.",[1]],
+ ["Dim",17,"catalina","La Punta","La vague phare du Pacifique panaméen, à surfer autour de la marée haute. El Estero pour ceux qui veulent plus facile."],
+ ["Lun",18,"catalina","Isla Coiba ou Punta Brava","Journée bateau et snorkeling au parc national de Coiba (environ 1 h de traversée), ou surf à Punta Brava si la houle est là."],
+ ["Mar",19,"bocas","La grande traversée","Environ 8 h : shuttle par la cordillère jusqu'à Almirante, puis bateau vers Bocas Town. Journée sans surf.",[2,3]],
+ ["Mer",20,"bocas","Paunch et Carenero","Paunch le matin (reef, chaussons), puis water-taxi vers Isla Carenero pour la gauche de Carenero Point."],
+ ["Jeu",21,"bocas","Bluff et Dumpers","Playa Bluff à 10 km de Bocas Town : shorebreak puissant, pour surfeurs confirmés. Dumpers juste avant, gauche sur reef."],
+ ["Ven",22,"bocas","Isla Bastimentos","Bateau vers Bastimentos : Wizard Beach et Red Frog Beach, beach breaks accessibles. Silverbacks seulement pour un niveau expert."],
+ ["Sam",23,"bocas","Jour joker","Retournez sur le spot qui a le mieux marché selon la houle du jour. Soirée à Bocas Town."],
+ ["Dim",24,"pc","Vol vers Panama City","Dernière session le matin, vol Air Panama l'après-midi (1 h), soirée à Casco Viejo.",[4]],
+ ["Lun",25,"pc","Départ","Si le vol est le soir : écluses de Miraflores ou balade à Casco Viejo avant de filer à Tocumen."]
+];
+var daysEl=document.getElementById("days"),note=document.getElementById("daynote"),cur=0;
+D.forEach(function(d,i){
+  var c=COL[S[d[2]].coast];
+  var b=document.createElement("button");b.type="button";b.className="day"+(d[5]?" t":"");
+  b.style.setProperty("--c",c[0]);b.style.setProperty("--s",c[1]);
+  b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",d[0]+" "+d[1]+" janvier, "+d[3]);
+  b.innerHTML="<small>"+d[0]+"</small><b>"+d[1]+"</b><span class=\"mv\"></span>";
+  b.addEventListener("click",function(){stop();selectDay(i,true);});
+  daysEl.appendChild(b);d.btn=b;
+});
+function legsDone(i){var n=-1;for(var k=0;k<=i;k++)if(D[k][5])n=Math.max.apply(null,D[k][5]);LEGS.forEach(function(l,j){l.el.classList.toggle("done",j<=n);});}
+function selectDay(i,animate){
+  cur=i;var d=D[i],c=COL[S[d[2]].coast];
+  D.forEach(function(x,j){x.btn.setAttribute("aria-pressed",j===i?"true":"false");});
+  note.style.setProperty("--c",c[0]);
+  note.innerHTML="<span class=\"k\">Jour "+(i+1)+" · "+d[0]+" "+d[1]+" janvier · "+S[d[2]].name+"</span><span class=\"t\">"+d[3]+"</span><span class=\"x\">"+d[4]+"</span>";
+  legsDone(i);renderPanel(d[2],i);
+  Object.keys(S).forEach(function(k){S[k].el.classList.toggle("on",k===d[2]);});
+  cancelAnimationFrame(travRaf);trav.style.display="none";
+  if(d[5]&&animate){zoom("all");travel(d[5],function(){if(cur===i)zoom(d[2]);});}
+  else zoom(d[2]);
+}
+function selectStage(k){stop();var first=k==="pc"?0:D.findIndex(function(d){return d[2]===k;});selectDay(first,false);}
+
+/* Fiches d'étape */
+function bk(q,a,b){return "https://www.booking.com/searchresults.fr.html?ss="+encodeURIComponent(q)+"&checkin="+a+"&checkout="+b+"&group_adults=4&no_rooms=1";}
+function ab(q,a,b){return "https://www.airbnb.fr/s/"+encodeURIComponent(q)+"/homes?checkin="+a+"&checkout="+b+"&adults=4";}
+var F={
+ pc:{when:"11 → 12 janvier et 24 → 25 janvier · 2 nuits",
+  intro:"Pas de surf ici, c'est la porte d'entrée et de sortie. Dormez à Casco Viejo, le quartier historique : tout se fait à pied et le shuttle du matin y passe.",
+  spotsTitle:"À voir",
+  spots:[["Casco Viejo","","Vieille ville, rooftops et restaurants. Parfait pour la première et la dernière soirée."],["Écluses de Miraflores","","Le canal de Panama, à caser le 25 si le vol est en soirée."]],
+  stays:[["Auberges", [["Viajero Casco Viejo Hostel", "Au cœur de Casco Viejo, piscine sur le toit, dortoirs et chambres privées. 9,1 sur Hostelworld (529 avis).", [["Hostelworld", "https://www.hostelworld.com/hostels/p/333695/viajero-casco-viejo-hostel/"], ["Booking", "https://www.booking.com/hotel/pa/selina-casco-antiguo.html"]]], ["Magnolia Inn Casco Viejo", "Manoir colonial rénové, mi-hôtel mi-auberge, cuisine commune, dortoir climatisé de 4 lits. 8,6 sur Hostelworld (1 750 avis).", [["Hostelworld", "https://www.hostelworld.com/fr/auberges-de-jeunesse/p/59863/magnolia-inn-casco-viejo/"], ["Booking", "https://www.booking.com/hotel/pa/magnolia-inn.en-gb.html"]]]]], ["Airbnb", [["Casco Viejo 2BR Loft, rooftop pool", "Logement entier pour 4, 2 chambres, 2 salles de bain, piscine sur le toit. 4,84 (89 avis).", [["Airbnb", "https://www.airbnb.com/rooms/1250060023570983767"]]], ["2BR 2BTH Casco Viejo w/ Rooftop", "Logement entier jusqu'à 6 voyageurs, 2 chambres, 3 lits. 4,79 (90 avis).", [["Airbnb", "https://www.airbnb.com/rooms/746617596499795974"]]], ["3BR 4BTH Casco Viejo w/ Rooftop", "Logement entier jusqu'à 8 voyageurs, 3 chambres, 5 lits : une chambre chacun ou presque. 4,74 (127 avis).", [["Airbnb", "https://www.airbnb.com/rooms/789043578186176718"]]], ["Amazing Apartment in Casco Viejo", "Appartement récent dans l'immeuble La Cuadra. Annonce nouvelle, 4 avis seulement.", [["Airbnb", "https://www.airbnb.com/rooms/1456524962400983937"]]]]]],
+  links:[["Booking, 11 au 12 janv.",bk("Casco Viejo, Panama","2027-01-11","2027-01-12")],["Airbnb, 11 au 12 janv.",ab("Casco Viejo, Panama","2027-01-11","2027-01-12")],["Booking, 24 au 25 janv.",bk("Casco Viejo, Panama","2027-01-24","2027-01-25")]],
+  next:["Mardi 12, 8 h","Shuttle partagé vers Playa Venao","Environ 5 h et 60 $ par personne. Venao Tours propose aussi une prise en charge à l'aéroport à 6 h 30 (lundi au samedi)."]},
+ venao:{when:"12 → 16 janvier · 4 nuits",
+  intro:"Une baie en fer à cheval sur la péninsule d'Azuero, avec un beach break qui prend à peu près tout. C'est la base la plus sûre du Pacifique en saison sèche, et la plus festive.",
+  spotsTitle:"Spots",
+  spots:[["Playa Venao","l1:Tous niveaux","Beach break gauche et droite au milieu de la baie. Moins de houle en janvier, mais du vent offshore."],["Cambutal","l2:Intermédiaire","À 1 h de route. Plusieurs pointes et reefs, très peu de monde."],["Isla Iguana","","Pas de surf : plage blanche et snorkeling, bateau depuis Pedasí."]],
+  stays:[["Surf camps et surf houses", [["Beach Break Hotel & Surf Camp", "Sur la plage, face au pic. Dortoirs et chambres jusqu'à 4, piscine, location de planches, pizzeria. 9,2 sur Booking (184 avis), dès 105 $ la nuit pour 2.", [["Booking", "https://www.booking.com/hotel/pa/beach-break.html"], ["le site officiel", "https://bbsc.webflow.com/playa-venao-surf-camp"]]], ["Eco Venao (Surf Dojo)", "Auberge dans une réserve reboisée, avec son école de surf, un bar de plage et un sentier vers une cascade. Dortoirs dès 13 € environ.", [["Hostelworld", "https://www.hostelworld.com/fr/auberges-de-jeunesse/p/328399/eco-venao/"]]]]], ["Auberges", [["Selina Playa Venao", "Sur la plage, dortoirs et chambres pour 4, piscine, cours de surf. Ambiance festive. 8,2 sur Booking (1 148 avis).", [["Hostelworld", "https://www.hostelworld.com/hostels/p/336203/selina-playa/"], ["Booking", "https://www.booking.com/hotel/pa/selina-hostel-venao-beach.html"]]], ["Nao Hostels Playa Venao", "Chambres climatisées, salles de bain partagées, cuisine commune, activités quotidiennes. 8,0 (253 avis), dès 22 $ pour 2.", [["Booking", "https://www.booking.com/hotel/pa/nao-hostels-playa-venao.html"]]], ["Wao Jungle Venao", "Chambres privées, cuisine commune, soirées. Pas sur la plage. 8,2 (400 avis), dès 54 $ pour 2.", [["Booking", "https://www.booking.com/hotel/pa/nao-boutique-hostel.en-gb.html"]]], ["La Choza Playa Venao", "La moins chère, dès 19 $ pour 2, dortoirs et chambres. 8,2 sur Booking, mais un avis Hostelworld signale des punaises de lit.", [["Hostelworld", "https://www.hostelworld.com/hostels/p/313524/la-choza-playa-venao/"], ["Booking", "https://www.booking.com/hotel/pa/la-choza-playa-venao.en-us.html"]]]]], ["Airbnb", [["Blue Venao, condo 2 chambres", "Appartement pour 4 maximum, 2 chambres, 2 salles de bain, accès au beach club et à sa piscine face à la plage.", [["Airbnb", "https://www.airbnb.com/rooms/650720934106369938"]]], ["Casa Pelicano", "Maison entière avec piscine et vue mer, jusqu'à 6 voyageurs, 2 chambres, 3 lits. 4,9 (77 avis).", [["Airbnb", "https://www.airbnb.com/rooms/975275011093812551"]]], ["Tropical House on Surf Beach", "Maison entière sur la plage, 3 chambres, jusqu'à 9 voyageurs. Large pour 4, à comparer au prix.", [["Airbnb", "https://www.airbnb.fr/rooms/15786163"]]], ["Villa Perla, A Surfer's Dream", "Bungalow entier avec cuisine et accès aux équipements d'un resort. Capacité à vérifier pour 4.", [["Airbnb", "https://www.airbnb.com/rooms/958790650429202540"]]], ["Autres condos Blue Venao", "La sélection Airbnb : Blue Venao A11 et E11, Mono Condo, tous en 2 chambres à quelques pas de la plage.", [["Airbnb", "https://www.airbnb.com/playa-venao-panama/stays/condos"]]]]], ["Hôtels et B&B", [["El Sitio de Playa Venao", "Hôtel historique de la baie, piscine et surf shop qui loue des planches. 8,9 sur Booking (279 avis). Des avis citent la musique du bar le soir.", [["Booking", "https://www.booking.com/hotel/pa/el-sitio-de-playa-venao.en-gb.html"]]]]]],
+  links:[["Booking, 12 au 16 janv.",bk("Playa Venao, Panama","2027-01-12","2027-01-16")],["Airbnb, 12 au 16 janv.",ab("Playa Venao, Panama","2027-01-12","2027-01-16")]],
+  next:["Samedi 16","Shuttle ou transfert privé vers Santa Catalina","4 h à 5 h 30, environ 45 $ par personne en shuttle. Départ à confirmer dans ce sens."]},
+ catalina:{when:"16 → 19 janvier · 3 nuits",
+  intro:"Un village de pêcheurs au bout de la route, et la vague la plus réputée du Pacifique panaméen. Janvier et février sont les mois où la houle y est la plus petite : trois nuits suffisent, dont une journée pour Coiba.",
+  spotsTitle:"Spots",
+  spots:[["La Punta","l3:Confirmé","Reef de roche volcanique, droite et gauche. Autour de la marée haute, chaussons conseillés."],["El Estero","l1:Tous niveaux","Beach break à 1 km du village, parfait pour s'échauffer ou les jours de petite houle."],["Punta Brava","l3:Confirmé","Gauche puissante sur reef, entre La Punta et El Estero."],["Isla Coiba","","Parc national à 1 h de bateau : snorkeling, plages désertes."]],
+  stays:[["Surf camps et surf houses", [["Hotel Oasis & Surf Camp", "Les pieds dans le sable à El Estero, le beach break facile. Restaurant et bar, 20 min à pied du village.", [["Booking", "https://www.booking.com/hotel/pa/oasis-surf-camp.html"], ["Hostelworld", "https://www.hostelworld.com/hostels/p/71165/oasis-surf-camp/"]]], ["La Chamba Surf House", "Petite surf house très sociable au cœur du village, petit-déjeuner inclus, plage à 5 min à pied. Paiement en espèces uniquement.", [["Hostelworld", "https://www.hostelworld.com/hostels/p/330157/la-chamba-surf-house/"]]], ["Hostal Surfers Paradise", "Au-dessus de La Punta, cité par The Surf Atlas comme le camp des surfeurs confirmés. Cuisine commune, vélos gratuits.", [["Hostelworld", "https://www.hostelworld.com/hostels/p/322190/hostal-surfers-paradise/"]]], ["Waluaa Surf & Yoga", "Le surf camp le plus coté du pays, face à La Punta. Formules tout compris de 6 nuits, pour débutants et intermédiaires : hors format pour votre étape de 3 nuits.", [["BookRetreats", "https://bookretreats.com/7-day-blissful-yoga-surf-retreat-in-santa-catalina-panama"]]], ["Rancho Estero", "Surf camp simple et bon marché à quelques pas d'El Estero. Dès 75 $ pour 2 sur Booking. Je n'ai pas trouvé sa fiche directe.", [["le guide Surf Atlas", "https://thesurfatlas.com/panama-surf/surf-camps-in-panama/"]]]]], ["Auberges", [["Bodhi Santa Catalina", "9,2 sur Hostelworld (245 avis), dans le village. Plage de surf à 20 min à pied.", [["Hostelworld", "https://www.hostelworld.com/hostels/p/299864/bodhi-santa-catalina/"]]], ["Bambuda Santa Catalina", "Lodge récent face à La Punta, piscine et vue océan, dortoirs modernes. 9,2 sur Hostelworld (56 avis).", [["Hostelworld", "https://www.hostelworld.com/hostels/p/324267/bambuda-santa-catalina/"]]], ["Hostal Familiar Rolo", "Auberge familiale à une minute de la plage du village, cuisine commune, cours de surf sur place. 9,4 sur Booking (705 avis), dès 60 $ pour 2.", [["Booking", "https://www.booking.com/hotel/pa/hostal-familiar-rolo.en-gb.html"]]], ["Hostel Villa Vento Surf", "Dans la rue principale, piscine et cuisine. Avis récents : coupures d'eau occasionnelles.", [["Hostelworld", "https://www.hostelworld.com/hostels/p/93944/hostel-villa-vento-surf/"]]]]], ["Airbnb", [["Casa Tropical", "Maison entière rénovée au cœur du village, tout à pied. 4,96 (26 avis).", [["Airbnb", "https://www.airbnb.com/rooms/923294425942381412"]]], ["Julaia House, Apartment 3", "Appartement entier à 3 min à pied de la plage principale. Capacité à vérifier pour 4.", [["Airbnb", "https://www.airbnb.com/rooms/1347412349632037808"]]], ["Autres maisons à Santa Catalina", "La sélection Airbnb : La Moncheria (à 3 min à pied de La Punta), Casa Maya (6 personnes), appartement moderne pour 4 près du pic.", [["Airbnb", "https://www.airbnb.com/santa-catalina-panama/stays"]]]]], ["Hôtels et B&B", [["Hotel Santa Catalina Panamá", "Ancien surf camp fondé en 1981, à 20 m de La Punta : le chenal de mise à l'eau est devant l'hôtel. Piscine, 11 chambres.", [["Booking", "https://www.booking.com/hotel/pa/santa-catalina-panama.html"], ["le site de l'hôtel", "https://hotels.cloudbeds.com/reservation/vXIfyP"]]], ["Hotel y Restaurante Mama Ines", "Face à la plage côté El Estero, piscine, restaurant, chambres quadruples. 8,1 sur Booking (366 avis).", [["Booking", "https://www.booking.com/hotel/pa/mama-ines.en-gb.html"]]]]]],
+  links:[["Booking, 16 au 19 janv.",bk("Santa Catalina, Veraguas, Panama","2027-01-16","2027-01-19")],["Airbnb, 16 au 19 janv.",ab("Santa Catalina, Veraguas, Panama","2027-01-16","2027-01-19")]],
+  next:["Mardi 19","Shuttle puis bateau vers Bocas del Toro","Environ 8 h au total, dès 70 $ par personne. Le bateau part d'Almirante."]},
+ bocas:{when:"19 → 24 janvier · 5 nuits",
+  intro:"Un archipel de reefs et de plages où l'on se déplace en water-taxi. Janvier est le cœur de la saison : c'est ici que le trip a le plus de chances de prendre de la taille. Chaussons indispensables sur les reefs.",
+  spotsTitle:"Spots",
+  spots:[["Paunch","l2:Intermédiaire","Reef sur Isla Colón, droites et gauches, proche de Bocas Town."],["Carenero Point","l2:Intermédiaire","Longue gauche sur reef, à quelques minutes de bateau (environ 1,50 $)."],["Dumpers","l3:Confirmé","Reef exposé et régulier entre Paunch et Bluff."],["Playa Bluff","l4:Expert","Shorebreak creux et puissant sur une très longue plage."],["Wizard Beach","l1:Tous niveaux","Beach break sur Isla Bastimentos."],["Red Frog Beach","l1:Tous niveaux","Beach break dans le parc marin, tient bien la houle."],["Silverbacks","l4:Expert","Grosse droite en eau profonde. À regarder depuis le bateau."]],
+  stays:[["Surf camps et surf houses", [["Surf Break at Paunch", "Quatre chambres dans la jungle à une minute à pied de la vague de Paunch. 9,2 sur Booking. Chambres pour 2 : il en faut deux.", [["Booking", "https://www.booking.com/hotel/pa/surf-break-at-paunch.fr.html"]]], ["Skully's House", "Auberge-hôtel en bord de mer à 600 m de Paunch, piscine, bar, cuisines communes, dortoirs et chambres. 8,9 sur Booking (445 avis).", [["Hostelworld", "https://www.hostelworld.com/hostels/p/283822/skully-s-house/"], ["Booking", "https://www.booking.com/hotel/pa/skully-39-s-house.html"]]], ["Bocas Surf Retreat", "Surf camp à la semaine sur Isla Colón avec ponton privé, programme surf et activités. Dès 210 € la semaine.", [["Surfcamp-online", "https://www.surfcamp-online.com/en/surfcamps/viewproperty/bocas-surf-retreat-bocas-del-toro-panama/525"]]], ["Saigon Bay B&B, surf & stay", "B&B sur pilotis près de Bocas Town. Forfait 6 nuits avec 5 demi-journées de cours par Mono Loco Surf School.", [["Surfholidays", "https://www.surfholidays.com/surf-camp/panama/bocas-del-toro/saigon-bay-bed-breakfast/surf-stay/6847"]]], ["Selina Surf Club, Red Frog", "Sur Isla Bastimentos, à 50 m de la vague de Red Frog. Les avis datent de 2019-2020 et les Selina de Bocas ont changé d'enseigne : à confirmer avant de compter dessus.", [["Surfholidays", "https://register.surfholidays.com/accommodation/panama/bocas-del-toro/selina-surf-club-bocas-del-toro"]]]]], ["Auberges", [["Bambuda Lodge", "Élue meilleure auberge du Panama aux Hoscars. Dans la jungle face à la mer, grande piscine, toboggan jusqu'à l'eau. 9,4 sur Hostelworld.", [["Hostelworld", "https://www.hostelworld.com/hostels/p/88109/bambuda-lodge/"]]], ["Bambuda Bocas Town", "À Bocas Town, près de l'aéroport et des bateaux, restaurant et bar, dortoirs et chambres vue mer. 8,7 (406 avis).", [["Hostelworld", "https://www.hostelworld.com/hostels/p/312499/bambuda-bocas-town/"], ["Booking", "https://www.booking.com/hotel/pa/bocas-town-hostel.en-gb.html"]]], ["Spanish by the Sea", "Auberge calme à Bocas Town, petit-déjeuner inclus, hamacs. Le personnel organise des cours de surf.", [["Hostelworld", "https://www.hostelworld.com/hostels/p/43269/spanish-by-the-sea-bocas/"]]], ["Klika Bocas del Toro (ex-Selina)", "Sur l'eau au centre de Bocas Town, 50 chambres, restaurant et boîte de nuit. 8,7 sur Hostelworld.", [["Expedia", "https://www.expedia.com.au/Bocas-Del-Toro-Hotels-Klika-Bocas-Del-Toro.h9753000.Hotel-Information"]]], ["Aqua Lounge", "Auberge festive sur Carenero, à 1 $ de bateau de Bocas Town. 8,5 (932 avis), mais un avis de juillet 2026 signale des punaises de lit.", [["Hostelworld", "https://www.hostelworld.com/hosteldetails.php/Aqua-Lounge/Bocas-del-Toro/276145"]]], ["Palmar Beach Lodge et Cataleya", "Dans la liste Hostelworld : Palmar, seule auberge sur la plage de l'archipel (Bastimentos, 9,4), et Cataleya à Bocas Town (9,3).", [["Hostelworld", "https://www.hostelworld.com/hostels/north-america/panama/bocas-del-toro/"]]]]], ["Airbnb", [["Tropical Paradise & Surfer's Dream", "Maison entière entre jungle et vagues, à 5 km de la ville. Jusqu'à 8 voyageurs, 5 chambres, 3 salles de bain. 4,55 (89 avis).", [["Airbnb", "https://www.airbnb.com/rooms/3835154"]]], ["Bocas Beach House, private beach in town", "Maison traditionnelle en ville avec ponton et petite crique, clim dans chaque chambre, paddles fournis.", [["Airbnb", "https://www.airbnb.com/rooms/35912389"]]], ["Bluff Beach Jungle House", "Maison de 2 chambres dans la jungle à Bluff, autonome en énergie, avec internet et eau chaude.", [["Airbnb", "https://www.airbnb.com/rooms/1461127586947790321"]]], ["Maisons sur Isla Carenero", "La sélection Airbnb de l'île : Escultura 2 (4 chambres, près du surf, 4,93), Casa de Hadas, Hill House.", [["Airbnb", "https://www.airbnb.com/carenero-island-panama/stays"]]], ["Chambre chez Alex, Isla Carenero", "Chambre privée d'un lit avec salle de bain partagée, à quelques pas des vagues. Pour 1 ou 2, pas pour le groupe. 4,9 (52 avis).", [["Airbnb", "https://www.airbnb.com/rooms/52423763"]]]]], ["Hôtels et B&B", [["TropicalArts Resort & Studios", "Sur Isla Carenero, à 5 min à pied de Carenero Point, water-taxi rapide vers Paunch et Bluff.", [["le site officiel", "https://tropicalartsbocas.com/?p=555"]]], ["RIVA B&B", "Sur Isla Carenero, à quelques pas de la plage, chambres doubles avec vue mer. 9,5 sur Booking (411 avis).", [["Booking", "https://www.booking.com/hotel/pa/riva-b-amp-b.en-gb.html"]]], ["Tropical Suites Hotel", "En bord de mer au centre de Bocas Town, suites spacieuses. 8,7 sur Booking (668 avis).", [["Booking", "https://www.booking.com/hotel/pa/tropical-suites.html"]]]]]],
+  links:[["Booking, 19 au 24 janv.",bk("Bocas del Toro, Panama","2027-01-19","2027-01-24")],["Airbnb, 19 au 24 janv.",ab("Bocas del Toro, Panama","2027-01-19","2027-01-24")]],
+  next:["Dimanche 24","Vol Air Panama vers Panama City (Albrook)","1 h de vol, plusieurs départs par jour, le dernier vers 18 h 15. Comptez 130 à 240 $ selon la date de réservation."]}
+};
+var CATS=["Surf camps et surf houses","Auberges","Airbnb","Hôtels et B&B"],CATSHORT=["Surf camps","Auberges","Airbnb","Hôtels"];
+var NEXT={pc:"https://12go.asia/en/travel/panama-city/playa-venao-transfer",venao:"https://www.bookaway.com/routes/panama/playa-venao-to-santa-catalina",catalina:"https://shuttleinpanama.rezdy.com/595019/santa-catalina-to-bocas-del-toro",bocas:"https://www.flightconnections.com/flights-from-boc-to-pac"};
+var ARR={pc:"Vol Paris → Panama City (Tocumen), puis taxi ou Uber vers Casco Viejo.",venao:"Mardi 12 : shuttle depuis Panama City, départ 8 h, ≈ 5 h, ≈ 60 $ par personne.",catalina:"Samedi 16 : shuttle depuis Playa Venao, 4 h à 5 h 30, ≈ 45 $ par personne.",bocas:"Mardi 19 : shuttle + bateau depuis Santa Catalina, ≈ 8 h, dès 70 $ par personne."};
+var ORDER=["pc","venao","catalina","bocas"],VIEWS=["itineraire","logements","trajets","infos"];
+var panel=document.getElementById("panel"),staysEl=document.getElementById("stays"),stayStage="venao",stayCat=-1;
+function count(k){return F[k].stays.reduce(function(a,g){return a+g[1].length;},0);}
+function show(v,scroll){
+  if(VIEWS.indexOf(v)<0)return;
+  VIEWS.forEach(function(x){document.getElementById("v-"+x).hidden=x!==v;});
+  document.querySelectorAll(".navb").forEach(function(b){b.setAttribute("aria-current",b.getAttribute("data-view")===v?"true":"false");});
+  try{if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);}catch(e){}
+  window.dispatchEvent(new Event("resize"));
+  if(scroll){var n=document.getElementById("nav");if(n)n.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function renderPanel(k,dayIdx){
+  var s=S[k],f=F[k],c=COL[s.coast];
+  panel.style.setProperty("--c",c[0]);panel.style.setProperty("--s",c[1]);
+  var h="<div class=\"tabs\" role=\"tablist\">";
+  ORDER.forEach(function(x){h+="<button type=\"button\" class=\"tab\" role=\"tab\" data-k=\""+x+"\" aria-selected=\""+(x===k)+"\" style=\"--c:"+COL[S[x].coast][0]+"\">"+S[x].name+"</button>";});
+  h+="</div><div class=\"phead\"><span class=\"tag\">"+(s.coast==="pac"?"Côte Pacifique":s.coast==="car"?"Côte Caraïbe":"Arrivée et départ")+"</span><h2>"+s.name+"</h2><span class=\"when\">"+f.when+"</span><p>"+f.intro+"</p></div>";
+  h+="<div class=\"arr\"><span class=\"k\">Pour y arriver</span><span>"+(k==="pc"&&dayIdx>=13?"Dimanche 24 : vol Air Panama depuis Bocas del Toro, 1 h, 130 à 240 $ par personne.":ARR[k])+"</span></div>";
+  h+="<div class=\"sec\"><h3>"+f.spotsTitle+"</h3><ul class=\"list\">";
+  f.spots.forEach(function(x){var p=x[1]?x[1].split(":"):null;h+="<li><span class=\"n\">"+x[0]+"</span>"+(p?"<span class=\"pill "+p[0]+"\">"+p[1]+"</span>":"<span></span>")+"<span class=\"d\">"+x[2]+"</span></li>";});
+  h+="</ul></div>";
+  h+="<button type=\"button\" class=\"cta wide\" style=\"background:var(--c)\" data-open=\"logements\">Voir les "+count(k)+" logements à "+s.name+" →</button>";
+  var nx=f.next,last=k==="pc"&&dayIdx>=13;if(last)nx=["Lundi 25","Vol retour depuis Tocumen","Prévoyez 45 min de trajet depuis Casco Viejo, plus aux heures de pointe."];
+  h+="<div class=\"next\"><span class=\"k\">Trajet suivant · "+nx[0]+"</span><span class=\"t\">"+nx[1]+"</span><span class=\"x\">"+nx[2]+"</span>"+(last?"":"<a class=\"cta\" href=\""+NEXT[k]+"\" target=\"_blank\" rel=\"noopener\">Réserver ce trajet ↗</a><button type=\"button\" class=\"lnk\" data-open=\"trajets\">Comparer les options des 4 trajets</button>")+"</div>";
+  panel.innerHTML=h;
+  panel.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){selectStage(b.getAttribute("data-k"));});});
+  panel.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-open"),true);});});
+  if(stayStage!==k){stayStage=k;stayCat=-1;}
+  renderStays();
+}
+function renderStays(){
+  var k=stayStage,f=F[k],c=COL[S[k].coast];
+  var h="<div class=\"staybar\"><div class=\"tabs\" role=\"tablist\">";
+  ORDER.forEach(function(x){h+="<button type=\"button\" class=\"tab\" role=\"tab\" data-k=\""+x+"\" aria-selected=\""+(x===k)+"\" style=\"--c:"+COL[S[x].coast][0]+"\">"+S[x].name+" · "+count(x)+"</button>";});
+  h+="</div><span class=\"when\" style=\"font-weight:700;color:var(--muted)\">"+f.when+"</span></div>";
+  h+="<div class=\"chips\"><button type=\"button\" class=\"chip\" data-c=\"-1\" aria-pressed=\""+(stayCat===-1)+"\">Tout · "+count(k)+"</button>";
+  f.stays.forEach(function(g){var ci=CATS.indexOf(g[0]);h+="<button type=\"button\" class=\"chip g"+ci+"\" data-c=\""+ci+"\" aria-pressed=\""+(stayCat===ci)+"\">"+CATSHORT[ci]+" · "+g[1].length+"</button>";});
+  h+="</div><div class=\"cards\">";
+  f.stays.forEach(function(g){var ci=CATS.indexOf(g[0]);if(stayCat!==-1&&stayCat!==ci)return;
+    g[1].forEach(function(x){h+="<article class=\"card g"+ci+"\"><small>"+CATSHORT[ci]+"</small><b>"+x[0]+"</b><p>"+x[1]+"</p><div class=\"go\">"+x[2].map(function(l){return "<a href=\""+l[1]+"\" target=\"_blank\" rel=\"noopener\">"+(/^le /.test(l[0])?"Voir "+l[0]:"Réserver sur "+l[0])+" ↗</a>";}).join("")+"</div></article>";});});
+  h+="</div><div class=\"sec\" style=\"margin-top:16px\"><h3>Chercher plus large, dates et 4 personnes déjà remplies</h3><div class=\"links\">";
+  f.links.forEach(function(x){h+="<a href=\""+x[1]+"\" target=\"_blank\" rel=\"noopener\">"+x[0]+" ↗</a>";});
+  h+="</div></div>";
+  staysEl.innerHTML=h;
+  staysEl.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){stayStage=b.getAttribute("data-k");stayCat=-1;renderStays();});});
+  staysEl.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){stayCat=+b.getAttribute("data-c");renderStays();});});
+}
+
+/* Lecture */
+var timer=0,playBtn=document.getElementById("play");
+function stop(){clearTimeout(timer);timer=0;playBtn.textContent="▶ Lancer le trajet";}
+function tick(){
+  var n=cur+1;if(n>=D.length){stop();return;}
+  selectDay(n,true);timer=setTimeout(tick,D[n][5]?4200:2600);
+}
+playBtn.addEventListener("click",function(){
+  if(timer){stop();return;}
+  playBtn.textContent="❚❚ Pause";selectDay(0,false);timer=setTimeout(tick,1800);
+});
+document.getElementById("all").addEventListener("click",function(){stop();cancelAnimationFrame(travRaf);trav.style.display="none";LEGS.forEach(function(l){l.el.classList.add("done");});zoom("all");});
+
+/* État initial : vue d'ensemble, itinéraire complet, fiche du jour 1 */
+window.addEventListener("resize",applyVB);
+applyVB();selectDay(0,false);
+cancelAnimationFrame(raf);vb=FULL.slice();svg.setAttribute("data-view","all");applyVB();
+LEGS.forEach(function(l){l.el.classList.add("done");});
+window.__PAN={land:LAND,isles:ISLES,legs:LEGS.map(function(l){return l.pts;}),stages:S};
+window.__show=show;
+document.querySelectorAll("[data-view]").forEach(function(b){if(!b.closest("#panel"))b.addEventListener("click",function(){show(b.getAttribute("data-view"),true);});});
+window.addEventListener("hashchange",function(){show((location.hash||"").slice(1),false);});
+show((location.hash||"").slice(1)||"itineraire",false);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+
+var cv=document.getElementById("globe"),ctx=cv.getContext("2d"),PAN=window.__PAN||{land:[],isles:[],legs:[],stages:{}};
+var D2R=Math.PI/180,W=0,dpr=1,R0=0,rings=[],reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function vec(lon,lat){var l=lon*D2R,p=lat*D2R,c=Math.cos(p);return [c*Math.cos(l),c*Math.sin(l),Math.sin(p)];}
+function slerp(a,b,t){var d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])),o=Math.acos(d);if(o<1e-6)return a;var s=Math.sin(o),k1=Math.sin((1-t)*o)/s,k2=Math.sin(t*o)/s;return [a[0]*k1+b[0]*k2,a[1]*k1+b[1]*k2,a[2]*k1+b[2]*k2];}
+function toV(pts){return pts.map(function(p){return vec(p[0],p[1]);});}
+var PARIS=vec(2.35,48.86),PTY=vec(-79.52,8.98),FOCUS=vec(-80.2,8.35),REST=vec(-38,30),START=vec(-6,43);
+var panLand=toV(PAN.land),panIsles=PAN.isles.map(toV),panLegs=PAN.legs.slice(0,4).map(toV);
+var stages=Object.keys(PAN.stages).map(function(k){var s=PAN.stages[k];return {v:vec(s.at[0],s.at[1]),name:s.name,coast:s.coast};});
+var ARC=[];for(var i=0;i<=72;i++)ARC.push(slerp(PARIS,PTY,i/72));
+var GRAT=[];(function(){var lo,la,l;for(lo=-180;lo<180;lo+=20){l=[];for(la=-80;la<=80;la+=4)l.push(vec(lo,la));GRAT.push(l);}for(la=-60;la<=60;la+=20){l=[];for(lo=-180;lo<=180;lo+=4)l.push(vec(lo,la));GRAT.push(l);}})();
+var stars=[];(function(){var s=7;function r(){s=(s*16807)%2147483647;return s/2147483647;}for(var i=0;i<90;i++)stars.push([r(),r(),r()*1.3+.3,r()*.6+.2]);})();
+
+var C=REST,K=1,arcP=1,E,N;
+function basis(){var n=Math.hypot(C[0],C[1])||1;E=[-C[1]/n,C[0]/n,0];N=[C[1]*E[2]-C[2]*E[1],C[2]*E[0]-C[0]*E[2],C[0]*E[1]-C[1]*E[0]];}
+function pr(v){var R=R0*K;return [W/2+R*(v[0]*E[0]+v[1]*E[1]+v[2]*E[2]),W/2-R*(v[0]*N[0]+v[1]*N[1]+v[2]*N[2]),v[0]*C[0]+v[1]*C[1]+v[2]*C[2]];}
+function ringPath(ring){
+  var R=R0*K,any=false,pts=[],i,p;
+  for(i=0;i<ring.length;i++){p=pr(ring[i]);if(p[2]>0)any=true;pts.push(p);}
+  if(!any)return;
+  for(i=0;i<pts.length;i++){p=pts[i];var x=p[0],y=p[1];
+    if(p[2]<=0){var dx=x-W/2,dy=y-W/2,d=Math.hypot(dx,dy)||1;x=W/2+dx/d*R;y=W/2+dy/d*R;}
+    if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
+  ctx.closePath();
+}
+function linePath(line,upto){var pen=false,n=upto==null?line.length:upto;for(var i=0;i<n;i++){var p=pr(line[i]);if(p[2]>0.02){if(pen)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);pen=true;}else pen=false;}}
+function label(v,txt,dx,dy,align,col){var p=pr(v);if(p[2]<=0.05)return;ctx.fillStyle=col||"#fff";ctx.beginPath();ctx.arc(p[0],p[1],5,0,7);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="#fff";ctx.stroke();
+  ctx.font="800 13px Onest,system-ui,sans-serif";ctx.textAlign=align||"left";ctx.lineWidth=4;ctx.strokeStyle="rgba(4,32,47,.85)";ctx.strokeText(txt,p[0]+dx,p[1]+dy);ctx.fillStyle="#fff";ctx.fillText(txt,p[0]+dx,p[1]+dy);}
+var COLS={pac:"#5b8cff",car:"#19d3b6",city:"#c59cff"};
+function draw(){
+  basis();var R=R0,cx=W/2,cy=W/2,g,i;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
+  for(i=0;i<stars.length;i++){ctx.fillStyle="rgba(255,255,255,"+stars[i][3]+")";ctx.fillRect(stars[i][0]*W,stars[i][1]*W,stars[i][2],stars[i][2]);}
+  g=ctx.createRadialGradient(cx,cy,R*.96,cx,cy,R*1.16);g.addColorStop(0,"rgba(120,220,255,.55)");g.addColorStop(1,"rgba(120,220,255,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.16,0,7);ctx.fill();
+  g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.05,cx,cy,R);g.addColorStop(0,"#63d4f2");g.addColorStop(.55,"#1486c4");g.addColorStop(1,"#073b6e");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();
+  ctx.strokeStyle="rgba(255,255,255,.11)";ctx.lineWidth=1;ctx.beginPath();for(i=0;i<GRAT.length;i++)linePath(GRAT[i]);ctx.stroke();
+  // terres : ombre portée puis aplat dégradé, pour le relief
+  ctx.save();ctx.translate(1.6,2.4);ctx.fillStyle="rgba(2,40,34,.45)";ctx.beginPath();for(i=0;i<rings.length;i++)ringPath(rings[i]);if(K>2.5){ringPath(panLand);panIsles.forEach(ringPath);}ctx.fill();ctx.restore();
+  g=ctx.createLinearGradient(0,cy-R,0,cy+R);g.addColorStop(0,"#d9e8a0");g.addColorStop(.35,"#8ed06a");g.addColorStop(.7,"#3fae5c");g.addColorStop(1,"#e2d08a");
+  ctx.fillStyle=g;ctx.strokeStyle="rgba(16,84,48,.7)";ctx.lineWidth=.7;ctx.beginPath();for(i=0;i<rings.length;i++)ringPath(rings[i]);ctx.fill();ctx.stroke();
+  if(K>2.5){ctx.beginPath();ringPath(panLand);panIsles.forEach(ringPath);ctx.fillStyle="#a8e07a";ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle="#12603a";ctx.stroke();
+    ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#ff4a2c";ctx.lineWidth=3;ctx.beginPath();panLegs.forEach(function(l){linePath(l);});ctx.stroke();}
+  // éclairage
+  g=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.2,cx,cy,R);g.addColorStop(0,"rgba(255,255,255,.10)");g.addColorStop(.6,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(2,14,34,.6)");
+  ctx.fillStyle=g;ctx.fillRect(cx-R,cy-R,2*R,2*R);
+  // vol
+  var n=Math.max(2,Math.round(arcP*ARC.length));
+  ctx.setLineDash([7,6]);ctx.strokeStyle="#ffe14d";ctx.lineWidth=2.4;ctx.beginPath();linePath(ARC,n);ctx.stroke();ctx.setLineDash([]);
+  if(arcP<1){var h=pr(ARC[n-1]);if(h[2]>0){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(h[0],h[1],5.5,0,7);ctx.fill();ctx.strokeStyle="#ffb627";ctx.lineWidth=3;ctx.stroke();}}
+  if(K<2.5){label(PARIS,"Paris",9,4,"left","#ffb627");label(PTY,"Panama City",10,17,"left","#ff5a3c");}
+  else{var pos=[[10,-8,"left"],[10,16,"left"],[-10,16,"right"],[-10,-8,"right"]];stages.forEach(function(s,j){label(s.v,s.name,pos[j][0],pos[j][1],pos[j][2],COLS[s.coast]);});}
+  ctx.restore();
+}
+function size(){var w=cv.clientWidth||480;dpr=Math.min(2,window.devicePixelRatio||1);W=w;cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr);R0=w*.43;draw();}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+var raf=0;
+function fly(){
+  cancelAnimationFrame(raf);var t0=null,A=3600,B=2600,ZK=11;
+  if(reduce){C=FOCUS;K=ZK;arcP=1;draw();return;}
+  function step(ts){if(t0===null)t0=ts;var t=ts-t0;
+    if(t<A){var u=ease(t/A);C=slerp(START,FOCUS,u);K=1;arcP=Math.min(1,t/A*1.05);}
+    else{var z=ease(Math.min(1,(t-A)/B));C=FOCUS;arcP=1;K=1+(ZK-1)*z;}
+    draw();if(t<A+B)raf=requestAnimationFrame(step);}
+  raf=requestAnimationFrame(step);
+}
+function planet(){
+  cancelAnimationFrame(raf);var c0=C,k0=K,t0=null;
+  if(reduce){C=REST;K=1;arcP=1;draw();return;}
+  function step(ts){if(t0===null)t0=ts;var u=ease(Math.min(1,(ts-t0)/1800));C=slerp(c0,REST,u);K=k0+(1-k0)*u;arcP=1;draw();if(u<1)raf=requestAnimationFrame(step);}
+  raf=requestAnimationFrame(step);
+}
+document.getElementById("replay").addEventListener("click",fly);
+document.getElementById("planet").addEventListener("click",planet);
+window.addEventListener("resize",size);
+
+/* Contours du monde : topologie embarquée dans la bibliothèque datamaps, décodée ici. */
+function decode(topo){
+  var tr=topo.transform,arcs=topo.arcs.map(function(a){var x=0,y=0;return a.map(function(p){if(tr){x+=p[0];y+=p[1];return [x*tr.scale[0]+tr.translate[0],y*tr.scale[1]+tr.translate[1]];}return [p[0],p[1]];});});
+  function ring(idx){var out=[];idx.forEach(function(i){var a=i<0?arcs[~i].slice().reverse():arcs[i];for(var j=out.length?1:0;j<a.length;j++)out.push(vec(a[j][0],a[j][1]));});return out;}
+  var res=[];function geom(o){if(!o)return;if(o.type==="GeometryCollection")o.geometries.forEach(geom);else if(o.type==="Polygon")o.arcs.forEach(function(r){res.push(ring(r));});else if(o.type==="MultiPolygon")o.arcs.forEach(function(p){p.forEach(function(r){res.push(ring(r));});});}
+  Object.keys(topo.objects).forEach(function(k){geom(topo.objects[k]);});return res;
+}
+function useWorld(){try{var t=window.Datamap&&window.Datamap.prototype&&window.Datamap.prototype.worldTopo;if(t&&t.arcs){rings=decode(t);draw();return true;}}catch(e){}return false;}
+var SRC=["https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js","https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.world.min.js","https://unpkg.com/datamaps@0.5.9/dist/datamaps.world.min.js"];
+function load(i){if(i>=SRC.length)return;var s=document.createElement("script");s.src=SRC[i];s.onload=function(){if(!useWorld())load(i+1);};s.onerror=function(){load(i+1);};document.head.appendChild(s);}
+window.d3=window.d3||{};window.topojson=window.topojson||{};
+size();load(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+if(!reduce)setTimeout(fly,900);
+})();
+</script>
+</body>
+</html>
