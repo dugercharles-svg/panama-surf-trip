@@ -80,6 +80,16 @@ h1 em{font-style:normal;color:var(--sun);display:block;font-size:.46em;letter-sp
 .vid .th em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;background:#ff2a2a;color:#fff;width:44px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:14px}
 .vid small{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-top:4px}
 .vid b{font-size:14px;line-height:1.25}
+.spots{display:flex;flex-direction:column}
+.spotrow{padding:10px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;min-width:0}
+.spotrow:first-child{border-top:0;padding-top:2px}
+.sh{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sh .n{font-weight:800;font-size:16px}
+.spotrow .d{color:var(--muted);font-size:14.5px}
+.vstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scroll-snap-type:x proximity}
+.vstrip .vid{flex:0 0 150px;scroll-snap-align:start;padding:6px 6px 8px}
+.vstrip .vid b{font-size:12.5px}
+.vstrip .th em{width:36px;height:25px;font-size:12px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;align-items:start}
 .lcol{display:flex;flex-direction:column;gap:10px}
 .lcol .grp{margin-top:0}
@@ -258,7 +268,7 @@ ul.list .d{grid-column:1/-1;color:var(--muted);font-size:14.5px}
 
 <main>
   <section class="in view" id="v-itineraire">
-    <div class="sechead"><span>Itinéraire</span><h2>Le Pacifique d'abord, les Caraïbes pour finir</h2><p class="sub">Cliquez sur un jour ou une étape : la carte zoome et la fiche à droite donne les spots, le trajet à réserver et les logements.</p></div>
+    <div class="sechead"><span>Itinéraire</span><h2>Le Pacifique d'abord, les Caraïbes pour finir</h2><p class="sub">Cliquez sur un jour ou une étape : la carte zoome et la fiche à droite s'ouvre sur les spots en vidéo, puis le trajet à réserver et les logements.</p></div>
     <div class="main">
       <div class="mapcol">
         <div class="mapbox">
@@ -351,7 +361,7 @@ ul.list .d{grid-column:1/-1;color:var(--muted);font-size:14.5px}
   </section>
 
   <section class="in view" id="v-surplace" hidden>
-    <div class="sechead"><span>Sur place</span><h2>Où manger, où sortir, quoi faire, et les spots en vidéo</h2><p class="sub">Choisissez l'étape. Chaque carte ouvre l'adresse dans Maps ou la page de réservation, chaque vignette ouvre la vidéo YouTube du spot.</p></div>
+    <div class="sechead"><span>Sur place</span><h2>Où manger, où sortir, quoi faire</h2><p class="sub">Choisissez l'étape. Chaque carte ouvre l'adresse dans Maps ou la page de réservation. Les vidéos des spots sont dans l'itinéraire, en tête de chaque étape.</p></div>
     <div id="local"></div>
   </section>
 
@@ -596,18 +606,18 @@ var F={
 function gm(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);}
 function yt(id){return "https://www.youtube.com/watch?v="+id;}
 var VID={
- "Playa Venao":[["ZlZW2NX8gGE","Deux sessions à Playa Venao"],["PSgfR1_DQVA","Surf trip Venao et Santa Catalina"]],
- "Cambutal":[["U57Nn3JckQ0","Cambutal Surf Trip"],["AHso_ZFLDyg","Surfology, guide surf du Panama : Cambutal"]],
- "La Punta":[["QugMza1G11w","La Punta à marée haute"],["CYPiAnRgekg","Surfing « The Point », Santa Catalina"]],
- "El Estero":[["VNzJ3JjTNt8","Surf à Playa El Estero (brut)"],["UoPmjQs4Pc8","El Estero vu du drone"]],
- "Punta Brava":[["iknGjZDsbY8","Surf check à Punta Brava"]],
- "Paunch":[["uiHv_0fn8hA","Journée de rêve à Paunch (2023)"],["JNHZEZhw-ks","Paunch : la marche sur le reef"]],
- "Carenero Point":[["d1xa39qVzGs","Session de rêve à Isla Carenero"],["Gez_IpKOb8I","Carenero point break, session glassy"]],
- "Dumpers":[["5RYLSjMJLgM","Inner Dumpers"]],
- "Playa Bluff":[["mJtl2AJ80aM","Playa Bluff, gros jour"],["RQlmQ949grA","3 jours de tubes sur les beach breaks de Bocas"]],
- "Wizard Beach":[["ttuVcMPG5S0","Wizard Beach en longboard, petite houle"]],
- "Red Frog Beach":[["drFhbzS8JcE","Red Frog Beach, Bastimentos"]],
- "Silverbacks":[["WI3FGQnxNcw","Silverbacks, plus grosse houle de l'année"],["EAbiUjFPp1M","Taking on Silverbacks"]]
+ "Playa Venao":[["ZlZW2NX8gGE","Deux sessions à Playa Venao"],["PSgfR1_DQVA","Surf trip Venao et Santa Catalina"],["TulNx4eRy5M","Session au coucher du soleil (4K)"],["1qn7ksMMbXs","Venao, le tour de la baie"]],
+ "Cambutal":[["U57Nn3JckQ0","Cambutal Surf Trip"],["AHso_ZFLDyg","Surfology, guide surf : Cambutal"],["vCMX0fbkc6E","À la découverte de Cambutal"],["6VHQciAnnf0","Les plages de Cambutal"]],
+ "La Punta":[["QugMza1G11w","La Punta à marée haute"],["CYPiAnRgekg","Surfing « The Point »"],["Cl3CyvLZ97o","The Point et Playa Estero"],["hrYF8k4WQCA","Surf tour autour de Santa Catalina"]],
+ "El Estero":[["VNzJ3JjTNt8","Surf à Playa El Estero (brut)"],["UoPmjQs4Pc8","El Estero vu du drone"],["LkW7aBPiePA","Apprendre à surfer à El Estero"]],
+ "Punta Brava":[["iknGjZDsbY8","Surf check à Punta Brava"],["M0Tcxl-fC-8","Punta Brava, la vague devant le lodge"]],
+ "Paunch":[["uiHv_0fn8hA","Journée de rêve à Paunch (2023)"],["JNHZEZhw-ks","La marche sur le reef"],["iRxDOxdLTEw","Session à Paunch"],["VOAJUGWDLcw","Houle de pleine lune"],["DVwbTuNPnzw","Petites vagues à Paunch"]],
+ "Carenero Point":[["d1xa39qVzGs","Session de rêve à Isla Carenero"],["Gez_IpKOb8I","Point break, session glassy"],["c190LSzWNxg","Soul Carenero surfing sesh"],["9XOnIT-Ujvw","Surf Carenero"],["sCJFE-8KAng","Beaucoup de surf à Carenero"]],
+ "Dumpers":[["5RYLSjMJLgM","Inner Dumpers"],["7e6TB4RQWqM","Bocas, guide surf complet"],["M6Ll2e7DGOg","On Surfari à Bocas del Toro"]],
+ "Playa Bluff":[["mJtl2AJ80aM","Playa Bluff, gros jour"],["RQlmQ949grA","3 jours de tubes sur les beach breaks"],["cXyy-MgkcxY","Beach break barrels à Bluff"],["4F3E3b6MqqI","Petite houle à Bluff Beach"],["hJpiet1YO1Y","Bluff et Paunch"]],
+ "Wizard Beach":[["ttuVcMPG5S0","Wizard Beach en longboard"]],
+ "Red Frog Beach":[["drFhbzS8JcE","Red Frog Beach, Bastimentos"],["wyh7jgG8Hpw","Red Frog Beach, la plage"],["xL5iOhktxz8","Carenero, Bastimentos et Red Frog"]],
+ "Silverbacks":[["WI3FGQnxNcw","Plus grosse houle de l'année"],["EAbiUjFPp1M","Taking on Silverbacks"],["BLxlIU1fPB0","La plus grosse houle jamais vue (brut)"],["tHE37k4dYys","Strike mission, énorme Silverbacks"],["PglZGQEYahs","Huge barrels in Panama"]]
 };
 var LOCAL={
  venao:{note:"Venao est un hameau de plage : tout est à pied le long de la baie. Prévoyez des espèces, le distributeur le plus sûr est à Pedasí, à 30 min.",
@@ -681,13 +691,11 @@ function lcol(title,cls,items){var h="<div class=\"lcol "+cls+"\"><div class=\"g
   items.forEach(function(x){h+="<article class=\"card "+cls+"\"><b>"+x[0]+"</b><p>"+x[1]+"</p><div class=\"go\">"+x[2].map(function(l){return "<a href=\""+l[1]+"\" target=\"_blank\" rel=\"noopener\">"+(l[0]==="Maps"?"Voir sur Maps":l[0])+" ↗</a>";}).join("")+"</div></article>";});
   return h+"</div>";}
 function renderLocal(){
-  var k=localStage,l=LOCAL[k],v=vidsFor(k);
+  var k=localStage,l=LOCAL[k];
   var h="<div class=\"staybar\"><div class=\"tabs\" role=\"tablist\">";
   LORDER.forEach(function(x){h+="<button type=\"button\" class=\"tab\" role=\"tab\" data-k=\""+x+"\" aria-selected=\""+(x===k)+"\" style=\"--c:"+COL[S[x].coast][0]+"\">"+S[x].name+" · "+lcount(x)+"</button>";});
   h+="</div><span class=\"when\" style=\"font-weight:700;color:var(--muted)\">"+F[k].when+"</span></div><p class=\"sub\" style=\"margin:10px 0 14px\">"+l.note+"</p>";
-  h+="<h3>Les spots en vidéo · "+v.length+"</h3><div class=\"vids\">";
-  v.forEach(function(x){h+="<a class=\"vid\" href=\""+yt(x[1])+"\" target=\"_blank\" rel=\"noopener\"><span class=\"th\"><img src=\"https://i.ytimg.com/vi/"+x[1]+"/mqdefault.jpg\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\"><em>▶</em></span><small>"+x[0]+"</small><b>"+x[2]+"</b></a>";});
-  h+="</div><div class=\"lgrid\">"+lcol("Restaurants","g0",l.eat)+lcol("Bars et soirées","g2",l.bars)+lcol("Activités","g3",l.todo)+"</div>";
+  h+="<div class=\"lgrid\">"+lcol("Restaurants","g0",l.eat)+lcol("Bars et soirées","g2",l.bars)+lcol("Activités","g3",l.todo)+"</div>";
   h+="<div class=\"sec\" style=\"margin-top:16px\"><h3>Pour aller plus loin</h3><div class=\"links\">"+l.guides.map(function(g){return "<a href=\""+g[1]+"\" target=\"_blank\" rel=\"noopener\">"+g[0]+" ↗</a>";}).join("")+"</div></div>";
   localEl.innerHTML=h;
   localEl.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){localStage=b.getAttribute("data-k");renderLocal();});});
@@ -712,10 +720,14 @@ function renderPanel(k,dayIdx){
   var h="<div class=\"tabs\" role=\"tablist\">";
   ORDER.forEach(function(x){h+="<button type=\"button\" class=\"tab\" role=\"tab\" data-k=\""+x+"\" aria-selected=\""+(x===k)+"\" style=\"--c:"+COL[S[x].coast][0]+"\">"+S[x].name+"</button>";});
   h+="</div><div class=\"phead\"><span class=\"tag\">"+(s.coast==="pac"?"Côte Pacifique":s.coast==="car"?"Côte Caraïbe":"Arrivée et départ")+"</span><h2>"+s.name+"</h2><span class=\"when\">"+f.when+"</span><p>"+f.intro+"</p></div>";
+  var nv=0;f.spots.forEach(function(x){nv+=(VID[x[0]]||[]).length;});
+  h+="<div class=\"sec\"><h3>"+f.spotsTitle+(nv?" · "+nv+" vidéos":"")+"</h3><div class=\"spots\">";
+  f.spots.forEach(function(x){var p=x[1]?x[1].split(":"):null,vs=VID[x[0]]||[];
+    h+="<div class=\"spotrow\"><div class=\"sh\"><span class=\"n\">"+x[0]+"</span>"+(p?"<span class=\"pill "+p[0]+"\">"+p[1]+"</span>":"")+"</div><p class=\"d\">"+x[2]+"</p>";
+    if(vs.length){h+="<div class=\"vstrip\">";vs.forEach(function(v){h+="<a class=\"vid\" href=\""+yt(v[0])+"\" target=\"_blank\" rel=\"noopener\"><span class=\"th\"><img src=\"https://i.ytimg.com/vi/"+v[0]+"/mqdefault.jpg\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\"><em>▶</em></span><b>"+v[1]+"</b></a>";});h+="</div>";}
+    h+="</div>";});
+  h+="</div></div>";
   h+="<div class=\"arr\"><span class=\"k\">Pour y arriver</span><span>"+(k==="pc"&&dayIdx>=13?"Dimanche 24 : vol Air Panama depuis Bocas del Toro, 1 h, 130 à 240 $ par personne.":ARR[k])+"</span></div>";
-  h+="<div class=\"sec\"><h3>"+f.spotsTitle+"</h3><ul class=\"list\">";
-  f.spots.forEach(function(x){var p=x[1]?x[1].split(":"):null;h+="<li><span class=\"n\">"+x[0]+"</span>"+(p?"<span class=\"pill "+p[0]+"\">"+p[1]+"</span>":"<span></span>")+"<span class=\"d\">"+x[2]+"</span>"+(VID[x[0]]?"<span class=\"go\"><a class=\"ytb\" href=\""+yt(VID[x[0]][0][0])+"\" target=\"_blank\" rel=\"noopener\">▶ Voir le spot en vidéo</a></span>":"")+"</li>";});
-  h+="</ul></div>";
   h+="<button type=\"button\" class=\"cta wide\" style=\"background:var(--c)\" data-open=\"logements\">Voir les "+count(k)+" logements à "+s.name+" →</button>";
   if(LOCAL[k])h+="<button type=\"button\" class=\"cta wide\" style=\"background:var(--ink);margin-top:-8px\" data-open=\"surplace\">Restos, bars, soirées et activités ("+lcount(k)+") →</button>";
   var nx=f.next,last=k==="pc"&&dayIdx>=13;if(last)nx=["Lundi 25","Vol retour depuis Tocumen","Prévoyez 45 min de trajet depuis Casco Viejo, plus aux heures de pointe."];
