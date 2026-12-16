@@ -577,6 +577,13 @@ body[data-view=home] .search,body[data-view=home] .fscroll,body[data-view=home] 
 .tcard .pill,.tcard .need{white-space:normal;text-align:left}
 .xbtn#dClose{min-width:40px;min-height:40px}
 .snotes{margin:0;font-size:14px;line-height:1.5;white-space:pre-line}
+.stag{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:3px 8px 3px 6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff!important;background:#5F6673;white-space:nowrap}
+.stag svg{width:11px;height:11px;color:#fff}.stag.s-gallo{background:#B8430F}.stag.s-long{background:#1F4E79}
+.stags{display:flex;gap:6px;flex-wrap:wrap}
+.siteseg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,auto);gap:3px;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:3px}
+.siteseg button{border:0;background:transparent;border-radius:8px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.siteseg button.on{background:var(--ink);color:var(--surface)}
+@media (max-width:720px){.siteseg{display:grid;grid-auto-columns:minmax(0,1fr);width:100%;flex:1 1 100%}.siteseg button{padding:11px 4px}}
 .mcal-h{margin:16px 4px 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:720px){
   .band-in{flex-wrap:nowrap;align-items:center;padding-block:10px;gap:10px}
@@ -642,6 +649,7 @@ body[data-view=home] .search,body[data-view=home] .fscroll,body[data-view=home] 
         <button id="tabList" role="tab" data-view="list">Recherche</button>
         <button id="tabTimeline" role="tab" data-view="timeline">Timeline</button>
       </div>
+      <div class="siteseg" id="siteSeg" role="group" aria-label="Filtrer par site"><button data-site="">Tous les sites</button><button data-site="LE GALLO">Le Gallo</button><button data-site="LONGCHAMP">Longchamp</button></div>
       <label class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
         <input id="q" type="search" placeholder="Rechercher un événement, une personne…" aria-label="Rechercher"></label>
       <div class="fscroll" id="fscroll">
@@ -813,9 +821,10 @@ function renderNow(){
   requestAnimationFrame(()=>{ const c=document.querySelector('.mchip.on'), w=c&&c.parentElement; if(w&&w.scrollWidth>w.clientWidth) w.scrollLeft=Math.max(0,c.offsetLeft-w.offsetLeft-40); });
   if(S.view==='timeline' && matchMedia('(max-width:720px)').matches) S.view='home';
   document.body.dataset.view=S.view;
+  document.querySelectorAll('#siteSeg button').forEach(b=>b.classList.toggle('on',b.dataset.site===(S.f.site||'')));
   renderOverview(); renderFilters();
   const list=filtered();
-  { const f=S.f, act=f.q||f.cats.size||f.person||f.status||f.prio||f.site||f.month||f.quick, fb=$('#fbanner');
+  { const f=S.f, act=f.q||f.cats.size||f.person||f.status||f.prio||(f.site&&f.site!=='LE GALLO'&&f.site!=='LONGCHAMP')||f.month||f.quick, fb=$('#fbanner');
     fb.hidden=!(act && (S.view==='home'||S.view==='calendar'));
     if(!fb.hidden) fb.innerHTML=`<span><b>Filtres actifs</b> · ${list.length} événement${list.length>1?'s':''} sur ${S.events.size}</span><button class="btn" data-reset>Tout afficher</button>`; }
   $('#count').textContent = `${list.length} / ${S.events.size} événement${S.events.size>1?'s':''}`;
@@ -1030,7 +1039,7 @@ function tcard(e,n){
       <div class="tc-time">${esc(e.hours|| (multi?fmtRange(e):'Horaire à préciser'))}</div>
       ${multi?`<div class="tc-day"><span style="width:${(n-a+1)/(b-a+1)*100}%"></span></div>`:''}</div>
     <div class="tc-body">
-      ${e.site||e.lieu?`<div class="tc-row">${HI.pin}<span class="nmx"><b>${esc(titleCase(e.site)||'')}</b>${e.lieu?' · '+esc(e.lieu):''}</span></div>`:''}
+      ${e.site||e.lieu?`<div class="tc-row">${e.site?siteTag(e):HI.pin}<span class="nmx">${e.lieu?esc(e.lieu):''}</span></div>`:''}
       <div class="tc-row">${(e.resp||[]).length?avs(e.resp,3):HI.user}<span class="nmx">${esc(respNames(e)||'Responsable à définir')}</span></div>
       ${e.attendance?`<div class="tc-row">${HI.ppl}<span class="nmx"><b>${esc(e.attendance)}</b> personne${/^1$/.test(e.attendance)?'':'s'} attendue${/^1$/.test(e.attendance)?'':'s'}</span></div>`:''}
       ${e.dateNote?`<div class="tc-row"><span class="pill st-warn"><i></i>${esc(e.dateNote)}</span></div>`:''}
@@ -1038,10 +1047,11 @@ function tcard(e,n){
       ${p!=null?`<div class="tc-row"><span class="mbar" style="width:100%"><span style="width:${p*100}%"></span></span><span class="mono" style="font-size:11.5px">${Math.round(p*100)}%</span></div>`:''}
     </div></button>`;
 }
+function siteTag(e){ return (e.site||'').split(/\s*&\s*/).filter(Boolean).map(x=>{ const u=x.trim().toUpperCase(); return `<span class="stag ${u.includes('GALLO')?'s-gallo':u.includes('LONGCHAMP')?'s-long':''}">${HI.pin}${esc(titleCase(x.trim()))}</span>`; }).join(''); }
 function urow(e){ const a=dn(e.start), d=dObj(a), c=cat(e.cat), cd=cdText(e);
     return `<button class="uprow ${isCancel(e)?'cx':''}" data-open="${e.id}" style="--c:${c.color}"><span class="update"><small>${DOWF[d.getUTCDay()].slice(0,3)}</small><b>${d.getUTCDate()}</b><small>${MSHORT[d.getUTCMonth()]}</small></span>
       <span class="upmain"><span class="upname">${e.milestone?'◆ ':''}${esc(e.name)}</span>
-        <span class="upmeta"><span class="badge" style="--c:${c.color}"><i></i>${esc(c.name)}</span>${dur(e)>1?`<span>${HI.clock}${fmtRange(e)}</span>`:''}${e.hours?`<span>${dur(e)>1?'':HI.clock}${esc(e.hours)}</span>`:''}${e.site?`<span>${HI.pin}${esc(titleCase(e.site))}</span>`:''}${(e.resp||[]).length?`<span class="mx">${avs(e.resp,2)}${esc(respNames(e))}</span>`:''}${e.attendance?`<span class="mx">${HI.ppl}${esc(e.attendance)}</span>`:''}</span></span>
+        <span class="upmeta">${siteTag(e)}<span class="badge" style="--c:${c.color}"><i></i>${esc(c.name)}</span>${dur(e)>1?`<span>${HI.clock}${fmtRange(e)}</span>`:''}${e.hours?`<span>${dur(e)>1?'':HI.clock}${esc(e.hours)}</span>`:''}${(e.resp||[]).length?`<span class="mx">${avs(e.resp,2)}${esc(respNames(e))}</span>`:''}${e.attendance?`<span class="mx">${HI.ppl}${esc(e.attendance)}</span>`:''}</span></span>
       <span class="upright">${isCancel(e)?'<span class="pill st-bad"><i></i>Annulé</span>':`<span class="cd ${cd.c}">${cd.t}</span>`}${eff(e)==='conditionnel'?'<span class="pill st-warn"><i></i>Sous condition</span>':''}${isLate(e)?'<span class="pill st-bad"><i></i>En retard</span>':''}</span></button>`; }
 function renderHome(list){
   if(S.selDay==null) S.selDay=todayN;
@@ -1201,7 +1211,7 @@ function renderList(list){
       <td class="l-name">${e.milestone?'◆ ':''}${esc(e.name)}${e.dateNote?`<small>${esc(e.dateNote)}</small>`:''}</td>
       <td><span class="badge" style="--c:${c.color}"><i></i>${esc(c.name)}</span></td>
       <td><span style="display:inline-flex;align-items:center;gap:8px">${avs(e.resp,3)}<span style="font-size:12.5px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block">${esc(respNames(e)||'—')}</span></span></td>
-      <td class="site">${esc(titleCase(e.site)||'—')}</td>
+      <td class="site">${siteTag(e)||'—'}</td>
       <td class="mono" style="font-size:12px;max-width:170px">${esc(e.hours||'—')}</td>
       <td class="mono" style="font-size:12.5px">${esc(e.attendance||'—')}</td>
       <td>${S.canWrite?`<span class="pick">${stPill(e)}<select class="inl" data-inl="status" data-id="${e.id}" aria-label="Statut">${MANUAL.map(k=>opt(k,k==='auto'?'Auto · '+STATUS[eff({...e,status:'auto'})].label:STATUS[k].label,e.status||'auto')).join('')}</select></span>`:stPill(e)}</td>
@@ -1231,7 +1241,7 @@ function renderDrawer(force){
       ${isCancel(e)?'<div class="cancel-banner">Événement annulé : il reste visible, barré, dans le planning.</div>':''}</div>
      <div class="dbody"><div class="dsec">
        ${row(HI.clock,`<b>${titleCase(longDate(dn(e.start)))}${dur(e)>1?' → '+longDate(dn(e.end)):''}</b>${e.hours?`<span>${esc(e.hours)}</span>`:''}${e.dateNote?`<span>${esc(e.dateNote)}</span>`:''}`)}
-       ${e.site||e.lieu?row(HI.pin,`<b>${esc(titleCase(e.site)||e.lieu)}</b>${e.site&&e.lieu?`<span>${esc(e.lieu)}</span>`:''}`):''}
+       ${e.site||e.lieu?row(HI.pin,`${e.site?`<div class="stags">${siteTag(e)}</div>`:`<b>${esc(e.lieu)}</b>`}${e.site&&e.lieu?`<span>${esc(e.lieu)}</span>`:''}`):''}
        ${row(HI.user,(e.resp||[]).length?`<div class="resp">${e.resp.map(r=>`<span class="rchip">${av(r)}${esc(person(r).name)}&nbsp;</span>`).join('')}</div>`:'<span>Responsable à définir</span>')}
        ${e.attendance?row(HI.ppl,/^[\d\s\/–-]+$/.test(e.attendance)?`<b>${esc(e.attendance)} personnes attendues</b>`:`<b>${esc(e.attendance)}</b>`):''}
      </div>
@@ -1713,6 +1723,7 @@ document.addEventListener('click',ev=>{
   if(t.hasAttribute('data-upall')){ S.upAll=!S.upAll; render(); return; }
   if(t.dataset.catf){ const c=t.dataset.catf; S.f.cats.has(c)?S.f.cats.delete(c):S.f.cats.add(c); prefs(); render(); return; }
   if(t.dataset.calm){ S.calMonth=t.dataset.calm; S.calDay=null; prefs(); render(); return; }
+  if(t.dataset.site!=null && t.closest('#siteSeg')){ S.f.site=t.dataset.site; prefs(); render(); return; }
   if(t.dataset.calday){ S.calDay=+t.dataset.calday; render(); return; }
   if(t.dataset.addday){ return addEvent(false,t.dataset.addday); }
   if(t.dataset.view){ S.view=t.dataset.view; prefs(); try{ history.replaceState(null,'','#'+({list:'liste',calendar:'calendrier',home:'apercu'}[S.view]||'timeline')); }catch{} render(); return; }
