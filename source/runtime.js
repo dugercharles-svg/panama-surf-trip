@@ -52,19 +52,22 @@ function patch(parent, old, now) {
 // Panier gardé d'une visite à l'autre, et bouton retour du navigateur.
 try { const c = JSON.parse(localStorage.getItem('veine-panier') || '[]'); if (Array.isArray(c)) app.state.cart = c; } catch (e) {}
 const ROUTES = { boutique: 'Le vestiaire', looks: 'Les looks', bois: 'Le bois', avis: 'Les avis', produit: 'La pièce' };
+const TITLES = { boutique: 'The wardrobe', looks: 'The looks', bois: 'The wood', avis: 'Reviews', produit: 'The piece' }, isEn = () => app.state.lang === 'en';
+try { const q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('veine-langue'); if (q === 'en') app.state.lang = 'en'; } catch (e) {}
 const fromUrl = () => { const h = location.hash.slice(1); return ROUTES[h] ? h : 'home'; };
-const title = () => { document.title = (ROUTES[app.state.screen] ? ROUTES[app.state.screen] + ', ' : '') + 'Veine, le bois habille la table'; };
+const title = () => { const r = (isEn() ? TITLES : ROUTES)[app.state.screen]; document.title = (r ? r + ', ' : '') + (isEn() ? 'Veine, wood dresses the table' : 'Veine, le bois habille la table'); document.documentElement.lang = app.state.lang; };
 try { const n = Number(sessionStorage.getItem('veine-piece')); if (n > 0 && n < 8) app.state.prod = n; } catch (e) {}
 app.state.screen = fromUrl(); history.replaceState({ y: 0 }, '');
-let tree = [], cart = app.state.cart, screen = app.state.screen;
+let tree = [], cart = app.state.cart, screen = app.state.screen, lang = app.state.lang;
 app.changed = () => {
   const s = app.state;
   if (s.screen !== screen) { if (!app.back) { history.replaceState({ y: app.el ? app.el.scrollTop : 0 }, ''); history.pushState({ y: 0 }, '', s.screen !== 'home' ? '#' + s.screen : location.pathname + location.search); } screen = s.screen; title(); }
+  if (s.lang !== lang) { lang = s.lang; title(); try { localStorage.setItem('veine-langue', lang); } catch (e) {} const u = new URL(location.href); if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); history.replaceState(history.state, '', u); }
   if (s.cart !== cart) { cart = s.cart; try { localStorage.setItem('veine-panier', JSON.stringify(cart)); } catch (e) {} }
   try { sessionStorage.setItem('veine-piece', s.prod); } catch (e) {}
   const next = build(tpl.content.childNodes, app.renderVals(), '', []); patch(root, tree, next); tree = next;
 };
 addEventListener('popstate', (e) => { app.back = true; app.setState({ screen: fromUrl(), open: false }); app.back = false; if (app.el) app.el.scrollTop = (e.state && e.state.y) || 0; });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && app.state.open) app.setState({ open: false }); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && (app.state.open || app.state.langOpen)) app.setState({ open: false, langOpen: false }); });
 title(); app.changed(); app.componentDidMount();
 })();

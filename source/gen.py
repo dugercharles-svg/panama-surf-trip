@@ -13,8 +13,31 @@ def src():
     s=re.sub(r'@@NEXT\|(\w+)\|(#\w+)\|([^@]+)@@',lambda m:f'<section class="wrap" style="padding-top: 72px; padding-bottom: 32px"><button type="button" class="next" onClick="{{{{{m[1]}}}}}" style="background: {m[2]}"><span><span style="display: block; font-weight: 600">Page suivante</span><span class="h1" style="display: block">{m[3]}</span></span><span class="go" aria-hidden="true">@@ARW@@</span></button></section>',s)
     for k,v in M.items(): s=s.replace(f'@@{k}@@',v)
     return s
+# Traduction : chaque texte fixe du gabarit devient un repère, avec sa version anglaise obligatoire
+from en import EN,SAME
+def tidy(b,j):
+    K={}; bad=set()
+    def one(t):
+        c=t.strip()
+        if not re.search(r'[A-Za-zÀ-ÿ]',c) or c in SAME: return t
+        if c not in EN: bad.add(c); return t
+        i=K.setdefault(c,len(K)); return t.replace(c,'{{x.t%d}}'%i)
+    def seg(t):
+        t=re.sub(r'\{\{([\w.]+)\}\} €',r'{{x.eb}}{{\1}}{{x.ea}}',t)
+        return ''.join(p if p.startswith('{{') else one(p) for p in re.split(r'(\{\{[^}]*\}\})',t))
+    b=re.sub(r'>([^<>]+)<',lambda m:'>'+seg(m[1])+'<',b)
+    b=re.sub(r'(aria-label|alt|placeholder)="([^"]+)"',lambda m:f'{m[1]}="{seg(m[2])}"',b)
+    # données du script : tout texte français connu, et contrôle des oublis
+    for c in EN:
+        if c not in K and ("'"+c+"'") in j: K[c]=len(K)
+    a=j.index('const P = '); z=j.index('// pièces de la table')
+    for c in re.findall(r"'([^'\n]*)'",j[a:z]):
+        if re.search(r'[à-ÿ]|[A-Za-z]{3,}.* ',c) and c not in EN and not re.search(r'look|Look |engrav|grav|@@|^, |thème|^(Add|View|Voir|Ajouter) $|^(card|chip) ',c): bad.add(c)
+    assert not bad,sorted(bad)
+    X=json.dumps([[c,EN[c]] for c in K],ensure_ascii=False)
+    return b,j.replace('/*TXT*/[]',X)
 if __name__=='__main__':
-    I=json.load(open('ids.json')); s=open('head.txt').read()+src()+open('js.txt').read()
+    I=json.load(open('ids.json')); B,J=tidy(src(),open('js.txt').read()); s=open('head.txt').read()+B+J
     for k in F: s=s.replace(f'@@{k}@@',I[k])
     for f,t,w,h in(('Main','Site, mobile',390,844),('Ordinateur','Site, ordinateur',1440,900)):
         o=s.replace('@@TITLE@@',t).replace('@@W@@',str(w)).replace('@@H@@',str(h)); assert '@@' not in o,re.findall('@@.{20}',o)[:3]

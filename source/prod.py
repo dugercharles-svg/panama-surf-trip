@@ -1,16 +1,17 @@
 # maquette -> prod : mêmes sources (head/body/js), un seul geste pour garder les deux identiques
 import re,shutil,pathlib,gen
+B,J=gen.tidy(gen.src(),open('js.txt').read())
 O=pathlib.Path('dist'); shutil.rmtree(O,ignore_errors=True); (O/'img').mkdir(parents=True); (O/'fonts').mkdir()
 F={k:v+'.webp' for k,v in gen.F.items()}
 def img(s):
     for k,v in F.items(): s=s.replace(f'@@{k}@@',v)
     return s
 css=re.search(r'<style>(.*?)</style>',open('head.txt').read(),re.S)[1].replace('100vh','100dvh'); css=img(css).replace('/_blob/','img/')
-body=img(gen.src()).replace('/_blob/','img/').replace('height: 100vh','height: 100dvh')
+body=img(B).replace('/_blob/','img/').replace('height: 100vh','height: 100dvh')
 body=re.sub(r'<sc-for list="([^"]*)" as="(\w+)"[^>]*>',r'<template data-for="\1" data-as="\2">',body)
 body=re.sub(r'<sc-if value="([^"]*)"[^>]*>',r'<template data-if="\1">',body)
 body=re.sub(r'</sc-(for|if)>','</template>',body).replace('</x-dc>','')
-js=img(re.search(r'<script[^>]*>(.*?)</script>',open('js.txt').read(),re.S)[1]).replace("const b = '/_blob/'","const b = 'img/'")
+js=img(re.search(r'<script[^>]*>(.*?)</script>',J,re.S)[1]).replace("const b = '/_blob/'","const b = 'img/'")
 ff="@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/bricolage.woff2) format('woff2')}"
 html=f'''<!doctype html>
 <html lang="fr">

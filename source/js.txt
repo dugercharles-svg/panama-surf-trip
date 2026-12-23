@@ -1,6 +1,6 @@
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@@W@@,"height":@@H@@}}'>
 class Component extends DCLogic {
-state = { screen: 'home', cat: 0, color: false, prod: 0, gal: 0, ini: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 5, part: 0, wipe: '', prob: 0, probAuto: true, step: 0, stepAuto: true, flip: 0 };
+state = { screen: 'home', cat: 0, color: false, prod: 0, gal: 0, ini: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 5, part: 0, wipe: '', prob: 0, probAuto: true, step: 0, stepAuto: true, flip: 0, lang: 'fr', langOpen: false };
 scroller = (el) => { this.el = el; };
 componentDidMount() {
 this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,9 +17,12 @@ this.t1 = setTimeout(() => this.go({ screen: to, step: 0, stepAuto: true, ...ext
 this.t2 = setTimeout(() => this.setState({ wipe: '' }), 1320);
 }
 renderVals() {
-const b = '/_blob/';
+const b = '/_blob/', E = this.state.lang === 'en' ? 1 : 0;
+const X = /*TXT*/[];
+const x = { eb: E ? '€' : '', ea: E ? '' : ' €' }, EN = {}; X.forEach((t, i) => { x['t' + i] = t[E]; EN[t[0]] = t[1]; });
+const tr = (v) => E && typeof v === 'string' && EN[v] ? EN[v] : v, all2 = (a) => a.map((q) => q.map(tr));
 // nom, phrase, prix, rayon, look, présentation, détails, dimensions, photos calme / couleur / veines
-const P = [
+const P = all2([
 ['Assiettes Galet', 'Les deux', 39, 1, 0, 'Deux assiettes aux bords doux, l’une plus grande que l’autre. On dirait qu’une rivière les a dessinées.', 'Deux assiettes en acacia massif, une grande et une petite, bord relevé pour garder la sauce.', '[Dimensions à confirmer avec l’atelier]', '@@a0@@', '@@k0@@', '@@z0@@', 'Deux assiettes en bois aux formes de galet'],
 ['Plateau L’Apéro', 'Et ses trois bols', 45, 3, 2, 'Trois bols posés sur un long plateau. Vous arrivez au salon, l’apéro est déjà servi.', 'Un plateau et trois bols en acacia massif. Les bols s’enlèvent et servent aussi seuls.', '[Dimensions à confirmer avec l’atelier]', '@@a1@@', '@@k1@@', '@@z1@@', 'Trois bols en bois sur un plateau allongé'],
 ['Saladier Mosaïque', 'Et ses couverts', 59, 3, 2, 'Un grand saladier assemblé pièce par pièce, comme une marqueterie. Posé au milieu, il suffit.', 'Un saladier en acacia assemblé, livré avec ses deux couverts de service.', '[Dimensions à confirmer avec l’atelier]', '@@a2@@', '@@k2@@', '@@z2@@', 'Grand saladier en bois assemblé et ses deux couverts'],
@@ -28,58 +31,60 @@ const P = [
 ['Planche Damier', 'Bois de bout', 69, 2, 1, 'Des centaines de petits carrés de bois, posés debout. La lame glisse entre les fibres au lieu de les couper.', 'Une planche épaisse en bois de bout, avec une rigole qui retient le jus et deux prises sur les côtés.', '45 × 30 cm. [Épaisseur à confirmer]', '@@a5@@', '@@k5@@', '@@z5@@', 'Planche à découper en damier de bois'],
 ['Sets Cercle', 'Les quatre', 39, 1, 2, 'Quatre disques de bois qui encadrent l’assiette. La table a l’air mise, même un mardi.', 'Quatre sets de table ronds en acacia. Ils servent aussi de dessous de plat.', '[Diamètre à confirmer avec l’atelier]', '@@a6@@', '@@k6@@', '@@z6@@', 'Quatre sets de table ronds en bois'],
 ['La Brigade', 'Six ustensiles', 59, 2, 1, 'Six ustensiles en noyer qui respectent vos poêles, et qu’on laisse dehors parce qu’ils sont beaux.', 'Cuillère, cuillère ajourée, louche, spatule, pelle ajourée et cuillère à spaghettis, en noyer massif.', '[Dimensions à confirmer avec l’atelier]', '@@a7@@', '@@k7@@', '@@z7@@', 'Six ustensiles de cuisine en noyer']
-];
-const L = [
+]);
+const L = all2([
 ['Tête-à-tête', 'Un dîner à deux, sans nappe. Le bois suffit.', 99, [0, 3, 4], '#EFBFC8', '@@c1@@', 'Deux mains gantées de bleu croisent une fourchette et une cuillère en bois comme des épées', '3 pièces'],
 ['Dimanche', 'Le poulet, la salade, le tablier au crochet. La cuisine est ouverte, on vous regarde faire.', 159, [5, 7, 2], '#F0DDA0', '@@c2@@', 'Une planche en bois portée sous le bras comme une pochette, des ustensiles dans la poche du manteau', '3 pièces'],
 ['Grande tablée', 'Quatre chaises, quatre couverts, un saladier au milieu. Il reste à appeler les autres.', 189, [0, 0, 3, 3, 6, 2], '#CBD8AC', '@@c3@@', 'Une personne en costume bleu porte un saladier en bois en guise de chapeau et une pile de bols', '4 personnes']
-];
+]);
 const s = this.state, p = P[s.prod], lk = L[p[4]], ini = s.ini.trim(), canEngr = s.prod === 0;
 const engr = canEngr && ini, price = p[2] + (engr ? 8 : 0);
 const sum = (l) => l[3].reduce((a, i) => a + P[i][2], 0);
 const pic = (on, bg) => ({ on, cls: on ? 'chip cur' : 'chip' });
-const put = (id, title, sub, pr, img) => this.setState({ open: true, paid: false, cart: s.cart.some((l) => l.id === id) ? s.cart.map((l) => l.id === id ? { ...l, qty: l.qty + 1 } : l) : [...s.cart, { id, qty: 1, price: pr, title, sub, img }] });
+const put = (id) => this.setState({ open: true, paid: false, cart: s.cart.some((l) => l.id === id) ? s.cart.map((l) => l.id === id ? { ...l, qty: l.qty + 1 } : l) : [...s.cart, { id, qty: 1 }] });
+const line = (l) => { const [k, g] = String(l.id).split('|'), n = Number(k.slice(1)); if (k[0] === 'l' && L[n]) return { id: l.id, qty: l.qty, price: L[n][2], title: E ? L[n][0] + ' look' : 'Look ' + L[n][0], sub: [...new Set(L[n][3])].map((q) => P[q][0]).join(', '), img: b + L[n][5] }; return P[n] ? { id: l.id, qty: l.qty, price: P[n][2] + (g ? 8 : 0), title: P[n][0], sub: P[n][1] + (g ? (E ? ', engraved “' + g + '”' : ', gravé «\u00a0' + g + '\u00a0»') : ''), img: b + P[n][8] } : null; };
 const qty = (id, n) => this.setState({ paid: false, cart: s.cart.map((l) => l.id === id ? { ...l, qty: l.qty + n } : l).filter((l) => l.qty > 0) });
-const count = s.cart.reduce((a, l) => a + l.qty, 0);
-const all = P.map((d, i) => ({ id: 'p' + i, i, cat: d[3], look: d[4], name: d[0], note: d[1], price: d[2], img: b + d[8], col: b + d[9], alt: d[11], openLabel: 'Voir ' + d[0], open: () => this.go({ screen: 'produit', prod: i, gal: 0, ini: '' }), quickLabel: 'Ajouter ' + d[0] + ' au panier', quick: () => put('p' + i, d[0], d[1], d[2], b + d[8]) }));
+const lines = s.cart.map(line).filter(Boolean), count = lines.reduce((a, l) => a + l.qty, 0);
+const all = P.map((d, i) => ({ id: 'p' + i, i, cat: d[3], look: d[4], name: d[0], note: d[1], price: d[2], img: b + d[8], col: b + d[9], alt: d[11], openLabel: (E ? 'View ' : 'Voir ') + d[0], open: () => this.go({ screen: 'produit', prod: i, gal: 0, ini: '' }), quickLabel: E ? 'Add ' + d[0] + ' to cart' : 'Ajouter ' + d[0] + ' au panier', quick: () => put('p' + i) }));
 const outfit = (list, on) => list.map((d, i) => ({ ...d, cls: on(i) ? 'card on' : 'card' }));
-const looks = L.map((l, i) => ({ id: 'l' + i, name: l[0], d: l[1], price: l[2], save: sum(l) - l[2], bg: l[4], img: b + l[5], alt: l[6], n: l[7], cls: i % 2 ? 'look alt' : 'look', items: [...new Set(l[3])].map((j) => { const n = l[3].filter((x) => x === j).length; return { id: 'i' + j, name: (n > 1 ? n + ' × ' : '') + P[j][0], price: P[j][2] * n, img: all[j].img, open: all[j].open }; }), add: () => put('l' + i, 'Look ' + l[0], [...new Set(l[3])].map((j) => P[j][0]).join(', '), l[2], b + l[5]) }));
-const T = ['Tout', 'La qualité', 'Le style', 'Cadeau'], topic = T[s.topic].toLowerCase();
-const S = [['Chaque carré est unique', 'Le bois est coupé en travers, puis assemblé. On voit les cernes de l’arbre, et aucun carré ne ressemble à son voisin.', '40%', '44%'], ['La lame ne marque presque pas', 'Le couteau passe entre les fibres au lieu de les trancher. Le fil de vos lames dure plus longtemps.', '62%', '62%'], ['Une rigole qui retient le jus', 'Creusée tout autour, elle garde le jus du poulet ou des tomates sur la planche.', '27%', '78%'], ['Des bords adoucis', 'Les angles sont arrondis et poncés. On la porte à deux mains sans accroc.', '76.500%', '21%']];
-const D = [['Le set d’abord', 'Un cercle de bois qui dessine la place de chacun.'], ['L’assiette et le bol', 'Deux formes douces, posées de travers si vous voulez.'], ['Les couverts pour finir', 'Fourchette à gauche, couteau et cuillère à droite. La table est prête.']];
-const Q = [['Votre spatule fond.', 'Le plastique ramollit contre une poêle chaude. Le bois ne fond pas.', '@@q0@@', 'Une spatule en plastique noir fond et coule hors d’une poêle'], ['Votre poêle se raye.', 'Le métal griffe le revêtement. Le bois glisse dessus.', '@@q1@@', 'Une fourchette en métal raye le fond d’une poêle noire'], ['Votre table ressemble à toutes les autres.', 'Ici, chaque pièce a ses propres veines. Personne n’a la vôtre.', '@@q2@@', 'Une personne disparaît devant un mur d’assiettes blanches identiques']];
+const looks = L.map((l, i) => ({ id: 'l' + i, name: l[0], d: l[1], price: l[2], save: sum(l) - l[2], bg: l[4], img: b + l[5], alt: l[6], n: l[7], cls: i % 2 ? 'look alt' : 'look', items: [...new Set(l[3])].map((j) => { const n = l[3].filter((x) => x === j).length; return { id: 'i' + j, name: (n > 1 ? n + ' × ' : '') + P[j][0], price: P[j][2] * n, img: all[j].img, open: all[j].open }; }), add: () => put('l' + i) }));
+const T = ['Tout', 'La qualité', 'Le style', 'Cadeau'].map(tr), topic = T[s.topic].toLowerCase();
+const S = all2([['Chaque carré est unique', 'Le bois est coupé en travers, puis assemblé. On voit les cernes de l’arbre, et aucun carré ne ressemble à son voisin.', '40%', '44%'], ['La lame ne marque presque pas', 'Le couteau passe entre les fibres au lieu de les trancher. Le fil de vos lames dure plus longtemps.', '62%', '62%'], ['Une rigole qui retient le jus', 'Creusée tout autour, elle garde le jus du poulet ou des tomates sur la planche.', '27%', '78%'], ['Des bords adoucis', 'Les angles sont arrondis et poncés. On la porte à deux mains sans accroc.', '76.500%', '21%']]);
+const D = all2([['Le set d’abord', 'Un cercle de bois qui dessine la place de chacun.'], ['L’assiette et le bol', 'Deux formes douces, posées de travers si vous voulez.'], ['Les couverts pour finir', 'Fourchette à gauche, couteau et cuillère à droite. La table est prête.']]);
+const Q = all2([['Votre spatule fond.', 'Le plastique ramollit contre une poêle chaude. Le bois ne fond pas.', '@@q0@@', 'Une spatule en plastique noir fond et coule hors d’une poêle'], ['Votre poêle se raye.', 'Le métal griffe le revêtement. Le bois glisse dessus.', '@@q1@@', 'Une fourchette en métal raye le fond d’une poêle noire'], ['Votre table ressemble à toutes les autres.', 'Ici, chaque pièce a ses propres veines. Personne n’a la vôtre.', '@@q2@@', 'Une personne disparaît devant un mur d’assiettes blanches identiques']]);
 // pièces de la table : photo, étape d’arrivée, gauche, haut, largeur (en % de la scène), départ
 const G = [['@@t0@@', 0, 17, 20, 62, 'translateY(-90cqw) rotate(-160deg)'], ['@@t1@@', 1, 26, 29.500, 43, 'translateX(-100cqw) rotate(-70deg)'], ['@@t2@@', 1, 64, 7, 25, 'translate(60cqw, -60cqw) rotate(120deg)'], ['@@t3@@', 2, 5, 28, 7.200, 'translateY(100cqw) rotate(-24deg)'], ['@@t4@@', 2, 81.500, 36, 6, 'translateY(100cqw) rotate(20deg)'], ['@@t5@@', 2, 88, 38, 7.800, 'translateY(110cqw) rotate(34deg)']];
 const W = { home: ['veine', '#1F3BC6', '#FFFFFF'], boutique: ['Le vestiaire', '#F0DDA0', '#14161F'], looks: ['Les looks', '#C4DAE8', '#14161F'], bois: ['Le bois', '#CBD8AC', '#14161F'], avis: ['Les avis', '#EFBFC8', '#14161F'] }[s.wipe] || ['', '#1F3BC6', '#FFFFFF'];
-const gal = [[p[8], 'La pièce', p[11]], [p[9], 'En couleur', p[11] + ', sur fond de couleur'], [p[10], 'Les veines', 'Gros plan sur les veines du bois'], [lk[5], 'Dans le look ' + lk[0], lk[6]]];
+const gal = [[p[8], tr('La pièce'), p[11]], [p[9], tr('En couleur'), p[11] + (E ? ', on a coloured background' : ', sur fond de couleur')], [p[10], tr('Les veines'), tr('Gros plan sur les veines du bois')], [lk[5], E ? 'In the ' + lk[0] + ' look' : 'Dans le look ' + lk[0], lk[6]]];
 return {
+x, langCode: E ? 'EN' : 'FR', langOpen: s.langOpen, toggleLang: () => this.setState({ langOpen: !s.langOpen }), closeLang: () => this.setState({ langOpen: false }), langs: [['fr', 'Français'], ['en', 'English']].map((g) => { const on = s.lang === g[0]; return { code: g[0], name: g[1], on, bg: on ? '#14161F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#14161F', pick: () => this.setState({ lang: g[0], langOpen: false }) }; }),
 scroller: this.scroller, isHome: s.screen === 'home', isShop: s.screen === 'boutique', isLooks: s.screen === 'looks', isWood: s.screen === 'bois', isAvis: s.screen === 'avis', isProduct: s.screen === 'produit',
 goHome: () => this.nav('home'), toShop: () => this.nav('boutique', { cat: 0 }), toLooks: () => this.nav('looks'), toWood: () => this.nav('bois'), toReviews: () => this.nav('avis'),
-nav: [['boutique', 'Vestiaire'], ['looks', 'Looks'], ['bois', 'Le bois'], ['avis', 'Avis']].map((n) => { const on = s.screen === n[0] || (n[0] === 'boutique' && s.screen === 'produit'); return { label: n[1], cls: on ? 'nl cur' : 'nl', cur: on ? 'page' : 'false', go: () => this.nav(n[0], n[0] === 'boutique' ? { cat: 0 } : {}) }; }),
-wiping: !!s.wipe, wipeName: W[0], wipeColor: W[1], wipeInk: W[2],
+nav: [['boutique', 'Vestiaire'], ['looks', 'Looks'], ['bois', 'Le bois'], ['avis', 'Avis']].map((n) => { const on = s.screen === n[0] || (n[0] === 'boutique' && s.screen === 'produit'); return { label: tr(n[1]), cls: on ? 'nl cur' : 'nl', cur: on ? 'page' : 'false', go: () => this.nav(n[0], n[0] === 'boutique' ? { cat: 0 } : {}) }; }),
+wiping: !!s.wipe, wipeName: tr(W[0]), wipeColor: W[1], wipeInk: W[2],
 best: outfit([all[7], all[0], all[5], all[4]], (i) => s.flip === i + 1),
-cats: ['Tout', 'À table', 'En cuisine', 'À partager'].map((t, i) => ({ ...pic(s.cat === i), label: t, pick: () => this.setState({ cat: i }), shop: () => this.nav('boutique', { cat: i }) })),
+cats: ['Tout', 'À table', 'En cuisine', 'À partager'].map(tr).map((t, i) => ({ ...pic(s.cat === i), label: t, pick: () => this.setState({ cat: i }), shop: () => this.nav('boutique', { cat: i }) })),
 shown: outfit(all.filter((d) => !s.cat || d.cat === s.cat), () => s.color), color: s.color ? 'true' : 'false', swCls: s.color ? 'sw cur' : 'sw', swap: () => this.setState({ color: !s.color }),
 looks,
 table: ['#1F3BC6', '#F0DDA0', '#EFBFC8'][s.step],
 pieces: G.map((g, i) => { const inn = s.step >= g[1]; return { src: b + g[0], x: g[2] + '%', y: g[3] + '%', w: g[4] + '%', cls: inn ? 'pc' : 'pc away', t: inn ? 'none' : g[5], dl: inn ? (i - [0, 1, 1, 3, 3, 3][i]) * 0.13 + 's' : '0s' }; }),
 dress: D.map((k, i) => ({ t: k[0], d: k[1], on: s.step === i, cls: s.step === i ? '' : 'off', scls: s.step === i ? 'step cur' : 'step', pick: () => this.setState({ step: i, stepAuto: false }) })),
-parts: ['Ce que vous payez', 'Son vrai coût', 'Comparer', 'Entretien'].map((t, i) => ({ ...pic(s.part === i), label: t, pick: () => this.setState({ part: i }) })),
+parts: ['Ce que vous payez', 'Son vrai coût', 'Comparer', 'Entretien'].map(tr).map((t, i) => ({ ...pic(s.part === i), label: t, pick: () => this.setState({ part: i }) })),
 part0: s.part === 0, part1: s.part === 1, part2: s.part === 2, part3: s.part === 3,
 spots: S.map((q, i) => ({ t: q[0], d: q[1], x: q[2], y: q[3], on: s.spot === i, cls: s.spot === i ? '' : 'dot', c1: s.spot === i ? '#FFFFFF' : '#1F3BC6', c2: s.spot === i ? '#1F3BC6' : '#FFFFFF', tc: s.spot === i ? '#1F3BC6' : '#14161F', pick: () => this.setState({ spot: i }) })),
-freq: s.freq, freqText: s.freq + ' fois', setFreq: (e) => this.setState({ freq: Number(e.target.value) }), perUse: (19.5 / (s.freq * 104)).toFixed(2).replace('.', ','),
-rows: [['Ne raye pas les poêles', 'Oui', 'Oui', 'Non'], ['Ne fond pas', 'Oui', 'Non', 'Oui'], ['Se ravive avec un peu d’huile', 'Oui', 'Non', 'Non'], ['Un dessin unique par pièce', 'Oui', 'Non', 'Non'], ['Passe au lave-vaisselle', 'Non', 'Souvent', 'Oui']].map((r) => ({ t: r[0], v: r[1], p: r[2], b: r[3] })),
+freq: s.freq, freqText: s.freq + (E ? (s.freq > 1 ? ' times' : ' time') : ' fois'), setFreq: (e) => this.setState({ freq: Number(e.target.value) }), perUse: (19.5 / (s.freq * 104)).toFixed(2).replace('.', E ? '.' : ','),
+rows: [['Ne raye pas les poêles', 'Oui', 'Oui', 'Non'], ['Ne fond pas', 'Oui', 'Non', 'Oui'], ['Se ravive avec un peu d’huile', 'Oui', 'Non', 'Non'], ['Un dessin unique par pièce', 'Oui', 'Non', 'Non'], ['Passe au lave-vaisselle', 'Non', 'Souvent', 'Oui']].map((r) => ({ t: tr(r[0]), v: tr(r[1]), p: tr(r[2]), b: tr(r[3]) })),
 topics: T.map((t, i) => ({ ...pic(s.topic === i), label: t, pick: () => this.setState({ topic: i }) })),
-reviews: [['Vidéo client', '#F0DDA0'], ['Photo client', '#EFBFC8'], ['Photo client', '#CBD8AC'], ['Photo client', '#C4DAE8']].map((r, i) => ({ id: s.topic + '-' + i, media: r[0], tone: r[1], text: s.topic ? '[Avis client, thème ' + topic + ']' : '[Avis client]' })),
+reviews: [['Vidéo client', '#F0DDA0'], ['Photo client', '#EFBFC8'], ['Photo client', '#CBD8AC'], ['Photo client', '#C4DAE8']].map((r, i) => ({ id: s.topic + '-' + i, media: tr(r[0]), tone: r[1], text: s.topic ? (E ? '[Customer review, ' : '[Avis client, thème ') + topic + ']' : tr('[Avis client]') })),
 probAlt: Q[s.prob][3], probs: Q.map((q, i) => { const on = s.prob === i; return { t: q[0], d: q[1], src: b + q[2], on, op: on ? 1 : 0, tr: on ? 'scale(1.06)' : 'scale(1)', cls: on ? '' : 'off', scls: on ? 'step cur' : 'step', pick: () => this.setState({ prob: i, probAuto: false }) }; }),
 title: p[0], price, desc: p[5], detail: p[6], dim: p[7], canEngr, ini: s.ini, showEngr: !!engr && s.gal === 0, typing: (e) => this.setState({ ini: e.target.value, gal: 0 }),
 gallery: gal.map((g, i) => ({ id: s.prod + '-' + i, img: b + g[0], t: g[1], alt: s.gal === i ? g[2] : '', on: s.gal === i, z: s.gal === i ? 2 : 1, clip: s.gal === i ? 'circle(100% at 50% 50%)' : i ? 'circle(0% at 50% 50%)' : 'circle(100% at 50% 50%)', bd: s.gal === i ? '#1F3BC6' : 'transparent', pick: () => this.setState({ gal: i }) })),
-lookName: lk[0], lookPrice: lk[2], lookSave: sum(lk) - lk[2], lookBg: lk[4], lookImg: b + lk[5], addLook: looks[p[4]].add,
+lookTitle: E ? 'The ' + lk[0] + ' look' : 'Le look ' + lk[0], lookPrice: lk[2], lookSave: sum(lk) - lk[2], lookBg: lk[4], lookImg: b + lk[5], addLook: looks[p[4]].add,
 pairs: outfit(all.filter((d) => d.i !== s.prod).sort((x, y) => (y.look === p[4]) - (x.look === p[4])).slice(0, 4), () => false),
-add: () => put('p' + s.prod + (engr ? '|' + ini : ''), p[0], p[1] + (engr ? ', gravé «\u00a0' + ini + '\u00a0»' : ''), price, b + p[8]),
-count, hasItems: count > 0, empty: count === 0, cartLabel: 'Ouvrir le panier, ' + count + (count > 1 ? ' articles' : ' article'), lines: s.cart.map((l) => ({ ...l, sum: l.qty * l.price, less: () => qty(l.id, -1), more: () => qty(l.id, 1) })), total: s.cart.reduce((a, l) => a + l.qty * l.price, 0),
+add: () => put('p' + s.prod + (engr ? '|' + ini : '')),
+count, hasItems: count > 0, empty: count === 0, cartLabel: E ? 'Open cart, ' + count + (count === 1 ? ' item' : ' items') : 'Ouvrir le panier, ' + count + (count > 1 ? ' articles' : ' article'), lines: lines.map((l) => ({ ...l, sum: l.qty * l.price, less: () => qty(l.id, -1), more: () => qty(l.id, 1) })), total: lines.reduce((a, l) => a + l.qty * l.price, 0),
 openCart: () => this.setState({ open: true }), closeCart: () => this.setState({ open: false }), veil: s.open ? 1 : 0, veilPe: s.open ? 'auto' : 'none', sheetVis: s.open ? 'visible' : 'hidden', sheetClass: s.open ? 'sheet open' : 'sheet',
-checkout: () => count ? this.setState({ paid: true }) : this.nav('boutique'), checkoutLabel: !count ? 'Ouvrir le vestiaire' : s.paid ? 'Paiement à venir avec Shopify' : 'Passer commande'
+checkout: () => count ? this.setState({ paid: true }) : this.nav('boutique'), checkoutLabel: tr(!count ? 'Ouvrir le vestiaire' : s.paid ? 'Paiement à venir avec Shopify' : 'Passer commande')
 };
 }
 }
