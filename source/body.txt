@@ -107,7 +107,7 @@
 <div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Collection</strong><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.shop}}" style="min-height: 34px">{{c.label}}</button></sc-for></div>
 <div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Aide</strong><span>Livraison et retours</span><span>Entretien</span><span>Contact</span></div>
 <div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Nous suivre</strong><a href="https://www.instagram.com/atelierveine/" target="_blank" rel="noopener" style="color: inherit">Instagram</a><span>TikTok</span></div>
-</div><p style="margin: 36px 0 20px; color: #B9BBC4">Mentions légales, CGV, confidentialité</p></div><div class="wood" aria-hidden="true" style="color: #F0DDA0; font-size: 54cqi; text-align: center; padding: .02em .04em 0; margin-bottom: -.1em">veine</div></footer>
+</div><p style="margin: 36px 0 20px; color: #B9BBC4">Mentions légales, CGV, confidentialité</p></div><div class="wood uni" aria-hidden="true" style="font-size: 54cqi; text-align: center; padding: .02em .04em 0; margin-bottom: -.1em">veine</div></footer>
 </div></div>
 
 <sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}"><div onClick="{{closeLang}}" aria-hidden="true" style="position: absolute; inset: 0; z-index: 4"></div></sc-if>
