@@ -24,9 +24,11 @@ input[type=range]{accent-color:#7A1734;width:100%;height:44px;margin:0;cursor:po
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}@keyframes rise{from{opacity:0;transform:translateY(28px)}}@keyframes ring{from{box-shadow:0 0 0 0 rgba(122,23,52,.45)}to{box-shadow:0 0 0 14px rgba(122,23,52,0)}}
 .enter{animation:enter .45s ease-out}.dot::before{content:"";position:absolute;inset:14px;border-radius:99px;animation:ring 1.8s ease-out infinite}
 @supports (animation-timeline:view()){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 20%}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.duo .off{display:none!important}
+.stage{position:relative;aspect-ratio:1000/1270;border-radius:16px;overflow:hidden;background:#E4D8CC;container-type:inline-size}.pair{position:absolute;left:11.2cqw;top:28.4cqw;width:72.4cqw;height:82.6cqw;transform-origin:60.77% 61.26%;transition:transform 1s cubic-bezier(.6,0,.2,1),opacity .35s ease}.pair img{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.6,0,.2,1)}.worn{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease}
 .desk{display:none}.heroimg{left:-4%;right:-4%;bottom:92px;height:56%}.hero{min-height:640px;height:calc(100dvh - 118px);max-height:760px}.g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.split{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}.prod{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .sheet{left:0;right:0;bottom:0;max-height:88%;border-radius:18px 18px 0 0;transform:translateY(102%)}.sheet.open{transform:none}
-@container (min-width:900px){.wrap{padding:0 32px}.sec{padding-top:120px}.desk{display:flex}.mob{display:none!important}.h1{font-size:68px}.h2{font-size:46px}.hero{height:calc(100dvh - 128px);max-height:820px}.heroimg{left:40%;right:2%;bottom:3%;height:92%}.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 18px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.split{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:center}.prod{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:start}.pin{position:sticky;top:96px}.cols{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+@container (min-width:900px){.duo{grid-template:auto auto/repeat(2,minmax(0,1fr));gap:24px 72px}.duo .stage{grid-area:1/1/3/2}.duo h2{grid-area:1/2;align-self:end}.duo .steps{grid-area:2/2}.duo .off{display:block!important}.wrap{padding:0 32px}.sec{padding-top:120px}.desk{display:flex}.mob{display:none!important}.h1{font-size:68px}.h2{font-size:46px}.hero{height:calc(100dvh - 128px);max-height:820px}.heroimg{left:40%;right:2%;bottom:3%;height:92%}.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 18px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.split{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:center}.prod{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:start}.pin{position:sticky;top:96px}.cols{grid-template-columns:1.6fr 1fr 1fr 1fr}}
 @media (min-width:900px){.sheet{left:auto;top:0;width:440px;max-height:none;border-radius:18px 0 0 18px;transform:translateX(102%)}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
@@ -38,7 +40,7 @@ input[type=range]{accent-color:#7A1734;width:100%;height:44px;margin:0;cursor:po
 <div class="page">
 <p style="margin: 0; background: #7A1734; color: #FFFFFF; text-align: center; font-size: 15px; padding: 8px 12px">Livraison offerte dès [montant] €</p>
 <header style="position: sticky; top: 0; z-index: 5; background: #FFFFFF; border-bottom: 1px solid #EBE4DE"><div class="wrap" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 68px">
-<div style="display: flex; gap: 28px"><button type="button" onClick="{{toShop}}" style="min-height: 44px; font-weight: 500">Boutique</button><button type="button" class="desk" onClick="{{toWhy}}" style="min-height: 44px; align-items: center; font-weight: 500">Le sac en détail</button><button type="button" class="desk" onClick="{{toReviews}}" style="min-height: 44px; align-items: center; font-weight: 500">Avis</button></div>
+<div style="display: flex; gap: 28px"><button type="button" onClick="{{toShop}}" style="min-height: 44px; font-weight: 500">Boutique</button><button type="button" class="desk" onClick="{{toDuo}}" style="min-height: 44px; align-items: center; font-weight: 500">Le duo</button><button type="button" class="desk" onClick="{{toWhy}}" style="min-height: 44px; align-items: center; font-weight: 500">Le sac en détail</button><button type="button" class="desk" onClick="{{toReviews}}" style="min-height: 44px; align-items: center; font-weight: 500">Avis</button></div>
 <button type="button" onClick="{{goHome}}" style="min-height: 44px; font-size: 24px; font-weight: 700; letter-spacing: -.02em">[Votre marque]</button>
 <div style="display: flex; justify-content: flex-end"><button type="button" onClick="{{openCart}}" aria-label="{{cartLabel}}" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15l-1 12.5h-13z"></path><path d="M8.5 10.500V7a3.500 3.500 0 0 1 7 0v3.500"></path></svg><template data-if="{{hasItems}}"><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; border-radius: 99px; background: #7A1734; color: #FFFFFF; font-size: 13px; line-height: 20px; text-align: center; font-weight: 600">{{count}}</span></template></button></div>
 </div></header>
@@ -68,6 +70,16 @@ input[type=range]{accent-color:#7A1734;width:100%;height:44px;margin:0;cursor:po
 <button type="button" onClick="{{d.quick}}" aria-label="{{d.quickLabel}}" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 99px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" stroke="#1F1215" stroke-width="1.600" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg></button>
 </article></template></div>
 </section>
+
+<section id="duo" class="wrap sec"><div class="duo">
+<h2 class="h2 rise">Deux sacs, une seule bandoulière</h2>
+<div class="stage" role="img" aria-label="{{linkAlt}}">
+<div class="pair" style="transform: {{pairT}}; opacity: {{pairOp}}; transition-delay: {{pairDelay}}"><img src="img/concept-baguette.webp" alt="" style="transform: {{bagT}}"><img src="img/concept-miche.webp" alt="" style="transform: {{micheT}}"></div>
+<img class="worn" src="img/concept-porte.webp" alt="" style="opacity: {{wornOp}}; transition-delay: {{wornDelay}}">
+</div>
+<div class="steps" style="display: flex; flex-direction: column; gap: 20px"><div style="display: flex; flex-direction: column"><template data-for="{{links}}" data-as="k"><button type="button" aria-pressed="{{k.on}}" onClick="{{k.pick}}" style="display: block; width: 100%; padding: 14px 0; border-top: 2px solid {{k.bar}}"><strong style="display: block; font-size: 20px; font-weight: 600; color: {{k.tc}}">{{k.t}}</strong><span class="{{k.cls}}" style="display: block; padding-top: 4px; color: #5E4D50">{{k.d}}</span></button></template></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center"><button type="button" class="btn" onClick="{{shopDuo}}">Prendre les deux, 99 €</button><span style="color: #5E4D50">15 € de moins que séparément</span></div></div>
+</div></section>
 
 <section id="reviews" style="margin-top: 96px; background: #F7F3EF"><div class="wrap" style="padding-top: 64px; padding-bottom: 64px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 24px"><div class="rise"><h2 class="h2">Ils l’ont adopté</h2><p style="margin: 8px 0 0">[Note] sur 5, d’après [nombre] avis vérifiés</p></div>
@@ -161,11 +173,11 @@ input[type=range]{accent-color:#7A1734;width:100%;height:44px;margin:0;cursor:po
 class DCLogic { setState(n) { this.state = { ...this.state, ...n }; this.changed && this.changed(); } }
 
 class Component extends DCLogic {
-state = { screen: 'home', hero: 0, model: 'baguette', design: 0, prenom: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 3, gal: 0 };
+state = { screen: 'home', hero: 0, model: 'baguette', design: 0, prenom: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 3, gal: 0, link: 0, linkAuto: true };
 scroller = (el) => { this.el = el; };
 componentDidMount() {
 this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-this.timer = setInterval(() => { const s = this.state; if (s.screen === 'home' && !s.open && !this.mq.matches) this.setState({ hero: (s.hero + 1) % 6 }); }, 3600);
+this.timer = setInterval(() => { const s = this.state; if (s.screen === 'home' && !s.open && !this.mq.matches) this.setState({ hero: (s.hero + 1) % 6, link: s.linkAuto ? (s.link + 1) % 3 : s.link }); }, 3600);
 }
 componentWillUnmount() { clearInterval(this.timer); }
 go(next) { this.setState(next); if (this.el) this.el.scrollTop = 0; }
@@ -195,10 +207,11 @@ const qty = (id, n) => this.setState({ paid: false, cart: s.cart.map((l) => l.id
 const count = s.cart.reduce((a, l) => a + l.qty, 0);
 const T = ['Transport', 'Fraîcheur', 'Style', 'Cadeau'], topic = T[s.topic].toLowerCase();
 const P = [['Une collerette en lin', 'Elle se noue autour de la baguette et protège le bout qui dépasse. Le lin laisse respirer la croûte.', '29%', '25%'], ['Un coton lavé', 'Doux dès le premier jour, sans raideur. Il passe en machine à 30 °C.', '27%', '58%'], ['Une bandoulière à nouer', 'Large et souple, elle se règle avec un simple nœud. Aucune boucle en métal, rien qui casse.', '86%', '60%'], ['Une attache pour La Miche', 'Deux bûchettes en corozo relient les deux sacs, qui se portent alors ensemble.', '10%', '71%'], ['Un fond double épaisseur', 'C’est là qu’un sac s’use en premier. On l’a doublé.', '29%', '91%']];
+const K = [['Chacun le sien', 'La Baguette à l’épaule, La Miche à la main. Chaque sac vit très bien tout seul.', 'Les deux sacs côte à côte'], ['On les accroche', 'Deux bûchettes en corozo passent dans deux boucles de coton. Rien en métal.', 'La Miche accrochée au côté de La Baguette'], ['On porte tout à l’épaule', 'La bandoulière de La Baguette tient les deux. Vous gardez les mains libres.', 'Une personne de dos porte les deux sacs attachés avec une seule bandoulière']];
 const G = ['Le sac', 'Photo portée', 'Photo détail', 'Vidéo'];
 return {
 scroller: this.scroller, isHome: s.screen === 'home', isProduct: s.screen === 'produit',
-goHome: () => this.go({ screen: 'home', open: false }), toShop: () => this.jump('shop'), toWhy: () => this.jump('why'), toReviews: () => this.jump('reviews'),
+goHome: () => this.go({ screen: 'home', open: false }), toShop: () => this.jump('shop'), toDuo: () => this.jump('duo'), toWhy: () => this.jump('why'), toReviews: () => this.jump('reviews'),
 shopHero: () => this.go({ screen: 'produit', model: 'duo', design: s.hero, gal: 0 }),
 designs: D.map((d, i) => { const h = s.hero === i, on = s.design === i; return {
 name: d[0], note: d[1], duo: b + d[4], thumb: b + d[3], shot: b + d[m.i], heroOp: h ? 1 : 0, heroAlt: h ? 'La Baguette et La Miche, dessin ' + d[0] : '',
@@ -211,6 +224,10 @@ bx: m.bx || '0', bs: fit(m.bs), mx: m.mx || '0', my: m.my || '0', ms: fit(m.ms),
 galShot: s.gal === 0, galOther: s.gal > 0, galText: G[s.gal], gallery: G.map((t, i) => ({ t, on: s.gal === i, img: i ? '' : b + D[s.design][m.i], label: i ? t : '', bg: i ? '#DDD2C7' : '#F1ECE6', bd: s.gal === i ? '#7A1734' : 'transparent', pick: () => this.setState({ gal: i }) })),
 topics: T.map((t, i) => ({ ...chip(s.topic === i), label: t, pick: () => this.setState({ topic: i }) })),
 reviews: [['Vidéo client', '#DDD2C7'], ['Photo client', '#E9DAD6'], ['Photo client', '#D9DCD2'], ['Photo client', '#D8DDE0']].map((r) => ({ media: r[0], tone: r[1], text: '[Avis client, thème ' + topic + ']' })),
+links: K.map((k, i) => ({ t: k[0], d: k[1], cls: s.link === i ? '' : 'off', on: s.link === i, bar: s.link === i ? '#7A1734' : '#DCD2CA', tc: s.link === i ? '#7A1734' : '#1F1215', pick: () => this.setState({ link: i, linkAuto: false }) })),
+linkAlt: K[s.link][2], bagT: s.link ? 'none' : 'translateX(10%)', micheT: s.link ? 'none' : 'translateX(-13%)',
+pairT: s.link === 2 ? 'rotate(-19deg)' : s.link === 1 ? 'translate(4.6%, 4%) scale(1.18)' : 'translate(5%, -3%)', pairOp: s.link === 2 ? 0 : 1, pairDelay: s.link === 2 ? '0s, 1s' : '0s, 0s', wornOp: s.link === 2 ? 1 : 0, wornDelay: s.link === 2 ? '.75s' : '0s',
+shopDuo: () => this.go({ screen: 'produit', model: 'duo', design: 2, gal: 0 }),
 spots: P.map((p, i) => ({ t: p[0], d: p[1], x: p[2], y: p[3], on: s.spot === i, cls: s.spot === i ? '' : 'dot', c1: s.spot === i ? '#FFFFFF' : '#7A1734', c2: s.spot === i ? '#7A1734' : '#FFFFFF', tc: s.spot === i ? '#7A1734' : '#1F1215', pick: () => this.setState({ spot: i }) })),
 freq: s.freq, freqText: s.freq + ' fois', setFreq: (e) => this.setState({ freq: Number(e.target.value) }), perUse: (59 / (s.freq * 104)).toFixed(2).replace('.', ','),
 rows: [['Protège le bout de la baguette', 'Non', 'Non'], ['Garde les miettes à l’intérieur', 'Non', 'Oui'], ['Laisse les mains libres', 'Non', 'Oui'], ['Passe en machine', 'Non', 'Oui'], ['Doublé de lin, pensé pour le pain', 'Non', 'Non']].map((r) => ({ t: r[0], p: r[1], b: r[2] })),

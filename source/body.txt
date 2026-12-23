@@ -3,7 +3,7 @@
 <div class="page">
 <p style="margin: 0; background: #7A1734; color: #FFFFFF; text-align: center; font-size: 15px; padding: 8px 12px">Livraison offerte dès [montant] €</p>
 <header style="position: sticky; top: 0; z-index: 5; background: #FFFFFF; border-bottom: 1px solid #EBE4DE"><div class="wrap" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 68px">
-<div style="display: flex; gap: 28px"><button type="button" onClick="{{toShop}}" style="min-height: 44px; font-weight: 500">Boutique</button><button type="button" class="desk" onClick="{{toWhy}}" style="min-height: 44px; align-items: center; font-weight: 500">Le sac en détail</button><button type="button" class="desk" onClick="{{toReviews}}" style="min-height: 44px; align-items: center; font-weight: 500">Avis</button></div>
+<div style="display: flex; gap: 28px"><button type="button" onClick="{{toShop}}" style="min-height: 44px; font-weight: 500">Boutique</button><button type="button" class="desk" onClick="{{toDuo}}" style="min-height: 44px; align-items: center; font-weight: 500">Le duo</button><button type="button" class="desk" onClick="{{toWhy}}" style="min-height: 44px; align-items: center; font-weight: 500">Le sac en détail</button><button type="button" class="desk" onClick="{{toReviews}}" style="min-height: 44px; align-items: center; font-weight: 500">Avis</button></div>
 <button type="button" onClick="{{goHome}}" style="min-height: 44px; font-size: 24px; font-weight: 700; letter-spacing: -.02em">[Votre marque]</button>
 <div style="display: flex; justify-content: flex-end"><button type="button" onClick="{{openCart}}" aria-label="{{cartLabel}}" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15l-1 12.5h-13z"></path><path d="M8.5 10.500V7a3.500 3.500 0 0 1 7 0v3.500"></path></svg><sc-if value="{{hasItems}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; border-radius: 99px; background: #7A1734; color: #FFFFFF; font-size: 13px; line-height: 20px; text-align: center; font-weight: 600">{{count}}</span></sc-if></button></div>
 </div></header>
@@ -33,6 +33,16 @@
 <button type="button" onClick="{{d.quick}}" aria-label="{{d.quickLabel}}" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 99px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" stroke="#1F1215" stroke-width="1.600" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg></button>
 </article></sc-for></div>
 </section>
+
+<section id="duo" class="wrap sec"><div class="duo">
+<h2 class="h2 rise">Deux sacs, une seule bandoulière</h2>
+<div class="stage" role="img" aria-label="{{linkAlt}}">
+<div class="pair" style="transform: {{pairT}}; opacity: {{pairOp}}; transition-delay: {{pairDelay}}"><img src="/_blob/@@c0@@" alt="" style="transform: {{bagT}}"><img src="/_blob/@@c1@@" alt="" style="transform: {{micheT}}"></div>
+<img class="worn" src="/_blob/@@c2@@" alt="" style="opacity: {{wornOp}}; transition-delay: {{wornDelay}}">
+</div>
+<div class="steps" style="display: flex; flex-direction: column; gap: 20px"><div style="display: flex; flex-direction: column"><sc-for list="{{links}}" as="k" hint-placeholder-count="3"><button type="button" aria-pressed="{{k.on}}" onClick="{{k.pick}}" style="display: block; width: 100%; padding: 14px 0; border-top: 2px solid {{k.bar}}"><strong style="display: block; font-size: 20px; font-weight: 600; color: {{k.tc}}">{{k.t}}</strong><span class="{{k.cls}}" style="display: block; padding-top: 4px; color: #5E4D50">{{k.d}}</span></button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center"><button type="button" class="btn" onClick="{{shopDuo}}">Prendre les deux, 99 €</button><span style="color: #5E4D50">15 € de moins que séparément</span></div></div>
+</div></section>
 
 <section id="reviews" style="margin-top: 96px; background: #F7F3EF"><div class="wrap" style="padding-top: 64px; padding-bottom: 64px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 24px"><div class="rise"><h2 class="h2">Ils l’ont adopté</h2><p style="margin: 8px 0 0">[Note] sur 5, d’après [nombre] avis vérifiés</p></div>

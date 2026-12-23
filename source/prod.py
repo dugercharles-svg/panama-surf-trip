@@ -2,7 +2,8 @@
 import re,shutil,pathlib,gen
 O=pathlib.Path('dist'); shutil.rmtree(O,ignore_errors=True); (O/'img').mkdir(parents=True); (O/'fonts').mkdir()
 nm=['brume','champ','dune','filet','epi','mariniere']
-F={k:{'b':'baguette','m':'miche','d':'duo'}[k[0]]+'-'+nm[int(k[1])]+'.webp' for k in gen.I}
+F={k:{'b':'baguette','m':'miche','d':'duo'}[k[0]]+'-'+nm[int(k[1])]+'.webp' for k in gen.I if k[0]!='c'}
+F.update({k:f'concept-{v}.webp' for k,v in gen.C.items()})
 def img(s):
     for k,v in F.items(): s=s.replace(f'@@{k}@@',v)
     return s
@@ -37,7 +38,7 @@ html=f'''<!doctype html>
 </html>
 '''
 (O/'index.html').write_text(html)
-for v in F.values(): shutil.copy('r/'+v,O/'img'/v)
+for v in F.values(): shutil.copy('r/'+v.replace('concept-','c-'),O/'img'/v)
 fd=next(pathlib.Path('/opt/frame-emulator/run').glob('*/emulator-fonts'))
 shutil.copy(fd/'familjen-grotesk-latin-wght-normal.woff2',O/'fonts/familjen-grotesk.woff2'); shutil.copy(fd/'yellowtail-400-normal.ttf.woff2',O/'fonts/yellowtail.woff2')
 (O/'robots.txt').write_text('User-agent: *\nDisallow: /\n')

@@ -1,10 +1,10 @@
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@@W@@,"height":@@H@@}}'>
 class Component extends DCLogic {
-state = { screen: 'home', hero: 0, model: 'baguette', design: 0, prenom: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 3, gal: 0 };
+state = { screen: 'home', hero: 0, model: 'baguette', design: 0, prenom: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 3, gal: 0, link: 0, linkAuto: true };
 scroller = (el) => { this.el = el; };
 componentDidMount() {
 this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-this.timer = setInterval(() => { const s = this.state; if (s.screen === 'home' && !s.open && !this.mq.matches) this.setState({ hero: (s.hero + 1) % 6 }); }, 3600);
+this.timer = setInterval(() => { const s = this.state; if (s.screen === 'home' && !s.open && !this.mq.matches) this.setState({ hero: (s.hero + 1) % 6, link: s.linkAuto ? (s.link + 1) % 3 : s.link }); }, 3600);
 }
 componentWillUnmount() { clearInterval(this.timer); }
 go(next) { this.setState(next); if (this.el) this.el.scrollTop = 0; }
@@ -34,10 +34,11 @@ const qty = (id, n) => this.setState({ paid: false, cart: s.cart.map((l) => l.id
 const count = s.cart.reduce((a, l) => a + l.qty, 0);
 const T = ['Transport', 'Fraîcheur', 'Style', 'Cadeau'], topic = T[s.topic].toLowerCase();
 const P = [['Une collerette en lin', 'Elle se noue autour de la baguette et protège le bout qui dépasse. Le lin laisse respirer la croûte.', '29%', '25%'], ['Un coton lavé', 'Doux dès le premier jour, sans raideur. Il passe en machine à 30 °C.', '27%', '58%'], ['Une bandoulière à nouer', 'Large et souple, elle se règle avec un simple nœud. Aucune boucle en métal, rien qui casse.', '86%', '60%'], ['Une attache pour La Miche', 'Deux bûchettes en corozo relient les deux sacs, qui se portent alors ensemble.', '10%', '71%'], ['Un fond double épaisseur', 'C’est là qu’un sac s’use en premier. On l’a doublé.', '29%', '91%']];
+const K = [['Chacun le sien', 'La Baguette à l’épaule, La Miche à la main. Chaque sac vit très bien tout seul.', 'Les deux sacs côte à côte'], ['On les accroche', 'Deux bûchettes en corozo passent dans deux boucles de coton. Rien en métal.', 'La Miche accrochée au côté de La Baguette'], ['On porte tout à l’épaule', 'La bandoulière de La Baguette tient les deux. Vous gardez les mains libres.', 'Une personne de dos porte les deux sacs attachés avec une seule bandoulière']];
 const G = ['Le sac', 'Photo portée', 'Photo détail', 'Vidéo'];
 return {
 scroller: this.scroller, isHome: s.screen === 'home', isProduct: s.screen === 'produit',
-goHome: () => this.go({ screen: 'home', open: false }), toShop: () => this.jump('shop'), toWhy: () => this.jump('why'), toReviews: () => this.jump('reviews'),
+goHome: () => this.go({ screen: 'home', open: false }), toShop: () => this.jump('shop'), toDuo: () => this.jump('duo'), toWhy: () => this.jump('why'), toReviews: () => this.jump('reviews'),
 shopHero: () => this.go({ screen: 'produit', model: 'duo', design: s.hero, gal: 0 }),
 designs: D.map((d, i) => { const h = s.hero === i, on = s.design === i; return {
 name: d[0], note: d[1], duo: b + d[4], thumb: b + d[3], shot: b + d[m.i], heroOp: h ? 1 : 0, heroAlt: h ? 'La Baguette et La Miche, dessin ' + d[0] : '',
@@ -50,6 +51,10 @@ bx: m.bx || '0', bs: fit(m.bs), mx: m.mx || '0', my: m.my || '0', ms: fit(m.ms),
 galShot: s.gal === 0, galOther: s.gal > 0, galText: G[s.gal], gallery: G.map((t, i) => ({ t, on: s.gal === i, img: i ? '' : b + D[s.design][m.i], label: i ? t : '', bg: i ? '#DDD2C7' : '#F1ECE6', bd: s.gal === i ? '#7A1734' : 'transparent', pick: () => this.setState({ gal: i }) })),
 topics: T.map((t, i) => ({ ...chip(s.topic === i), label: t, pick: () => this.setState({ topic: i }) })),
 reviews: [['Vidéo client', '#DDD2C7'], ['Photo client', '#E9DAD6'], ['Photo client', '#D9DCD2'], ['Photo client', '#D8DDE0']].map((r) => ({ media: r[0], tone: r[1], text: '[Avis client, thème ' + topic + ']' })),
+links: K.map((k, i) => ({ t: k[0], d: k[1], cls: s.link === i ? '' : 'off', on: s.link === i, bar: s.link === i ? '#7A1734' : '#DCD2CA', tc: s.link === i ? '#7A1734' : '#1F1215', pick: () => this.setState({ link: i, linkAuto: false }) })),
+linkAlt: K[s.link][2], bagT: s.link ? 'none' : 'translateX(10%)', micheT: s.link ? 'none' : 'translateX(-13%)',
+pairT: s.link === 2 ? 'rotate(-19deg)' : s.link === 1 ? 'translate(4.6%, 4%) scale(1.18)' : 'translate(5%, -3%)', pairOp: s.link === 2 ? 0 : 1, pairDelay: s.link === 2 ? '0s, 1s' : '0s, 0s', wornOp: s.link === 2 ? 1 : 0, wornDelay: s.link === 2 ? '.75s' : '0s',
+shopDuo: () => this.go({ screen: 'produit', model: 'duo', design: 2, gal: 0 }),
 spots: P.map((p, i) => ({ t: p[0], d: p[1], x: p[2], y: p[3], on: s.spot === i, cls: s.spot === i ? '' : 'dot', c1: s.spot === i ? '#FFFFFF' : '#7A1734', c2: s.spot === i ? '#7A1734' : '#FFFFFF', tc: s.spot === i ? '#7A1734' : '#1F1215', pick: () => this.setState({ spot: i }) })),
 freq: s.freq, freqText: s.freq + ' fois', setFreq: (e) => this.setState({ freq: Number(e.target.value) }), perUse: (59 / (s.freq * 104)).toFixed(2).replace('.', ','),
 rows: [['Protège le bout de la baguette', 'Non', 'Non'], ['Garde les miettes à l’intérieur', 'Non', 'Oui'], ['Laisse les mains libres', 'Non', 'Oui'], ['Passe en machine', 'Non', 'Oui'], ['Doublé de lin, pensé pour le pain', 'Non', 'Non']].map((r) => ({ t: r[0], p: r[1], b: r[2] })),
