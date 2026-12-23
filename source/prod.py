@@ -35,6 +35,7 @@ html=f'''<!doctype html>
 <div id="app"></div>
 <template id="page">{body}</template>
 <script>
+window.VEINE_API='/api/inscription';
 {open('runtime.js').read().replace('/*APP*/',js)}
 </script>
 </body>

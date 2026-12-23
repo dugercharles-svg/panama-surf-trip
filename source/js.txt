@@ -1,6 +1,8 @@
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@@W@@,"height":@@H@@}}'>
+// Mode lancement : true = inscription, false = vente avec panier
+const SOON = true;
 class Component extends DCLogic {
-state = { screen: 'home', cat: 0, prod: 0, gal: 0, ini: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 5, part: 0, wipe: '', prob: 0, probAuto: true, step: 0, stepAuto: true, hero: 0, was: 0, seen: 0, lang: 'fr', langOpen: false, lit: '' };
+state = { screen: 'home', cat: 0, prod: 0, gal: 0, ini: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 5, part: 0, wipe: '', prob: 0, probAuto: true, step: 0, stepAuto: true, hero: 0, was: 0, seen: 0, lang: 'fr', langOpen: false, lit: '', mail: '', mst: '', wish: '' };
 scroller = (el) => { this.el = el; };
 componentDidMount() {
 this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,6 +24,17 @@ if (!el || s.wipe || (s.screen !== 'home' && s.screen !== 'boutique' && s.screen
 const v = el.getBoundingClientRect(), line = v.top + v.height * .8, side = v.left + v.width * .9;
 const lit = [...el.querySelectorAll('.card')].map((c) => { const r = c.getBoundingClientRect(); return r.top < line && r.left < side ? '1' : '0'; }).join('');
 if (lit !== s.lit) this.setState({ lit });
+}
+async subscribe(e) {
+if (e && e.preventDefault) e.preventDefault();
+const s = this.state, mail = s.mail.trim(), trap = e && e.target && e.target.elements && e.target.elements.site ? e.target.elements.site.value : '';
+if (s.mst === 'wait' || s.mst === 'ok') return;
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { this.setState({ mst: 'bad' }); return; }
+this.setState({ mst: 'wait' });
+try {
+if (window.VEINE_API) { const r = await fetch(window.VEINE_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: mail, langue: s.lang, piece: s.wish, site: trap }) }); if (!r.ok) throw new Error(r.status); }
+this.setState({ mst: 'ok' });
+} catch (err) { this.setState({ mst: 'err' }); }
 }
 go(next) { this.setState({ lit: '', ...next }); if (this.el) this.el.scrollTop = 0; }
 nav(to, extra) {
@@ -57,13 +70,14 @@ const s = this.state, p = P[s.prod], lk = L[p[4]], ini = s.ini.trim(), canEngr =
 const engr = canEngr && ini, price = p[2] + (engr ? 8 : 0);
 const sum = (l) => l[3].reduce((a, i) => a + P[i][2], 0);
 const pic = (on, bg) => ({ on, cls: on ? 'chip cur' : 'chip' });
-const put = (id) => this.setState({ open: true, paid: false, cart: s.cart.some((l) => l.id === id) ? s.cart.map((l) => l.id === id ? { ...l, qty: l.qty + 1 } : l) : [...s.cart, { id, qty: 1 }] });
+const put = (id) => SOON ? this.setState({ open: true, wish: id }) : this.setState({ open: true, paid: false, cart: s.cart.some((l) => l.id === id) ? s.cart.map((l) => l.id === id ? { ...l, qty: l.qty + 1 } : l) : [...s.cart, { id, qty: 1 }] });
 const line = (l) => { const [k, g] = String(l.id).split('|'), n = Number(k.slice(1)); if (k[0] === 'l' && L[n]) return { id: l.id, qty: l.qty, price: L[n][2], title: E ? L[n][0] + ' look' : 'Look ' + L[n][0], sub: [...new Set(L[n][3])].map((q) => P[q][0]).join(', '), img: b + L[n][5] }; return P[n] ? { id: l.id, qty: l.qty, price: P[n][2] + (g ? 8 : 0), title: P[n][0], sub: P[n][1] + (g ? (E ? ', engraved “' + g + '”' : ', gravé «\u00a0' + g + '\u00a0»') : ''), img: b + P[n][8] } : null; };
 const qty = (id, n) => this.setState({ paid: false, cart: s.cart.map((l) => l.id === id ? { ...l, qty: l.qty + n } : l).filter((l) => l.qty > 0) });
 const lines = s.cart.map(line).filter(Boolean), count = lines.reduce((a, l) => a + l.qty, 0);
-const all = P.map((d, i) => ({ id: 'p' + i, i, cat: d[3], look: d[4], name: d[0], note: d[1], price: d[2], img: b + d[8], col: b + d[9], alt: d[11], openLabel: (E ? 'View ' : 'Voir ') + d[0], open: () => this.go({ screen: 'produit', prod: i, gal: 0, ini: '' }), quickLabel: E ? 'Add ' + d[0] + ' to cart' : 'Ajouter ' + d[0] + ' au panier', quick: () => put('p' + i) }));
+const all = P.map((d, i) => ({ id: 'p' + i, i, cat: d[3], look: d[4], name: d[0], note: d[1], price: d[2], img: b + d[8], col: b + d[9], alt: d[11], openLabel: (E ? 'View ' : 'Voir ') + d[0], open: () => this.go({ screen: 'produit', prod: i, gal: 0, ini: '' }), ico: SOON ? 'M5 14V9a5 5 0 0 1 10 0v5l1.500 1.800h-13zM8.500 18h3' : 'M10 4v12M4 10h12', quickLabel: SOON ? (E ? 'Notify me about ' : 'Me prévenir pour ') + d[0] : E ? 'Add ' + d[0] + ' to cart' : 'Ajouter ' + d[0] + ' au panier', quick: () => put('p' + i) }));
 const outfit = (list, on) => list.map((d, i) => ({ ...d, cls: on(i) ? 'card on' : 'card' }));
-const looks = L.map((l, i) => ({ id: 'l' + i, name: l[0], d: l[1], price: l[2], save: sum(l) - l[2], bg: l[4], img: b + l[5], alt: l[6], n: l[7], cls: i % 2 ? 'look alt' : 'look', items: [...new Set(l[3])].map((j) => { const n = l[3].filter((x) => x === j).length; return { id: 'i' + j, name: (n > 1 ? n + ' × ' : '') + P[j][0], price: P[j][2] * n, img: all[j].img, open: all[j].open }; }), add: () => put('l' + i) }));
+const looks = L.map((l, i) => ({ id: 'l' + i, name: l[0], d: l[1], price: l[2], save: sum(l) - l[2], bg: l[4], img: b + l[5], alt: l[6], n: l[7], cls: i % 2 ? 'look alt' : 'look', items: [...new Set(l[3])].map((j) => { const n = l[3].filter((x) => x === j).length; return { id: 'i' + j, name: (n > 1 ? n + ' × ' : '') + P[j][0], price: P[j][2] * n, img: all[j].img, open: all[j].open }; }), addLabel: SOON ? (E ? 'Notify me about this look' : 'Me prévenir pour ce look') : (E ? 'Get the look, €' + l[2] : 'Prendre le look, ' + l[2] + ' €'), add: () => put('l' + i) }));
+const wi = s.wish ? line({ id: s.wish, qty: 1 }) : null, ms = s.mst;
 const T = ['Tout', 'La qualité', 'Le style', 'Cadeau'].map(tr), topic = T[s.topic].toLowerCase();
 const S = all2([['Chaque carré est unique', 'Le bois est coupé en travers, puis assemblé. On voit les cernes de l’arbre, et aucun carré ne ressemble à son voisin.', '40%', '44%'], ['La lame ne marque presque pas', 'Le couteau passe entre les fibres au lieu de les trancher. Le fil de vos lames dure plus longtemps.', '62%', '62%'], ['Une rigole qui retient le jus', 'Creusée tout autour, elle garde le jus du poulet ou des tomates sur la planche.', '27%', '78%'], ['Des bords adoucis', 'Les angles sont arrondis et poncés. On la porte à deux mains sans accroc.', '76.500%', '21%']]);
 const D = all2([['Le set d’abord', 'Un cercle de bois qui dessine la place de chacun.'], ['L’assiette et le bol', 'Deux formes douces, posées de travers si vous voulez.'], ['Les couverts pour finir', 'Fourchette à gauche, couteau et cuillère à droite. La table est prête.']]);
@@ -102,6 +116,14 @@ gallery: gal.map((g, i) => ({ id: s.prod + '-' + i, img: b + g[0], t: g[1], alt:
 lookTitle: E ? 'The ' + lk[0] + ' look' : 'Le look ' + lk[0], lookPrice: lk[2], lookSave: sum(lk) - lk[2], lookBg: lk[4], lookImg: b + lk[5], addLook: looks[p[4]].add,
 pairs: outfit(all.filter((d) => d.i !== s.prod).sort((x, y) => (y.look === p[4]) - (x.look === p[4])).slice(0, 4), (i) => s.lit[i] === '1'),
 add: () => put('p' + s.prod + (engr ? '|' + ini : '')),
+addLabel: SOON ? (E ? 'Notify me at launch' : 'Me prévenir du lancement') : (E ? 'Add to cart, €' + price : 'Ajouter au panier, ' + price + ' €'), addShort: SOON ? (E ? 'Notify me' : 'Me prévenir') : (E ? 'Add' : 'Ajouter'),
+isSoon: SOON, isSale: !SOON, notify: () => this.setState({ open: true, wish: '' }), subscribe: (e) => this.subscribe(e), mail: s.mail, typeMail: (e) => this.setState({ mail: e.target.value, mst: '' }),
+mailOpen: ms !== 'ok', mailDone: ms === 'ok', hasWish: !!wi, wishImg: wi ? wi.img : '', wishName: wi ? wi.title : '', sheetName: SOON ? (E ? 'Launch' : 'Lancement') : (E ? 'Cart' : 'Panier'),
+soonTitle: ms === 'ok' ? (E ? 'You’re on the list.' : 'C’est noté.') : (E ? 'Coming to the table soon.' : 'Bientôt à table.'),
+soonText: ms === 'ok' ? (E ? 'We’ll write to you on launch day. Until then, it’s all happening on Instagram.' : 'On vous écrit le jour du lancement. En attendant, tout se passe sur Instagram.') : (E ? 'Leave your email and you’ll hear before everyone else.' : 'Laissez votre e-mail, vous serez prévenu avant tout le monde.'),
+mailLabel: ms === 'wait' ? '…' : ms === 'ok' ? (E ? 'Signed up' : 'Inscrit') : (E ? 'Notify me' : 'Me prévenir'),
+mailInfo: ms === 'bad' ? (E ? 'This address looks incomplete.' : 'Cette adresse semble incomplète.') : ms === 'err' ? (E ? 'That didn’t go through. Try again in a moment.' : 'L’envoi n’a pas marché. Réessayez dans un instant.') : ms === 'ok' ? (E ? 'You’re on the list. See you soon.' : 'C’est noté. À très vite.') : (E ? 'Launch news and new pieces only. Unsubscribe any time.' : 'Seulement le lancement et les nouvelles pièces. Désinscription à tout moment.'),
+mailInk: ms === 'bad' || ms === 'err' ? '#B3261E' : '#50535F', mailInkDark: ms === 'bad' || ms === 'err' ? '#FFB4AB' : '#C9CBD2',
 count, hasItems: count > 0, empty: count === 0, cartLabel: E ? 'Open cart, ' + count + (count === 1 ? ' item' : ' items') : 'Ouvrir le panier, ' + count + (count > 1 ? ' articles' : ' article'), lines: lines.map((l) => ({ ...l, sum: l.qty * l.price, less: () => qty(l.id, -1), more: () => qty(l.id, 1) })), total: lines.reduce((a, l) => a + l.qty * l.price, 0),
 openCart: () => this.setState({ open: true }), closeCart: () => this.setState({ open: false }), veil: s.open ? 1 : 0, veilPe: s.open ? 'auto' : 'none', sheetVis: s.open ? 'visible' : 'hidden', sheetClass: s.open ? 'sheet open' : 'sheet',
 checkout: () => count ? this.setState({ paid: true }) : this.nav('boutique'), checkoutLabel: tr(!count ? 'Découvrir la collection' : s.paid ? 'Paiement à venir avec Shopify' : 'Passer commande')

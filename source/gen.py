@@ -8,7 +8,7 @@ F.update({f'h{i}':'poste-'+t for i,t in enumerate('olive diner dos lunettes trio
 ST="M9 1l2.400 5.200 5.600.700-4.100 3.900 1.100 5.600L9 13.600l-5 2.800 1.100-5.600L1 6.900l5.600-.700z"
 M={'ARW':'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"></path></svg>',
 'STARS':'<svg width="96" height="18" viewBox="0 0 96 18" fill="currentColor" aria-hidden="true">'+''.join(f'<path transform="translate({19*i} 0)" d="{ST}"></path>' for i in range(5))+'</svg>',
-'CARD':'''<article class="{{d.cls}}" style="position: relative"><button type="button" onClick="{{d.open}}" aria-label="{{d.openLabel}}" style="display: block; width: 100%"><span class="pic"><img src="{{d.img}}" alt="{{d.alt}}"><img class="col" src="{{d.col}}" alt=""></span><span style="display: flex; justify-content: space-between; gap: 0 12px; padding-top: 12px; font-weight: 650; font-size: 18px; line-height: 1.25"><span>{{d.name}}</span><span style="white-space: nowrap">{{d.price}} €</span></span><span style="display: block; color: #50535F">{{d.note}}</span></button><button type="button" class="plus1" onClick="{{d.quick}}" aria-label="{{d.quickLabel}}"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg></button></article>'''}
+'CARD':'''<article class="{{d.cls}}" style="position: relative"><button type="button" onClick="{{d.open}}" aria-label="{{d.openLabel}}" style="display: block; width: 100%"><span class="pic"><img src="{{d.img}}" alt="{{d.alt}}"><img class="col" src="{{d.col}}" alt=""></span><span style="display: flex; justify-content: space-between; gap: 0 12px; padding-top: 12px; font-weight: 650; font-size: 18px; line-height: 1.25"><span>{{d.name}}</span><span style="white-space: nowrap">{{d.price}} €</span></span><span style="display: block; color: #50535F">{{d.note}}</span></button><button type="button" class="plus1" onClick="{{d.quick}}" aria-label="{{d.quickLabel}}"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" aria-hidden="true"><path d="{{d.ico}}" fill="none" stroke-linejoin="round"></path></svg></button></article>'''}
 def src():
     s=open('body.txt').read()
     s=re.sub(r'@@NEXT\|(\w+)\|(#\w+)\|([^@]+)@@',lambda m:f'<section class="wrap" style="padding-top: 72px; padding-bottom: 32px"><button type="button" class="next" onClick="{{{{{m[1]}}}}}" style="background: {m[2]}"><span><span style="display: block; font-weight: 600">Page suivante</span><span class="h1" style="display: block">{m[3]}</span></span><span class="go" aria-hidden="true">@@ARW@@</span></button></section>',s)
@@ -33,7 +33,7 @@ def tidy(b,j):
         if c not in K and ("'"+c+"'") in j: K[c]=len(K)
     a=j.index('const P = '); z=j.index('// pièces de la table')
     for c in re.findall(r"'([^'\n]*)'",j[a:z]):
-        if re.search(r'[à-ÿ]|[A-Za-z]{3,}.* ',c) and c not in EN and not re.search(r'look|Look |engrav|grav|@@|^, |thème|^(Add|View|Voir|Ajouter) $|^(card|chip) ',c): bad.add(c)
+        if re.search(r'[à-ÿ]|[A-Za-z]{3,}.* ',c) and c not in EN and not re.search(r'look|Look |engrav|grav|@@|^, |thème|^(Add|View|Voir|Ajouter|Me prévenir pour|Notify me about) $|^(card|chip) ',c): bad.add(c)
     assert not bad,sorted(bad)
     X=json.dumps([[c,EN[c]] for c in K],ensure_ascii=False)
     return b,j.replace('/*TXT*/[]',X)
