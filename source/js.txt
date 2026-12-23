@@ -1,10 +1,10 @@
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@@W@@,"height":@@H@@}}'>
 class Component extends DCLogic {
-state = { screen: 'home', hero: 0, model: 'baguette', design: 0, prenom: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 3, gal: 0, link: 0, linkAuto: true, part: 0, wipe: '' };
+state = { screen: 'home', hero: 0, model: 'baguette', design: 0, prenom: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 3, gal: 0, link: 0, linkAuto: true, part: 0, wipe: '', prob: 0, probAuto: true };
 scroller = (el) => { this.el = el; };
 componentDidMount() {
 this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-this.timer = setInterval(() => { const s = this.state; if ((s.screen === 'home' || s.screen === 'duo') && !s.open && !s.wipe && !this.mq.matches) this.setState({ hero: (s.hero + 1) % 6, link: s.linkAuto ? (s.link + 1) % 3 : s.link }); }, 3600);
+this.timer = setInterval(() => { const s = this.state; if ((s.screen === 'home' || s.screen === 'duo') && !s.open && !s.wipe && !this.mq.matches) this.setState({ hero: (s.hero + 1) % 6, link: s.linkAuto ? (s.link + 1) % 3 : s.link, prob: s.probAuto && s.hero % 2 ? (s.prob + 1) % 3 : s.prob }); }, 3600);
 }
 componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.t1); clearTimeout(this.t2); }
 go(next) { this.setState(next); if (this.el) this.el.scrollTop = 0; }
@@ -42,6 +42,7 @@ const count = s.cart.reduce((a, l) => a + l.qty, 0);
 const T = ['Transport', 'Fraîcheur', 'Style', 'Cadeau'], topic = T[s.topic].toLowerCase();
 const P = [['Une collerette en lin', 'Elle se noue autour de la baguette et protège le bout qui dépasse. Le lin laisse respirer la croûte.', '29%', '25%'], ['Un coton lavé', 'Doux dès le premier jour, sans raideur. Il passe en machine à 30 °C.', '27%', '58%'], ['Une bandoulière à nouer', 'Large et souple, elle se règle avec un simple nœud. Aucune boucle en métal, rien qui casse.', '86%', '60%'], ['Une attache pour La Miche', 'Deux bûchettes en corozo relient les deux sacs, qui se portent alors ensemble.', '10%', '71%'], ['Un fond double épaisseur', 'C’est là qu’un sac s’use en premier. On l’a doublé.', '29%', '91%']];
 const K = [['Chacun le sien', 'La Baguette à l’épaule, La Miche à la main. Chaque sac vit très bien tout seul.', 'Les deux sacs côte à côte'], ['On les accroche', 'Deux bûchettes en corozo passent dans deux boucles de coton. Rien en métal.', 'La Miche accrochée au côté de La Baguette'], ['On porte tout à l’épaule', 'La bandoulière de La Baguette tient les deux. Vous gardez les mains libres.', 'Une personne de dos porte les deux sacs attachés avec une seule bandoulière']];
+const Q = [['Elle dépasse, elle casse.', 'Un sac à la taille de la baguette, avec une collerette qui se noue autour du bout.', '@@c3@@', 'Une personne en manteau écru serre contre elle une baguette cassée, des miettes plein le manteau'], ['Il y a des miettes partout.', 'La doublure les garde. On retourne le sac, on secoue, c’est fini.', '@@c4@@', 'Vue de haut, une personne traverse la rue et perd un morceau de sa baguette et des miettes'], ['Le lendemain, il est sec.', 'Le lin laisse respirer la croûte. Pour la miche, une poche cirée ralentit le dessèchement.', '@@c5@@', 'Une baguette sèche se brise net sur un fond bleu']];
 const G = ['Le sac', 'Photo portée', 'Photo détail', 'Vidéo'];
 const W = { home: ['Bienvenue', '#7A1734', '#FFFFFF'], boutique: ['La boutique', '#F0DDB8', '#1F1215'], duo: ['Le duo', '#CBD7E4', '#1F1215'], sac: ['Le sac', '#F4D0BA', '#1F1215'], avis: ['Les avis', '#EFCDD2', '#1F1215'] }[s.wipe] || ['', '#7A1734', '#FFFFFF'];
 const designs = D.map((d, i) => { const h = s.hero === i, on = s.design === i; return {
@@ -64,6 +65,7 @@ bx: m.bx || '0', bs: fit(m.bs), mx: m.mx || '0', my: m.my || '0', ms: fit(m.ms),
 galShot: s.gal === 0, galOther: s.gal > 0, galText: G[s.gal], gallery: G.map((t, i) => ({ t, on: s.gal === i, img: i ? '' : b + D[s.design][m.i], label: i ? t : '', bg: i ? '#DDD2C7' : '#F1ECE6', bd: s.gal === i ? '#7A1734' : 'transparent', pick: () => this.setState({ gal: i }) })),
 topics: T.map((t, i) => ({ ...chip(s.topic === i), label: t, pick: () => this.setState({ topic: i }) })),
 reviews: [['Vidéo client', '#DDD2C7'], ['Photo client', '#E9DAD6'], ['Photo client', '#D9DCD2'], ['Photo client', '#D8DDE0']].map((r) => ({ media: r[0], tone: r[1], text: '[Avis client, thème ' + topic + ']' })),
+probAlt: Q[s.prob][3], probs: Q.map((q, i) => { const on = s.prob === i; return { t: q[0], d: q[1], src: b + q[2], on, op: on ? 1 : 0, tr: on ? 'scale(1.06)' : 'scale(1)', cls: on ? '' : 'off', bar: on ? '#7A1734' : '#DCD2CA', tc: on ? '#7A1734' : '#1F1215', pick: () => this.setState({ prob: i, probAuto: false }) }; }),
 links: K.map((k, i) => ({ t: k[0], d: k[1], cls: s.link === i ? '' : 'off', on: s.link === i, bar: s.link === i ? '#7A1734' : 'rgba(31,18,21,.18)', tc: s.link === i ? '#7A1734' : '#1F1215', pick: () => this.setState({ link: i, linkAuto: false }) })),
 linkAlt: K[s.link][2], bagT: s.link ? 'none' : 'translateX(10%)', micheT: s.link ? 'none' : 'translateX(-13%)',
 pairT: s.link === 2 ? 'rotate(-19deg)' : s.link === 1 ? 'translate(4.6%, 4%) scale(1.18)' : 'translate(5%, -3%)', pairOp: s.link === 2 ? 0 : 1, pairDelay: s.link === 2 ? '0s, 1s' : '0s, 0s', wornOp: s.link === 2 ? 1 : 0, wornDelay: s.link === 2 ? '.75s' : '0s',

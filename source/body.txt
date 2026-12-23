@@ -38,13 +38,11 @@
 <button type="button" class="door" onClick="{{toReviews}}" style="background: #EFCDD2"><span class="art big" aria-hidden="true">[Note]</span><span class="cap"><span class="h2">Ce qu’en disent les clients</span><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"></path></svg></span></span></button>
 </div></section>
 
-<section class="wrap sec"><div class="split">
-<img src="/_blob/@@c3@@" alt="Dans le métro, une baguette cassée dépasse d’un tote bag" loading="lazy" width="988" height="988" style="display: block; width: 100%; height: auto; border-radius: 16px">
-<div class="rise" style="display: flex; flex-direction: column; gap: 22px"><h2 class="h2">Le pain arrive rarement entier</h2>
-<div style="border-top: 1px solid #DCD2CA; padding-top: 18px"><strong style="font-weight: 600; font-size: 18px">Elle dépasse, elle casse.</strong><p style="margin: 4px 0 0; color: #5E4D50">Un sac à la taille de la baguette, avec une collerette qui se noue autour du bout.</p></div>
-<div style="border-top: 1px solid #DCD2CA; padding-top: 18px"><strong style="font-weight: 600; font-size: 18px">Il y a des miettes partout.</strong><p style="margin: 4px 0 0; color: #5E4D50">La doublure les garde. On retourne le sac, on secoue, c’est fini.</p></div>
-<div style="border-top: 1px solid #DCD2CA; padding-top: 18px"><strong style="font-weight: 600; font-size: 18px">Le lendemain, il est sec.</strong><p style="margin: 4px 0 0; color: #5E4D50">Le lin laisse respirer la croûte. Pour la miche, une poche cirée ralentit le dessèchement.</p></div>
-</div></div></section>
+<section class="wrap sec"><div class="duo pb">
+<h2 class="h2 rise">Le pain arrive rarement entier</h2>
+<div class="stage shots" role="img" aria-label="{{probAlt}}"><sc-for list="{{probs}}" as="q" hint-placeholder-count="3"><img src="{{q.src}}" alt="" style="opacity: {{q.op}}; transform: {{q.tr}}"></sc-for></div>
+<div class="steps" style="display: flex; flex-direction: column"><sc-for list="{{probs}}" as="q" hint-placeholder-count="3"><button type="button" aria-pressed="{{q.on}}" onClick="{{q.pick}}" style="display: block; width: 100%; padding: 16px 0; border-top: 2px solid {{q.bar}}"><strong style="display: block; font-size: 22px; line-height: 1.3; font-weight: 600; color: {{q.tc}}">{{q.t}}</strong><span class="{{q.cls}}" style="display: block; padding-top: 4px; color: #5E4D50">{{q.d}}</span></button></sc-for></div>
+</div></section>
 <div style="height: 96px"></div>
 </div></sc-if>
 
