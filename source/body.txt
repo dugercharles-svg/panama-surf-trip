@@ -13,7 +13,7 @@
 <section class="wrap" style="padding-top: 8px"><div class="hero"><img src="/_blob/@@c0@@" alt="Une personne en manteau bleu cobalt tient une assiette en bois devant son visage, une fourchette en bois derrière l’oreille">
 <div class="htxt"><h1 class="x"><span class="ln"><span>Le bois</span></span><span class="ln"><span>habille</span></span><span class="ln"><span>la table</span></span></h1>
 <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; max-width: 440px"><p style="margin: 0; font-size: 19px; line-height: 1.35">Assiettes, couverts, planches et moulins en bois. Chaque pièce a ses veines, aucune n’a de jumelle.</p>
-<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center"><button type="button" class="btn light" onClick="{{toShop}}">Ouvrir le vestiaire</button><button type="button" class="btn desk" onClick="{{toLooks}}" style="align-items: center">Voir les looks</button></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center"><button type="button" class="btn light" onClick="{{toShop}}">Découvrir la collection</button><button type="button" class="btn desk" onClick="{{toLooks}}" style="align-items: center">Voir les looks</button></div>
 <button type="button" onClick="{{toReviews}}" style="display: flex; align-items: center; gap: 10px; min-height: 40px">@@STARS@@<span style="text-decoration: underline; text-underline-offset: 4px">[Note] sur 5, [nombre] avis</span></button></div></div></div></section>
 
 <section class="wrap" style="padding-top: 22px"><div class="trust" style="font-weight: 500"><span>Livré en [délai]</span><span>Retours sous [nombre] jours</span><span>Bois massif</span><span>Paiement sécurisé</span></div></section>
@@ -34,7 +34,7 @@
 </div></sc-if>
 
 <sc-if value="{{isShop}}" hint-placeholder-val="{{ false }}"><div>
-<section class="wrap" style="padding-top: 8px"><div class="top" style="background: #F0DDA0"><h1 class="h1">Le vestiaire</h1><div style="display: flex; flex-direction: column; gap: 12px; max-width: 100%"><div class="chips scroll" role="group" aria-label="Rayon"><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div><button type="button" class="{{swCls}}" role="switch" aria-checked="{{color}}" onClick="{{swap}}"><i aria-hidden="true"></i>Voir en couleur</button></div></div>
+<section class="wrap" style="padding-top: 8px"><div class="top" style="background: #F0DDA0"><h1 class="h1">La collection</h1><div style="display: flex; flex-direction: column; gap: 12px; max-width: 100%"><div class="chips scroll" role="group" aria-label="Rayon"><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div><button type="button" class="{{swCls}}" role="switch" aria-checked="{{color}}" onClick="{{swap}}"><i aria-hidden="true"></i>Voir en couleur</button></div></div>
 <div class="g4" style="margin-top: 22px"><sc-for list="{{shown}}" as="d" hint-placeholder-count="8">@@CARD@@</sc-for></div></section>
 @@NEXT|toLooks|#C4DAE8|Les looks@@
 </div></sc-if>
@@ -75,11 +75,11 @@
 <sc-if value="{{isAvis}}" hint-placeholder-val="{{ false }}"><div>
 <section class="wrap" style="padding-top: 8px"><div class="top" style="background: #EFBFC8"><div><h1 class="h1">Ils ont de la veine</h1><p style="margin: 14px 0 0; font-size: 19px">[Note] sur 5, d’après [nombre] avis vérifiés</p></div><div class="chips scroll" role="group" aria-label="Trier les avis"><sc-for list="{{topics}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
 <div class="g4" style="margin-top: 22px"><sc-for list="{{reviews}}" as="r" hint-placeholder-count="4"><article class="enter" style="background: #F4F2EE; border-radius: 18px; overflow: hidden"><div style="aspect-ratio: 4 / 5; background: {{r.tone}}; display: flex; align-items: center; justify-content: center; font-weight: 600">{{r.media}}</div><div style="padding: 16px"><p style="margin: 0">{{r.text}}</p><p style="margin: 12px 0 0; color: #50535F; font-size: 15px">[Prénom], [ville]. Achat vérifié</p></div></article></sc-for></div></section>
-@@NEXT|toShop|#F0DDA0|Le vestiaire@@
+@@NEXT|toShop|#F0DDA0|La collection@@
 </div></sc-if>
 
 <sc-if value="{{isProduct}}" hint-placeholder-val="{{ false }}"><div class="enter">
-<div class="wrap"><button type="button" class="link" onClick="{{toShop}}">Retour au vestiaire</button></div>
+<div class="wrap"><button type="button" class="link" onClick="{{toShop}}">Retour à la collection</button></div>
 <div class="wrap prod" style="padding-top: 6px; padding-bottom: 40px">
 <div class="pin" style="display: flex; flex-direction: column; gap: 10px">
 <div style="position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; max-height: 78vh; width: 100%; background: #DFDCD5; container-type: inline-size"><sc-for list="{{gallery}}" as="g" hint-placeholder-count="4"><img src="{{g.img}}" alt="{{g.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: {{g.clip}}; z-index: {{g.z}}; transition: clip-path .8s cubic-bezier(.6,0,.2,1)"></sc-for>
@@ -104,7 +104,7 @@
 
 <footer style="background: #14161F; color: #FFFFFF; overflow: hidden"><div class="wrap" style="padding-top: 56px"><div class="cols">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 420px"><label for="mail" class="x" style="font-size: 32px; line-height: 1">Les nouvelles pièces, avant tout le monde</label><div style="display: flex; gap: 8px"><input id="mail" type="email" placeholder="Votre e-mail" style="flex: 1; min-width: 0; min-height: 50px; box-sizing: border-box; padding: 0 18px; border-radius: 99px; border: 1px solid #8D8F98; background: none; color: #FFFFFF; font: inherit"><button type="button" class="btn light" style="min-height: 50px; padding: 0 20px">S’inscrire</button></div></div>
-<div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Vestiaire</strong><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.shop}}" style="min-height: 34px">{{c.label}}</button></sc-for></div>
+<div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Collection</strong><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.shop}}" style="min-height: 34px">{{c.label}}</button></sc-for></div>
 <div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Aide</strong><span>Livraison et retours</span><span>Entretien</span><span>Contact</span></div>
 <div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Nous suivre</strong><span>Instagram</span><span>TikTok</span></div>
 </div><p style="margin: 36px 0 20px; color: #B9BBC4">Mentions légales, CGV, confidentialité</p></div><div class="wood" aria-hidden="true" style="font-size: 54cqi; text-align: center; padding: .02em .04em 0; margin-bottom: -.1em">veine</div></footer>

@@ -54,13 +54,13 @@ const D = all2([['Le set d’abord', 'Un cercle de bois qui dessine la place de 
 const Q = all2([['Votre spatule fond.', 'Le plastique ramollit contre une poêle chaude. Le bois ne fond pas.', '@@q0@@', 'Une spatule en plastique noir fond et coule hors d’une poêle'], ['Votre poêle se raye.', 'Le métal griffe le revêtement. Le bois glisse dessus.', '@@q1@@', 'Une fourchette en métal raye le fond d’une poêle noire'], ['Votre table ressemble à toutes les autres.', 'Ici, chaque pièce a ses propres veines. Personne n’a la vôtre.', '@@q2@@', 'Une personne disparaît devant un mur d’assiettes blanches identiques']]);
 // pièces de la table : photo, étape d’arrivée, gauche, haut, largeur (en % de la scène), départ
 const G = [['@@t0@@', 0, 17, 20, 62, 'translateY(-90cqw) rotate(-160deg)'], ['@@t1@@', 1, 26, 29.500, 43, 'translateX(-100cqw) rotate(-70deg)'], ['@@t2@@', 1, 64, 7, 25, 'translate(60cqw, -60cqw) rotate(120deg)'], ['@@t3@@', 2, 5, 28, 7.200, 'translateY(100cqw) rotate(-24deg)'], ['@@t4@@', 2, 81.500, 36, 6, 'translateY(100cqw) rotate(20deg)'], ['@@t5@@', 2, 88, 38, 7.800, 'translateY(110cqw) rotate(34deg)']];
-const W = { home: ['veine', '#1F3BC6', '#FFFFFF'], boutique: ['Le vestiaire', '#F0DDA0', '#14161F'], looks: ['Les looks', '#C4DAE8', '#14161F'], bois: ['Le bois', '#CBD8AC', '#14161F'], avis: ['Les avis', '#EFBFC8', '#14161F'] }[s.wipe] || ['', '#1F3BC6', '#FFFFFF'];
+const W = { home: ['veine', '#1F3BC6', '#FFFFFF'], boutique: ['La collection', '#F0DDA0', '#14161F'], looks: ['Les looks', '#C4DAE8', '#14161F'], bois: ['Le bois', '#CBD8AC', '#14161F'], avis: ['Les avis', '#EFBFC8', '#14161F'] }[s.wipe] || ['', '#1F3BC6', '#FFFFFF'];
 const gal = [[p[8], tr('La pièce'), p[11]], [p[9], tr('En couleur'), p[11] + (E ? ', on a coloured background' : ', sur fond de couleur')], [p[10], tr('Les veines'), tr('Gros plan sur les veines du bois')], [lk[5], E ? 'In the ' + lk[0] + ' look' : 'Dans le look ' + lk[0], lk[6]]];
 return {
 x, langCode: E ? 'EN' : 'FR', langOpen: s.langOpen, toggleLang: () => this.setState({ langOpen: !s.langOpen }), closeLang: () => this.setState({ langOpen: false }), langs: [['fr', 'Français'], ['en', 'English']].map((g) => { const on = s.lang === g[0]; return { code: g[0], name: g[1], on, bg: on ? '#14161F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#14161F', pick: () => this.setState({ lang: g[0], langOpen: false }) }; }),
 scroller: this.scroller, isHome: s.screen === 'home', isShop: s.screen === 'boutique', isLooks: s.screen === 'looks', isWood: s.screen === 'bois', isAvis: s.screen === 'avis', isProduct: s.screen === 'produit',
 goHome: () => this.nav('home'), toShop: () => this.nav('boutique', { cat: 0 }), toLooks: () => this.nav('looks'), toWood: () => this.nav('bois'), toReviews: () => this.nav('avis'),
-nav: [['boutique', 'Vestiaire'], ['looks', 'Looks'], ['bois', 'Le bois'], ['avis', 'Avis']].map((n) => { const on = s.screen === n[0] || (n[0] === 'boutique' && s.screen === 'produit'); return { label: tr(n[1]), cls: on ? 'nl cur' : 'nl', cur: on ? 'page' : 'false', go: () => this.nav(n[0], n[0] === 'boutique' ? { cat: 0 } : {}) }; }),
+nav: [['boutique', 'Collection'], ['looks', 'Looks'], ['bois', 'Le bois'], ['avis', 'Avis']].map((n) => { const on = s.screen === n[0] || (n[0] === 'boutique' && s.screen === 'produit'); return { label: tr(n[1]), cls: on ? 'nl cur' : 'nl', cur: on ? 'page' : 'false', go: () => this.nav(n[0], n[0] === 'boutique' ? { cat: 0 } : {}) }; }),
 wiping: !!s.wipe, wipeName: tr(W[0]), wipeColor: W[1], wipeInk: W[2],
 best: outfit([all[7], all[0], all[5], all[4]], (i) => s.flip === i + 1),
 cats: ['Tout', 'À table', 'En cuisine', 'À partager'].map(tr).map((t, i) => ({ ...pic(s.cat === i), label: t, pick: () => this.setState({ cat: i }), shop: () => this.nav('boutique', { cat: i }) })),
@@ -84,7 +84,7 @@ pairs: outfit(all.filter((d) => d.i !== s.prod).sort((x, y) => (y.look === p[4])
 add: () => put('p' + s.prod + (engr ? '|' + ini : '')),
 count, hasItems: count > 0, empty: count === 0, cartLabel: E ? 'Open cart, ' + count + (count === 1 ? ' item' : ' items') : 'Ouvrir le panier, ' + count + (count > 1 ? ' articles' : ' article'), lines: lines.map((l) => ({ ...l, sum: l.qty * l.price, less: () => qty(l.id, -1), more: () => qty(l.id, 1) })), total: lines.reduce((a, l) => a + l.qty * l.price, 0),
 openCart: () => this.setState({ open: true }), closeCart: () => this.setState({ open: false }), veil: s.open ? 1 : 0, veilPe: s.open ? 'auto' : 'none', sheetVis: s.open ? 'visible' : 'hidden', sheetClass: s.open ? 'sheet open' : 'sheet',
-checkout: () => count ? this.setState({ paid: true }) : this.nav('boutique'), checkoutLabel: tr(!count ? 'Ouvrir le vestiaire' : s.paid ? 'Paiement à venir avec Shopify' : 'Passer commande')
+checkout: () => count ? this.setState({ paid: true }) : this.nav('boutique'), checkoutLabel: tr(!count ? 'Découvrir la collection' : s.paid ? 'Paiement à venir avec Shopify' : 'Passer commande')
 };
 }
 }
