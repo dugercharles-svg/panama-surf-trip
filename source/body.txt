@@ -11,7 +11,7 @@
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}"><div>
 <section class="wrap" style="padding-top: 8px"><div class="hero"><img src="/_blob/@@c0@@" alt="Une personne en manteau bleu cobalt tient une assiette en bois devant son visage, une fourchette en bois derrière l’oreille">
-<div class="htxt"><h1 class="x"><span class="ln"><span>Le bois</span></span><span class="ln"><span>habille</span></span><span class="ln"><span>la table</span></span></h1>
+<div class="htxt"><h1 class="x"><span class="ln"><span>Le bois</span></span><span class="ln"><span>habille</span></span><span class="ln"><span>la table</span></span></h1>
 <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; max-width: 440px"><p style="margin: 0; font-size: 19px; line-height: 1.35">Assiettes, couverts, planches et moulins en bois. Chaque pièce a ses veines, aucune n’a de jumelle.</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center"><button type="button" class="btn light" onClick="{{toShop}}">Ouvrir le vestiaire</button><button type="button" class="btn desk" onClick="{{toLooks}}" style="align-items: center">Voir les looks</button></div>
 <button type="button" onClick="{{toReviews}}" style="display: flex; align-items: center; gap: 10px; min-height: 40px">@@STARS@@<span style="text-decoration: underline; text-underline-offset: 4px">[Note] sur 5, [nombre] avis</span></button></div></div></div></section>

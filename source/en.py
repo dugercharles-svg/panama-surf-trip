@@ -3,7 +3,7 @@ EN={
 "(facultatif,":"(optional,","8 €)":"€8)","(facultatif, 8 €)":"(optional, €8)",
 "Chance. « Avoir de la veine », c’est tomber sur la bonne pièce. La vôtre existe une seule fois.":"Luck. In French, “avoir de la veine” means being lucky. Yours exists only once.",
 "Dessin que l’arbre trace dans le bois, année après année. Il ne se répète jamais.":"The pattern a tree draws in its wood, year after year. It never repeats itself.",
-"par semaine":"a week","Aide":"Help","Ajouter":"Add","Ajouter au panier,":"Add to cart,",
+"par semaine":"a week","Le bois":"Wood","Aide":"Help","Ajouter":"Add","Ajouter au panier,":"Add to cart,",
 "Assiettes, couverts, planches et moulins en bois. Chaque pièce a ses veines, aucune n’a de jumelle.":"Wooden plates, cutlery, boards and mills. Every piece has its own grain, and none has a twin.",
 "Bois massif":"Solid wood","Ce que vous payez, point par point":"What you pay for, point by point","Combien coûte vraiment une assiette ?":"What does a plate really cost?",
 "Contact":"Contact","Critère":"Criterion","Dimensions":"Dimensions",
