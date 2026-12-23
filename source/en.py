@@ -53,4 +53,4 @@ EN={
 "Ne raye pas les poêles":"Does not scratch pans","Ne fond pas":"Does not melt","Se ravive avec un peu d’huile":"Revived with a little oil","Un dessin unique par pièce":"A unique pattern on each piece","Passe au lave-vaisselle":"Dishwasher safe","Oui":"Yes","Non":"No","Souvent":"Often",
 "Vidéo client":"Customer video","Photo client":"Customer photo","[Avis client]":"[Customer review]","Paiement à venir avec Shopify":"Payment coming with Shopify","Passer commande":"Check out",
 }
-SAME={"veine","Veine","TikTok","Instagram","1.","2.","−","+","C. & B.","Français","English"}
+SAME={"atelier","Atelier Veine","veine","Veine","TikTok","Instagram","1.","2.","−","+","C. & B.","Français","English"}

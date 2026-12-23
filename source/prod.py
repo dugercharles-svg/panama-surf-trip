@@ -12,7 +12,7 @@ body=re.sub(r'<sc-for list="([^"]*)" as="(\w+)"[^>]*>',r'<template data-for="\1"
 body=re.sub(r'<sc-if value="([^"]*)"[^>]*>',r'<template data-if="\1">',body)
 body=re.sub(r'</sc-(for|if)>','</template>',body).replace('</x-dc>','')
 js=img(re.search(r'<script[^>]*>(.*?)</script>',J,re.S)[1]).replace("const b = '/_blob/'","const b = 'img/'")
-ff="@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/bricolage.woff2) format('woff2')}"
+ff="@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/bricolage.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument.woff2) format('woff2')}"
 html=f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -39,6 +39,6 @@ html=f'''<!doctype html>
 '''
 (O/'index.html').write_text(html)
 for v in F.values(): shutil.copy('r/'+v,O/'img'/v)
-shutil.copy('f/package/files/bricolage-grotesque-latin-standard-normal.woff2',O/'fonts/bricolage.woff2')
+shutil.copy('/home/claude/logo/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2',O/'fonts/instrument.woff2'); shutil.copy('f/package/files/bricolage-grotesque-latin-standard-normal.woff2',O/'fonts/bricolage.woff2')
 (O/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
 assert '/_blob/' not in html and '@@' not in html and 'sc-if' not in html
