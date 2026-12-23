@@ -4,6 +4,7 @@ F={}
 for i,n in enumerate(N): F[f'a{i}']=f'calme-{n}'; F[f'k{i}']=f'couleur-{n}'; F[f'z{i}']=f'veines-{n}'
 F.update(c0='photo-accueil',c1='photo-tete',c2='photo-dimanche',c3='photo-tablee',q0='photo-fond',q1='photo-raye',q2='photo-pareil')
 F.update({f't{i}':'piece-'+t for i,t in enumerate('set assiette bol fourchette couteau cuillere'.split())})
+F.update({f'h{i}':'poste-'+t for i,t in enumerate('olive diner dos lunettes trio salade tour saut pile'.split(),1)})
 ST="M9 1l2.400 5.200 5.600.700-4.100 3.900 1.100 5.600L9 13.600l-5 2.800 1.100-5.600L1 6.900l5.600-.700z"
 M={'ARW':'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"></path></svg>',
 'STARS':'<svg width="96" height="18" viewBox="0 0 96 18" fill="currentColor" aria-hidden="true">'+''.join(f'<path transform="translate({19*i} 0)" d="{ST}"></path>' for i in range(5))+'</svg>',

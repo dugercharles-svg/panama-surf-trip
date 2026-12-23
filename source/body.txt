@@ -10,7 +10,7 @@
 <nav class="mob strip" aria-label="Pages"><sc-for list="{{nav}}" as="n" hint-placeholder-count="4"><button type="button" class="{{n.cls}}" aria-current="{{n.cur}}" onClick="{{n.go}}">{{n.label}}</button></sc-for></nav></header>
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}"><div>
-<section class="wrap" style="padding-top: 8px"><div class="hero"><img src="/_blob/@@c0@@" alt="Une personne en manteau bleu cobalt tient une assiette en bois devant son visage, une fourchette en bois derrière l’oreille">
+<section class="wrap" style="padding-top: 8px"><div class="hero"><sc-for list="{{slides}}" as="h" hint-placeholder-count="1"><div class="{{h.cls}}" style="background: {{h.bg}}; --u: {{h.up}}"><img src="{{h.src}}" alt="{{h.alt}}"></div></sc-for>
 <div class="htxt"><h1 class="x"><span class="ln"><span>Le bois</span></span><span class="ln"><span>habille</span></span><span class="ln"><span>la table</span></span></h1>
 <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; max-width: 440px"><p style="margin: 0; font-size: 19px; line-height: 1.35">Assiettes, couverts, planches et moulins en bois. Chaque pièce a ses veines, aucune n’a de jumelle.</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center"><button type="button" class="btn light" onClick="{{toShop}}">Découvrir la collection</button><button type="button" class="btn desk" onClick="{{toLooks}}" style="align-items: center">Voir les looks</button></div>
@@ -107,7 +107,7 @@
 <div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Collection</strong><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.shop}}" style="min-height: 34px">{{c.label}}</button></sc-for></div>
 <div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Aide</strong><span>Livraison et retours</span><span>Entretien</span><span>Contact</span></div>
 <div style="display: grid; gap: 6px; align-content: start"><strong style="font-weight: 650">Nous suivre</strong><a href="https://www.instagram.com/atelierveine/" target="_blank" rel="noopener" style="color: inherit">Instagram</a><span>TikTok</span></div>
-</div><p style="margin: 36px 0 20px; color: #B9BBC4">Mentions légales, CGV, confidentialité</p></div><div class="wood" aria-hidden="true" style="font-size: 54cqi; text-align: center; padding: .02em .04em 0; margin-bottom: -.1em">veine</div></footer>
+</div><p style="margin: 36px 0 20px; color: #B9BBC4">Mentions légales, CGV, confidentialité</p></div><div class="wood" aria-hidden="true" style="color: #F0DDA0; font-size: 54cqi; text-align: center; padding: .02em .04em 0; margin-bottom: -.1em">veine</div></footer>
 </div></div>
 
 <sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}"><div onClick="{{closeLang}}" aria-hidden="true" style="position: absolute; inset: 0; z-index: 4"></div></sc-if>

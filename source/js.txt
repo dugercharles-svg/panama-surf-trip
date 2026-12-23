@@ -1,18 +1,26 @@
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@@W@@,"height":@@H@@}}'>
 class Component extends DCLogic {
-state = { screen: 'home', cat: 0, prod: 0, gal: 0, ini: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 5, part: 0, wipe: '', prob: 0, probAuto: true, step: 0, stepAuto: true, flip: 0, lang: 'fr', langOpen: false, lit: '' };
+state = { screen: 'home', cat: 0, prod: 0, gal: 0, ini: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 5, part: 0, wipe: '', prob: 0, probAuto: true, step: 0, stepAuto: true, hero: 0, was: 0, seen: 0, lang: 'fr', langOpen: false, lit: '' };
 scroller = (el) => { this.el = el; };
 componentDidMount() {
 this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 this.eye = setInterval(() => this.look(), 160);
-this.timer = setInterval(() => { const s = this.state; if ((s.screen === 'home' || s.screen === 'looks') && !s.open && !s.wipe && !this.mq.matches) this.setState({ flip: (s.flip + 1) % 5, prob: s.probAuto ? (s.prob + 1) % 3 : s.prob, step: s.stepAuto ? (s.step + 1) % 3 : s.step }); }, 3400);
+this.timer = setInterval(() => { const s = this.state; if ((s.screen === 'home' || s.screen === 'looks') && !s.open && !s.wipe && !this.mq.matches) this.setState({ prob: s.probAuto ? (s.prob + 1) % 3 : s.prob, step: s.stepAuto ? (s.step + 1) % 3 : s.step }); }, 3400);
+this.show = setInterval(() => this.turn(), 4500);
 }
-componentWillUnmount() { clearInterval(this.timer); clearInterval(this.eye); clearTimeout(this.t1); clearTimeout(this.t2); }
+componentWillUnmount() { clearInterval(this.timer); clearInterval(this.eye); clearInterval(this.show); clearTimeout(this.t1); clearTimeout(this.t2); }
+turn() {
+const s = this.state, el = this.el, n = (s.hero + 1) % 10;
+if (!el || s.screen !== 'home' || s.open || s.wipe || document.hidden || this.mq.matches || el.scrollTop > 700) return;
+if (s.seen < 1) { this.setState({ seen: 1 }); return; }
+const im = el.querySelectorAll('.sl img')[n];
+if (im && im.complete) this.setState({ hero: n, was: s.hero, seen: Math.max(s.seen, Math.min(n + 1, 9)) });
+}
 look() {
 const s = this.state, el = this.el;
-if (!el || s.wipe || (s.screen !== 'boutique' && s.screen !== 'produit')) return;
-const v = el.getBoundingClientRect(), line = v.top + v.height * .8;
-const lit = [...el.querySelectorAll('.card')].map((c) => (c.getBoundingClientRect().top < line ? '1' : '0')).join('');
+if (!el || s.wipe || (s.screen !== 'home' && s.screen !== 'boutique' && s.screen !== 'produit')) return;
+const v = el.getBoundingClientRect(), line = v.top + v.height * .8, side = v.left + v.width * .9;
+const lit = [...el.querySelectorAll('.card')].map((c) => { const r = c.getBoundingClientRect(); return r.top < line && r.left < side ? '1' : '0'; }).join('');
 if (lit !== s.lit) this.setState({ lit });
 }
 go(next) { this.setState({ lit: '', ...next }); if (this.el) this.el.scrollTop = 0; }
@@ -62,6 +70,8 @@ const D = all2([['Le set d’abord', 'Un cercle de bois qui dessine la place de 
 const Q = all2([['Votre spatule fond.', 'Le plastique ramollit contre une poêle chaude. Le bois ne fond pas.', '@@q0@@', 'Une spatule en plastique noir fond et coule hors d’une poêle'], ['Votre poêle se raye.', 'Le métal griffe le revêtement. Le bois glisse dessus.', '@@q1@@', 'Une fourchette en métal raye le fond d’une poêle noire'], ['Votre table ressemble à toutes les autres.', 'Ici, chaque pièce a ses propres veines. Personne n’a la vôtre.', '@@q2@@', 'Une personne disparaît devant un mur d’assiettes blanches identiques']]);
 // pièces de la table : photo, étape d’arrivée, gauche, haut, largeur (en % de la scène), départ
 const G = [['@@t0@@', 0, 17, 20, 62, 'translateY(-90cqw) rotate(-160deg)'], ['@@t1@@', 1, 26, 29.500, 43, 'translateX(-100cqw) rotate(-70deg)'], ['@@t2@@', 1, 64, 7, 25, 'translate(60cqw, -60cqw) rotate(120deg)'], ['@@t3@@', 2, 5, 28, 7.200, 'translateY(100cqw) rotate(-24deg)'], ['@@t4@@', 2, 81.500, 36, 6, 'translateY(100cqw) rotate(20deg)'], ['@@t5@@', 2, 88, 38, 7.800, 'translateY(110cqw) rotate(34deg)']];
+// photos d’ouverture : fichier, fond
+const H = [['@@c0@@', '#1E3390'], ['@@h1@@', '#E7D2A6'], ['@@h2@@', '#E3AFB2', '-13%'], ['@@h3@@', '#C5CAAC', '-7%'], ['@@h4@@', '#A9C4D8', '-13%'], ['@@h5@@', '#E3CC9C', '-13%'], ['@@h6@@', '#E3AFB2'], ['@@h7@@', '#B8BC9B'], ['@@h8@@', '#ADC6DA'], ['@@h9@@', '#E3B6BA', '-2%']];
 const W = { home: ['veine', '#1F3BC6', '#FFFFFF'], boutique: ['La collection', '#F0DDA0', '#14161F'], looks: ['Les looks', '#C4DAE8', '#14161F'], bois: ['Le bois', '#CBD8AC', '#14161F'], avis: ['Les avis', '#EFBFC8', '#14161F'] }[s.wipe] || ['', '#1F3BC6', '#FFFFFF'];
 const gal = [[p[8], tr('La pièce'), p[11]], [p[9], tr('En couleur'), p[11] + (E ? ', on a coloured background' : ', sur fond de couleur')], [p[10], tr('Les veines'), tr('Gros plan sur les veines du bois')], [lk[5], E ? 'In the ' + lk[0] + ' look' : 'Dans le look ' + lk[0], lk[6]]];
 return {
@@ -70,7 +80,8 @@ scroller: this.scroller, isHome: s.screen === 'home', isShop: s.screen === 'bout
 goHome: () => this.nav('home'), toShop: () => this.nav('boutique', { cat: 0 }), toLooks: () => this.nav('looks'), toWood: () => this.nav('bois'), toReviews: () => this.nav('avis'),
 nav: [['boutique', 'Collection'], ['looks', 'Looks'], ['bois', 'Le bois'], ['avis', 'Avis']].map((n) => { const on = s.screen === n[0] || (n[0] === 'boutique' && s.screen === 'produit'); return { label: tr(n[1]), cls: on ? 'nl cur' : 'nl', cur: on ? 'page' : 'false', go: () => this.nav(n[0], n[0] === 'boutique' ? { cat: 0 } : {}) }; }),
 wiping: !!s.wipe, wipeName: tr(W[0]), wipeColor: W[1], wipeInk: W[2],
-best: outfit([all[7], all[0], all[5], all[4]], (i) => s.flip === i + 1),
+slides: H.slice(0, s.seen + 1).map((h, i) => ({ id: 'h' + i, src: b + h[0], bg: h[1], up: h[2] || '0%', alt: i || s.hero ? '' : tr('Une personne en manteau bleu cobalt tient une assiette en bois devant son visage, une fourchette en bois derrière l’oreille'), cls: (i ? 'sl' : 'sl wide') + (s.hero === i ? ' on' : s.was === i ? ' was' : '') })),
+best: outfit([all[7], all[0], all[5], all[4]], (i) => s.lit[i] === '1'),
 cats: ['Tout', 'À table', 'En cuisine', 'À partager'].map(tr).map((t, i) => ({ ...pic(s.cat === i), label: t, pick: () => this.setState({ cat: i, lit: '' }), shop: () => this.nav('boutique', { cat: i }) })),
 shown: outfit(all.filter((d) => !s.cat || d.cat === s.cat), (i) => s.lit[i] === '1'),
 looks,
