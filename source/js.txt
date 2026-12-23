@@ -1,0 +1,65 @@
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@@W@@,"height":@@H@@}}'>
+class Component extends DCLogic {
+state = { screen: 'home', hero: 0, model: 'baguette', design: 0, prenom: '', cart: [], open: false, paid: false, topic: 0, spot: 0, freq: 3, gal: 0 };
+scroller = (el) => { this.el = el; };
+componentDidMount() {
+this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+this.timer = setInterval(() => { const s = this.state; if (s.screen === 'home' && !s.open && !this.mq.matches) this.setState({ hero: (s.hero + 1) % 6 }); }, 3600);
+}
+componentWillUnmount() { clearInterval(this.timer); }
+go(next) { this.setState(next); if (this.el) this.el.scrollTop = 0; }
+jump(id) { this.setState({ screen: 'home', open: false }); setTimeout(() => { const t = this.el && this.el.querySelector('#' + id); if (t) this.el.scrollTo({ top: t.offsetTop - 60, behavior: this.mq && this.mq.matches ? 'auto' : 'smooth' }); }, 60); }
+renderVals() {
+const b = '/_blob/';
+const D = [
+['Brume', 'Voile de couleur, du prune à l’abricot', '@@b0@@', '@@m0@@', '@@d0@@'],
+['Champ', 'Fils très fins, du bordeaux au bleu', '@@b1@@', '@@m1@@', '@@d1@@'],
+['Dune', 'Lignes de crête en dégradé', '@@b2@@', '@@m2@@', '@@d2@@'],
+['Filet', 'Rayure de torchon ancien', '@@b3@@', '@@m3@@', '@@d3@@'],
+['Épi', 'Un seul épi, brodé au trait', '@@b4@@', '@@m4@@', '@@d4@@'],
+['Marinière', 'Rayures marine, fines et espacées', '@@b5@@', '@@m5@@', '@@d5@@']
+];
+const M = {
+baguette: { label: 'La Baguette', price: 59, i: 2, ratio: '412 / 826', desc: 'Le sac en bandoulière pour une ou deux baguettes. La collerette en lin se noue autour du pain.', bx: '27.2%', bs: 5.1 },
+miche: { label: 'La Miche', price: 55, i: 3, ratio: '460 / 540', desc: 'Le petit sac à main pour un pain complet, avec une poche cirée qui s’enlève.', mx: '49.4%', my: '49.6%', ms: 8.4 },
+duo: { label: 'Les deux', price: 99, i: 4, ratio: '724 / 826', desc: 'La Baguette et La Miche. Elles s’attachent et se portent ensemble.', bx: '58.3%', bs: 5.1, mx: '25.4%', my: '71.7%', ms: 4.5 }
+};
+const s = this.state, m = M[s.model], name = s.prenom.trim(), keys = ['baguette', 'miche', 'duo'];
+const extra = s.model === 'duo' ? 16 : 8, price = m.price + (name ? extra : 0);
+const fit = (n) => n ? (n * Math.min(1, 7 / Math.max(name.length, 1))).toFixed(2) + 'cqh' : '0px';
+const chip = (on) => ({ on, bg: on ? '#1F1215' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1F1215', bd: on ? '#1F1215' : '#CDBFC1' });
+const put = (k, i, n) => { const id = [k, i, n].join('|'), p = M[k].price + (n ? (k === 'duo' ? 16 : 8) : 0), had = s.cart.some((l) => l.id === id);
+this.setState({ open: true, paid: false, cart: had ? s.cart.map((l) => l.id === id ? { ...l, qty: l.qty + 1 } : l) : [...s.cart, { id, qty: 1, price: p, title: M[k].label, sub: D[i][0] + (n ? ', brodé «\u00a0' + n + '\u00a0»' : ''), img: b + D[i][M[k].i] }] }); };
+const qty = (id, n) => this.setState({ paid: false, cart: s.cart.map((l) => l.id === id ? { ...l, qty: l.qty + n } : l).filter((l) => l.qty > 0) });
+const count = s.cart.reduce((a, l) => a + l.qty, 0);
+const T = ['Transport', 'Fraîcheur', 'Style', 'Cadeau'], topic = T[s.topic].toLowerCase();
+const P = [['Une collerette en lin', 'Elle se noue autour de la baguette et protège le bout qui dépasse. Le lin laisse respirer la croûte.', '29%', '25%'], ['Un coton lavé', 'Doux dès le premier jour, sans raideur. Il passe en machine à 30 °C.', '27%', '58%'], ['Une bandoulière à nouer', 'Large et souple, elle se règle avec un simple nœud. Aucune boucle en métal, rien qui casse.', '86%', '60%'], ['Une attache pour La Miche', 'Deux bûchettes en corozo relient les deux sacs, qui se portent alors ensemble.', '10%', '71%'], ['Un fond double épaisseur', 'C’est là qu’un sac s’use en premier. On l’a doublé.', '29%', '91%']];
+const G = ['Le sac', 'Photo portée', 'Photo détail', 'Vidéo'];
+return {
+scroller: this.scroller, isHome: s.screen === 'home', isProduct: s.screen === 'produit',
+goHome: () => this.go({ screen: 'home', open: false }), toShop: () => this.jump('shop'), toWhy: () => this.jump('why'), toReviews: () => this.jump('reviews'),
+shopHero: () => this.go({ screen: 'produit', model: 'duo', design: s.hero, gal: 0 }),
+designs: D.map((d, i) => { const h = s.hero === i, on = s.design === i; return {
+name: d[0], note: d[1], duo: b + d[4], thumb: b + d[3], shot: b + d[m.i], heroOp: h ? 1 : 0, heroAlt: h ? 'La Baguette et La Miche, dessin ' + d[0] : '',
+on, op: on ? 1 : 0, alt: on ? m.label + ', dessin ' + d[0] : '', bd: on ? '#7A1734' : '#F1ECE6', ring: on ? '0 0 0 1px #7A1734' : 'none', pick: () => this.setState({ design: i, gal: 0 }),
+openLabel: 'Voir ' + m.label + ', dessin ' + d[0], open: () => this.go({ screen: 'produit', design: i, gal: 0 }), quickLabel: 'Ajouter ' + d[0] + ' au panier', quick: () => put(s.model, i, '') }; }),
+models: keys.map((k) => ({ ...chip(s.model === k), bd: s.model === k ? (s.screen === 'home' ? '#1F1215' : '#7A1734') : '#CDBFC1', ring: s.model === k ? '0 0 0 1px #7A1734' : 'none', label: M[k].label, price: M[k].price, pick: () => this.setState({ model: k, gal: 0 }) })),
+basePrice: m.price, title: m.label, desc: m.desc, designName: D[s.design][0], price, extra, ratio: m.ratio, shotH: 'min(88cqh, calc(90cqw / (' + m.ratio + ')))', apart: 114 + (name ? 16 : 0), isDuo: s.model === 'duo', notDuo: s.model !== 'duo', pickDuo: () => this.setState({ model: 'duo', gal: 0 }), duoThumb: b + D[s.design][4],
+prenom: s.prenom, typing: (e) => this.setState({ prenom: e.target.value, gal: 0 }), showB: !!name && s.model !== 'miche', showM: !!name && s.model !== 'baguette',
+bx: m.bx || '0', bs: fit(m.bs), mx: m.mx || '0', my: m.my || '0', ms: fit(m.ms),
+galShot: s.gal === 0, galOther: s.gal > 0, galText: G[s.gal], gallery: G.map((t, i) => ({ t, on: s.gal === i, img: i ? '' : b + D[s.design][m.i], label: i ? t : '', bg: i ? '#DDD2C7' : '#F1ECE6', bd: s.gal === i ? '#7A1734' : 'transparent', pick: () => this.setState({ gal: i }) })),
+topics: T.map((t, i) => ({ ...chip(s.topic === i), label: t, pick: () => this.setState({ topic: i }) })),
+reviews: [['Vidéo client', '#DDD2C7'], ['Photo client', '#E9DAD6'], ['Photo client', '#D9DCD2'], ['Photo client', '#D8DDE0']].map((r) => ({ media: r[0], tone: r[1], text: '[Avis client, thème ' + topic + ']' })),
+spots: P.map((p, i) => ({ t: p[0], d: p[1], x: p[2], y: p[3], on: s.spot === i, cls: s.spot === i ? '' : 'dot', c1: s.spot === i ? '#FFFFFF' : '#7A1734', c2: s.spot === i ? '#7A1734' : '#FFFFFF', tc: s.spot === i ? '#7A1734' : '#1F1215', pick: () => this.setState({ spot: i }) })),
+freq: s.freq, freqText: s.freq + ' fois', setFreq: (e) => this.setState({ freq: Number(e.target.value) }), perUse: (59 / (s.freq * 104)).toFixed(2).replace('.', ','),
+rows: [['Protège le bout de la baguette', 'Non', 'Non'], ['Garde les miettes à l’intérieur', 'Non', 'Oui'], ['Laisse les mains libres', 'Non', 'Oui'], ['Passe en machine', 'Non', 'Oui'], ['Doublé de lin, pensé pour le pain', 'Non', 'Non']].map((r) => ({ t: r[0], p: r[1], b: r[2] })),
+add: () => put(s.model, s.design, name),
+count, hasItems: count > 0, empty: count === 0, cartLabel: 'Ouvrir le panier, ' + count + (count > 1 ? ' articles' : ' article'), lines: s.cart.map((l) => ({ ...l, sum: l.qty * l.price, less: () => qty(l.id, -1), more: () => qty(l.id, 1) })), total: s.cart.reduce((a, l) => a + l.qty * l.price, 0),
+openCart: () => this.setState({ open: true }), closeCart: () => this.setState({ open: false }), veil: s.open ? 1 : 0, veilPe: s.open ? 'auto' : 'none', sheetVis: s.open ? 'visible' : 'hidden', sheetClass: s.open ? 'sheet open' : 'sheet',
+checkout: () => count ? this.setState({ paid: true }) : this.jump('shop'), checkoutLabel: !count ? 'Voir la boutique' : s.paid ? 'Paiement à venir avec Shopify' : 'Passer commande'
+};
+}
+}
+</script>
+</body>
+</html>
