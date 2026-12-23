@@ -51,16 +51,18 @@ function patch(parent, old, now) {
 }
 // Panier gardé d'une visite à l'autre, et bouton retour du navigateur.
 try { const c = JSON.parse(localStorage.getItem('panier') || '[]'); if (Array.isArray(c)) app.state.cart = c; } catch (e) {}
-const fromUrl = () => (location.hash === '#sac' ? 'produit' : 'home');
+const ROUTES = { boutique: 'La boutique', duo: 'Le duo', sac: 'Le sac en détail', avis: 'Les avis', produit: 'Votre sac' };
+const fromUrl = () => { const h = location.hash.slice(1); return ROUTES[h] ? h : 'home'; };
+const title = () => { document.title = (ROUTES[app.state.screen] ? ROUTES[app.state.screen] + ', ' : '') + 'La baguette a enfin son sac'; };
 app.state.screen = fromUrl(); history.replaceState({ y: 0 }, '');
 let tree = [], cart = app.state.cart, screen = app.state.screen;
 app.changed = () => {
   const s = app.state;
-  if (s.screen !== screen) { if (!app.back) { history.replaceState({ y: app.el ? app.el.scrollTop : 0 }, ''); history.pushState({ y: 0 }, '', s.screen === 'produit' ? '#sac' : location.pathname + location.search); } screen = s.screen; }
+  if (s.screen !== screen) { if (!app.back) { history.replaceState({ y: app.el ? app.el.scrollTop : 0 }, ''); history.pushState({ y: 0 }, '', s.screen !== 'home' ? '#' + s.screen : location.pathname + location.search); } screen = s.screen; title(); }
   if (s.cart !== cart) { cart = s.cart; try { localStorage.setItem('panier', JSON.stringify(cart)); } catch (e) {} }
   const next = build(tpl.content.childNodes, app.renderVals(), '', []); patch(root, tree, next); tree = next;
 };
 addEventListener('popstate', (e) => { app.back = true; app.setState({ screen: fromUrl(), open: false }); app.back = false; if (app.el) app.el.scrollTop = (e.state && e.state.y) || 0; });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && app.state.open) app.setState({ open: false }); });
-app.changed(); app.componentDidMount();
+title(); app.changed(); app.componentDidMount();
 })();
