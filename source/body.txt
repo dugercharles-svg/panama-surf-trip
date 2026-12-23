@@ -26,9 +26,9 @@
 <section class="wrap sec"><h2 class="h2 rise" style="margin-bottom: 22px">La table a ses looks</h2><div class="doors"><sc-for list="{{looks}}" as="k" hint-placeholder-count="3"><button type="button" class="door" onClick="{{toLooks}}"><img class="zoom" src="{{k.img}}" alt="{{k.alt}}"><span class="cap"><span><span class="x" style="display: block; font-size: 30px; line-height: 1">{{k.name}}</span><span>{{k.price}} €, {{k.n}}</span></span><span class="go" aria-hidden="true">@@ARW@@</span></span></button></sc-for></div></section>
 
 <section class="wrap sec"><div class="duo">
-<h2 class="h2 rise">Pourquoi changer vos ustensiles ?</h2>
-<div class="stage shots" role="img" aria-label="{{probAlt}}" style="background: #DFDCD5"><sc-for list="{{probs}}" as="q" hint-placeholder-count="3"><img src="{{q.src}}" alt="" style="opacity: {{q.op}}; transform: {{q.tr}}"></sc-for></div>
-<div class="steps"><sc-for list="{{probs}}" as="q" hint-placeholder-count="3"><button type="button" aria-pressed="{{q.on}}" onClick="{{q.pick}}" class="{{q.scls}}"><strong>{{q.t}}</strong><span class="{{q.cls}}" style="display: block; padding-top: 4px; color: #50535F">{{q.d}}</span></button></sc-for></div>
+<h2 class="h2 rise">Votre table s’ennuie.</h2>
+<div class="stage shots" role="img" aria-label="{{probAlt}}" style="background: #DFDCD5"><sc-for list="{{probs}}" as="q" hint-placeholder-count="3"><img src="{{q.src}}" alt="" style="opacity: {{q.op}}; transform: {{q.tr}}; clip-path: {{q.clip}}"></sc-for></div>
+<div class="steps"><sc-for list="{{probs}}" as="q" hint-placeholder-count="3"><button type="button" aria-pressed="{{q.on}}" onClick="{{q.pick}}" class="{{q.scls}}"><strong>{{q.t}}</strong><span class="{{q.cls}}" style="display: block; padding-top: 4px; color: #50535F">{{q.d}}</span></button></sc-for><button type="button" class="btn" onClick="{{toShop}}" style="margin-top: 18px">Réveiller ma table</button></div>
 </div></section>
 <div style="height: 96px"></div>
 </div></sc-if>
