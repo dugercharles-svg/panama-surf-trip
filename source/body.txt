@@ -52,7 +52,7 @@
 </div></div></section>
 
 <section class="wrap sec"><div class="split">
-<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; background: #DDD2C7; display: flex; align-items: center; justify-content: center; color: #1F1215; text-align: center">Photo : une baguette qui dépasse d’un cabas, dans le métro</div>
+<img src="/_blob/@@c3@@" alt="Dans le métro, une baguette cassée dépasse d’un tote bag" loading="lazy" width="988" height="988" style="display: block; width: 100%; height: auto; border-radius: 16px">
 <div class="rise" style="display: flex; flex-direction: column; gap: 22px"><h2 class="h2">Le pain arrive rarement entier</h2>
 <div style="border-top: 1px solid #DCD2CA; padding-top: 18px"><strong style="font-weight: 600; font-size: 18px">Elle dépasse, elle casse.</strong><p style="margin: 4px 0 0; color: #5E4D50">Un sac à la taille de la baguette, avec une collerette qui se noue autour du bout.</p></div>
 <div style="border-top: 1px solid #DCD2CA; padding-top: 18px"><strong style="font-weight: 600; font-size: 18px">Il y a des miettes partout.</strong><p style="margin: 4px 0 0; color: #5E4D50">La doublure les garde. On retourne le sac, on secoue, c’est fini.</p></div>
