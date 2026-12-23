@@ -34,7 +34,7 @@
 </div></sc-if>
 
 <sc-if value="{{isShop}}" hint-placeholder-val="{{ false }}"><div>
-<section class="wrap" style="padding-top: 8px"><div class="top" style="background: #F0DDA0"><h1 class="h1">La collection</h1><div style="display: flex; flex-direction: column; gap: 12px; max-width: 100%"><div class="chips scroll" role="group" aria-label="Rayon"><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div><button type="button" class="{{swCls}}" role="switch" aria-checked="{{color}}" onClick="{{swap}}"><i aria-hidden="true"></i>Voir en couleur</button></div></div>
+<section class="wrap" style="padding-top: 8px"><div class="top" style="background: #F0DDA0"><h1 class="h1">La collection</h1><div style="display: flex; flex-direction: column; gap: 12px; max-width: 100%"><div class="chips scroll" role="group" aria-label="Rayon"><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></div></div>
 <div class="g4" style="margin-top: 22px"><sc-for list="{{shown}}" as="d" hint-placeholder-count="8">@@CARD@@</sc-for></div></section>
 @@NEXT|toLooks|#C4DAE8|Les looks@@
 </div></sc-if>

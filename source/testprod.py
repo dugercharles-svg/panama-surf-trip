@@ -16,7 +16,7 @@ with sync_playwright() as p:
         g.locator('header').get_by_role('button',name='Collection',exact=True).click()
         for k,t in (('w1',230),('w2',330),('w3',330)): g.wait_for_timeout(t); s(k)
         g.wait_for_timeout(1000); s('1'); print('vestiaire',m())
-        g.get_by_role('switch').click(); g.get_by_role('button',name='En cuisine').first.click(); g.wait_for_timeout(1100); s('1b')
+        g.get_by_role('button',name='En cuisine').first.click(); g.wait_for_timeout(1100); s('1b')
         nav('Looks'); s('2'); print('looks',m()); g.get_by_role('button',name=re.compile('Les couverts pour finir')).click(); g.wait_for_timeout(1500); s('2b')
         g.evaluate("document.querySelectorAll('.look')[1].scrollIntoView()"); g.wait_for_timeout(500); s('2c')
         nav('Le bois'); s('3'); print('bois',m())
