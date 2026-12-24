@@ -54,7 +54,7 @@ try { const c = JSON.parse(localStorage.getItem('veine-panier') || '[]'); if (Ar
 const ROUTES = { boutique: 'La collection', looks: 'Les looks', bois: 'Le bois', avis: 'Les avis', confidentialite: 'Confidentialité', produit: 'La pièce' };
 const TITLES = { boutique: 'The collection', looks: 'The looks', bois: 'The wood', avis: 'Reviews', confidentialite: 'Privacy', produit: 'The piece' }, isEn = () => app.state.lang === 'en';
 try { const q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('veine-langue'); if (q === 'en') app.state.lang = 'en'; } catch (e) {}
-const fromUrl = () => { const h = location.hash.slice(1); return ROUTES[h] ? h : 'home'; };
+const fromUrl = () => { const h = location.hash.slice(1); return ROUTES[h] && !(h === 'avis' && typeof SOON !== 'undefined' && SOON) ? h : 'home'; };
 const title = () => { const r = (isEn() ? TITLES : ROUTES)[app.state.screen]; document.title = (r ? r + ', ' : '') + (isEn() ? 'Veine, wood dresses the table' : 'Veine, le bois habille la table'); document.documentElement.lang = app.state.lang; };
 try { const n = Number(sessionStorage.getItem('veine-piece')); if (n > 0 && n < 8) app.state.prod = n; } catch (e) {}
 app.state.screen = fromUrl(); history.replaceState({ y: 0 }, '');

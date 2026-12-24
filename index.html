@@ -143,9 +143,9 @@ input[type=range]{accent-color:#FFFFFF;width:100%;height:44px;margin:0;cursor:po
 <details><summary>{{x.t47}}</summary><p>{{x.t48}}</p></details>
 <details><summary>{{x.t49}}</summary><p>{{x.t50}}</p></details>
 <details><summary>{{x.t51}}</summary><p>{{x.t52}}</p></details>
-<details><summary>{{x.t53}}</summary><p>{{x.t54}}</p></details>
+<template data-if="{{isSale}}"><details><summary>{{x.t53}}</summary><p>{{x.t54}}</p></details></template>
 </div></div></div></template></div></section>
-<section class="wrap" style="padding-top: 72px; padding-bottom: 32px"><button type="button" class="next" onClick="{{toReviews}}" style="background: #EFBFC8"><span><span style="display: block; font-weight: 600">{{x.t27}}</span><span class="h1" style="display: block">{{x.t55}}</span></span><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"></path></svg></span></button></section>
+<template data-if="{{isSale}}"><section class="wrap" style="padding-top: 72px; padding-bottom: 32px"><button type="button" class="next" onClick="{{toReviews}}" style="background: #EFBFC8"><span><span style="display: block; font-weight: 600">{{x.t27}}</span><span class="h1" style="display: block">{{x.t55}}</span></span><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"></path></svg></span></button></section></template><template data-if="{{isSoon}}"><section class="wrap" style="padding-top: 72px; padding-bottom: 32px"><button type="button" class="next" onClick="{{toLooks}}" style="background: #C4DAE8"><span><span style="display: block; font-weight: 600">{{x.t27}}</span><span class="h1" style="display: block">{{x.t28}}</span></span><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"></path></svg></span></button></section></template>
 </div></template>
 
 <template data-if="{{isAvis}}"><div>
@@ -311,7 +311,7 @@ return {
 x, langCode: E ? 'EN' : 'FR', langOpen: s.langOpen, toggleLang: () => this.setState({ langOpen: !s.langOpen }), closeLang: () => this.setState({ langOpen: false }), langs: [['fr', 'Français'], ['en', 'English']].map((g) => { const on = s.lang === g[0]; return { code: g[0], name: g[1], on, bg: on ? '#14161F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#14161F', pick: () => this.setState({ lang: g[0], langOpen: false }) }; }),
 scroller: this.scroller, isHome: s.screen === 'home', isShop: s.screen === 'boutique', isLooks: s.screen === 'looks', isWood: s.screen === 'bois', isAvis: s.screen === 'avis', isPrivacy: s.screen === 'confidentialite', toPrivacy: () => this.nav('confidentialite', { open: false }), isProduct: s.screen === 'produit',
 goHome: () => this.nav('home'), toShop: () => this.nav('boutique', { cat: 0 }), toLooks: () => this.nav('looks'), toWood: () => this.nav('bois'), toReviews: () => this.nav('avis'),
-nav: [['boutique', 'Collection'], ['looks', 'Looks'], ['bois', 'Le bois'], ['avis', 'Avis']].map((n) => { const on = s.screen === n[0] || (n[0] === 'boutique' && s.screen === 'produit'); return { label: tr(n[1]), cls: on ? 'nl cur' : 'nl', cur: on ? 'page' : 'false', go: () => this.nav(n[0], n[0] === 'boutique' ? { cat: 0 } : {}) }; }),
+nav: [['boutique', 'Collection'], ['looks', 'Looks'], ['bois', 'Le bois'], ['avis', 'Avis']].filter((n) => !SOON || n[0] !== 'avis').map((n) => { const on = s.screen === n[0] || (n[0] === 'boutique' && s.screen === 'produit'); return { label: tr(n[1]), cls: on ? 'nl cur' : 'nl', cur: on ? 'page' : 'false', go: () => this.nav(n[0], n[0] === 'boutique' ? { cat: 0 } : {}) }; }),
 wiping: !!s.wipe, wipeName: tr(W[0]), wipeColor: W[1], wipeInk: W[2],
 slides: H.slice(0, s.seen + 1).map((h, i) => ({ id: 'h' + i, src: b + h[0], bg: h[1], up: h[2] || '0%', alt: i || s.hero ? '' : tr('Une personne en manteau bleu cobalt tient une assiette en bois devant son visage, une fourchette en bois derrière l’oreille'), cls: (i ? 'sl' : 'sl wide') + (s.hero === i ? ' on' : s.was === i ? ' was' : '') })),
 insta: [H[8], H[1], H[5], H[7]].map((h, i) => ({ id: 'g' + i, src: b + h[0] })),
@@ -403,7 +403,7 @@ try { const c = JSON.parse(localStorage.getItem('veine-panier') || '[]'); if (Ar
 const ROUTES = { boutique: 'La collection', looks: 'Les looks', bois: 'Le bois', avis: 'Les avis', confidentialite: 'Confidentialité', produit: 'La pièce' };
 const TITLES = { boutique: 'The collection', looks: 'The looks', bois: 'The wood', avis: 'Reviews', confidentialite: 'Privacy', produit: 'The piece' }, isEn = () => app.state.lang === 'en';
 try { const q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('veine-langue'); if (q === 'en') app.state.lang = 'en'; } catch (e) {}
-const fromUrl = () => { const h = location.hash.slice(1); return ROUTES[h] ? h : 'home'; };
+const fromUrl = () => { const h = location.hash.slice(1); return ROUTES[h] && !(h === 'avis' && typeof SOON !== 'undefined' && SOON) ? h : 'home'; };
 const title = () => { const r = (isEn() ? TITLES : ROUTES)[app.state.screen]; document.title = (r ? r + ', ' : '') + (isEn() ? 'Veine, wood dresses the table' : 'Veine, le bois habille la table'); document.documentElement.lang = app.state.lang; };
 try { const n = Number(sessionStorage.getItem('veine-piece')); if (n > 0 && n < 8) app.state.prod = n; } catch (e) {}
 app.state.screen = fromUrl(); history.replaceState({ y: 0 }, '');

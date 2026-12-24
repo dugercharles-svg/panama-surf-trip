@@ -70,9 +70,9 @@
 <details><summary>Et le lave-vaisselle ?</summary><p>Non. La chaleur et l’eau longue fendent le bois. Pas de micro-ondes non plus.</p></details>
 <details><summary>Le couteau coupe vraiment ?</summary><p>Il tranche une tarte, une omelette, des légumes cuits. Pour une viande, gardez un couteau en acier.</p></details>
 <details><summary>Ma pièce sera comme sur la photo ?</summary><p>La même forme, jamais les mêmes veines. La teinte varie d’un arbre à l’autre.</p></details>
-<details><summary>Et si je change d’avis ?</summary><p>[Durée et conditions des retours]. Une pièce gravée à vos initiales n’est pas reprise.</p></details>
+<sc-if value="{{isSale}}" hint-placeholder-val="{{ false }}"><details><summary>Et si je change d’avis ?</summary><p>[Durée et conditions des retours]. Une pièce gravée à vos initiales n’est pas reprise.</p></details></sc-if>
 </div></div></div></sc-if></div></section>
-@@NEXT|toReviews|#EFBFC8|Les avis@@
+<sc-if value="{{isSale}}" hint-placeholder-val="{{ false }}">@@NEXT|toReviews|#EFBFC8|Les avis@@</sc-if><sc-if value="{{isSoon}}" hint-placeholder-val="{{ true }}">@@NEXT|toLooks|#C4DAE8|Les looks@@</sc-if>
 </div></sc-if>
 
 <sc-if value="{{isAvis}}" hint-placeholder-val="{{ false }}"><div>
