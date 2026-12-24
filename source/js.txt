@@ -7,7 +7,7 @@ scroller = (el) => { this.el = el; };
 componentDidMount() {
 this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 this.eye = setInterval(() => this.look(), 160);
-this.timer = setInterval(() => { const s = this.state; if ((s.screen === 'home' || s.screen === 'looks') && !s.open && !s.wipe && !this.mq.matches) this.setState({ prob: s.probAuto ? (s.prob + 1) % 3 : s.prob, step: s.stepAuto ? (s.step + 1) % 3 : s.step }); }, 3400);
+this.timer = setInterval(() => { const s = this.state; if ((s.screen === 'home' || s.screen === 'looks') && !s.open && !s.wipe && !this.mq.matches) this.setState({ prob: s.probAuto ? (s.prob + 1) % 2 : s.prob, step: s.stepAuto ? (s.step + 1) % 3 : s.step }); }, 3400);
 this.show = setInterval(() => this.turn(), 4500);
 }
 componentWillUnmount() { clearInterval(this.timer); clearInterval(this.eye); clearInterval(this.show); clearTimeout(this.t1); clearTimeout(this.t2); }
@@ -110,7 +110,7 @@ freq: s.freq, freqText: s.freq + (E ? (s.freq > 1 ? ' times' : ' time') : ' fois
 rows: [['Ne raye pas les poêles', 'Oui', 'Oui', 'Non'], ['Ne fond pas', 'Oui', 'Non', 'Oui'], ['Se ravive avec un peu d’huile', 'Oui', 'Non', 'Non'], ['Un dessin unique par pièce', 'Oui', 'Non', 'Non'], ['Passe au lave-vaisselle', 'Non', 'Souvent', 'Oui']].map((r) => ({ t: tr(r[0]), v: tr(r[1]), p: tr(r[2]), b: tr(r[3]) })),
 topics: T.map((t, i) => ({ ...pic(s.topic === i), label: t, pick: () => this.setState({ topic: i }) })),
 reviews: [['Vidéo client', '#F0DDA0'], ['Photo client', '#EFBFC8'], ['Photo client', '#CBD8AC'], ['Photo client', '#C4DAE8']].map((r, i) => ({ id: s.topic + '-' + i, media: tr(r[0]), tone: r[1], text: s.topic ? (E ? '[Customer review, ' : '[Avis client, thème ') + topic + ']' : tr('[Avis client]') })),
-probAlt: Q[s.prob][3], probs: Q.map((q, i) => { const on = s.prob === i; return { t: q[0], d: q[1], src: b + q[2], on, op: on || i === 2 ? 1 : 0, clip: i < 2 ? 'none' : on ? 'circle(150% at 50% 100%)' : 'circle(0% at 50% 100%)', tr: on ? 'scale(1.06)' : 'scale(1)', cls: on ? '' : 'off', scls: on ? 'step cur' : 'step', pick: () => this.setState({ prob: i, probAuto: false }) }; }),
+probAlt: Q[s.prob][3], probTitle: s.prob === 2 ? (E ? 'Not boring anymore.' : 'Elle ne s’ennuie plus.') : (E ? 'Your table is boring.' : 'Votre table s’ennuie.'), probs: Q.map((q, i) => { const on = s.prob === i; return { t: q[0], d: q[1], src: b + q[2], on, op: on || i === 2 ? 1 : 0, clip: i < 2 ? 'none' : on ? 'circle(150% at 50% 100%)' : 'circle(0% at 50% 100%)', tr: on ? 'scale(1.06)' : 'scale(1)', cls: on ? '' : 'off', scls: on ? 'step cur' : 'step', pick: () => this.setState({ prob: i, probAuto: false }) }; }),
 title: p[0], price, desc: p[5], detail: p[6], dim: p[7], canEngr, ini: s.ini, showEngr: !!engr && s.gal === 0, typing: (e) => this.setState({ ini: e.target.value, gal: 0 }),
 gallery: gal.map((g, i) => ({ id: s.prod + '-' + i, img: b + g[0], t: g[1], alt: s.gal === i ? g[2] : '', on: s.gal === i, z: s.gal === i ? 2 : 1, clip: s.gal === i ? 'circle(100% at 50% 50%)' : i ? 'circle(0% at 50% 50%)' : 'circle(100% at 50% 50%)', bd: s.gal === i ? '#1F3BC6' : 'transparent', pick: () => this.setState({ gal: i }) })),
 lookTitle: E ? 'The ' + lk[0] + ' look' : 'Le look ' + lk[0], lookPrice: lk[2], lookSave: sum(lk) - lk[2], lookBg: lk[4], lookImg: b + lk[5], addLook: looks[p[4]].add,
