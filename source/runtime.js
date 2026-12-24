@@ -51,8 +51,8 @@ function patch(parent, old, now) {
 }
 // Panier gardé d'une visite à l'autre, et bouton retour du navigateur.
 try { const c = JSON.parse(localStorage.getItem('veine-panier') || '[]'); if (Array.isArray(c)) app.state.cart = c; } catch (e) {}
-const ROUTES = { boutique: 'La collection', looks: 'Les looks', bois: 'Le bois', avis: 'Les avis', produit: 'La pièce' };
-const TITLES = { boutique: 'The collection', looks: 'The looks', bois: 'The wood', avis: 'Reviews', produit: 'The piece' }, isEn = () => app.state.lang === 'en';
+const ROUTES = { boutique: 'La collection', looks: 'Les looks', bois: 'Le bois', avis: 'Les avis', confidentialite: 'Confidentialité', produit: 'La pièce' };
+const TITLES = { boutique: 'The collection', looks: 'The looks', bois: 'The wood', avis: 'Reviews', confidentialite: 'Privacy', produit: 'The piece' }, isEn = () => app.state.lang === 'en';
 try { const q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('veine-langue'); if (q === 'en') app.state.lang = 'en'; } catch (e) {}
 const fromUrl = () => { const h = location.hash.slice(1); return ROUTES[h] ? h : 'home'; };
 const title = () => { const r = (isEn() ? TITLES : ROUTES)[app.state.screen]; document.title = (r ? r + ', ' : '') + (isEn() ? 'Veine, wood dresses the table' : 'Veine, le bois habille la table'); document.documentElement.lang = app.state.lang; };
