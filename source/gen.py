@@ -2,7 +2,7 @@ import re,json,pathlib
 N='assiettes apero saladier couverts moulins planche sets brigade'.split()
 F={}
 for i,n in enumerate(N): F[f'a{i}']=f'calme-{n}'; F[f'k{i}']=f'couleur-{n}'; F[f'z{i}']=f'veines-{n}'
-F.update(c0='photo-accueil',c1='photo-tete',c2='photo-dimanche',c3='photo-tablee',q0='photo-pareil',q1='photo-gris',q2='photo-fete')
+F.update(c0='photo-accueil',c1='photo-tete',c2='photo-dimanche',c3='photo-tablee',q0='photo-pareil',q1='photo-gris',q2='photo-fete',q3='photo-plastique',q4='photo-sachets',q5='photo-inox',s0='planche-nue')
 F.update({f't{i}':'piece-'+t for i,t in enumerate('set assiette bol fourchette couteau cuillere'.split())})
 F.update({f'h{i}':'poste-'+t for i,t in enumerate('olive diner dos lunettes trio salade tour saut pile'.split(),1)})
 ST="M9 1l2.400 5.200 5.600.700-4.100 3.900 1.100 5.600L9 13.600l-5 2.800 1.100-5.600L1 6.900l5.600-.700z"
