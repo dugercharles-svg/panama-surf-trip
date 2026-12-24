@@ -1,0 +1,15 @@
+from playwright.sync_api import sync_playwright
+I='http://127.0.0.1:8124/img/'
+P=[('assiettes','Pebble plates, set of 2','1600193913406','One large and one small plate, raised rim'),('apero','Long tray with 3 bowls','1601228635305','Three separate round bowls'),('saladier','Mosaic salad bowl','1600630171339','With a serving spoon and a serving fork'),('couverts','Cutlery for 2, 6 pieces','No listing found','2 forks, 2 knives, 2 spoons, dark wood'),('moulins','Salt and pepper mills, pair','1601110572298','Wood and steel, without the stand'),('planche','End-grain board, 45 × 30 cm','1600640543828','Juice groove and side handles'),('sets','Round placemats, set of 4','1601493946724','Flat solid wood discs'),('brigade','Kitchen utensils, set of 6','1600577464782','Slotted spoon, pasta server, spatula, spoon, ladle, slotted turner')]
+S=[('Set A, Tête-à-tête','#EFBFC8',[(1,1),(1,4),(1,5)]),('Set B, Sunday','#F0DDA0',[(1,6),(1,8),(1,3)]),('Set C, Big Table','#CBD8AC',[(2,1),(2,4),(1,7),(1,3)])]
+pr=''.join(f'<div><img src="{I}calme-{k}.webp"><h3>{i}. {n}</h3><p class=g>{"Your listing "+l if l[0]=="1" else l}</p><p>{d}</p></div>' for i,(k,n,l,d) in enumerate(P,1))
+se=''.join(f'<div class=s style="background:{c}"><h3>{n}</h3><div class=r>'+''.join(f'<span><img src="{I}calme-{P[i-1][0]}.webp"><b>{q} × no. {i}</b></span>' for q,i in L)+'</div></div>' for n,c,L in S)
+H=f'''<style>@font-face{{font-family:B;src:url(http://127.0.0.1:8124/fonts/bricolage.woff2);font-weight:200 800;font-stretch:75% 100%}}
+body{{margin:0;padding:56px 40px 44px;width:1600px;box-sizing:border-box;font:21px/1.3 B;color:#14161F;background:#fff}}h1,h2{{font-stretch:75%;font-weight:800;line-height:1;margin:0}}h1{{font-size:72px}}h2{{font-size:52px;margin-top:56px}}h3{{font-size:23px;margin:14px 0 4px;line-height:1.15}}p{{margin:0}}.l{{font-size:27px;margin:12px 0 30px}}.g{{color:#50535F}}
+.p{{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 16px}}.p img{{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block}}
+.t{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}.s{{border-radius:20px;padding:8px 18px 20px}}.r{{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}}.r img{{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}}.r b{{font-size:18px;display:block;margin-top:6px}}</style>
+<h1>8 products, 3 sets</h1><p class=l>Please use your own standard dimensions. Only the board has a target size.</p><div class=p>{pr}</div>
+<h2>The three sets</h2><p class=l>Every product is also sold separately. The numbers refer to the products above.</p><div class=t>{se}</div>
+<p style="margin-top:34px">Computer-generated images based on your listings. Please tell us every difference with the real product.</p>'''
+with sync_playwright() as p:
+    g=p.chromium.launch().new_page(viewport=dict(width=1600,height=900)); g.goto('http://127.0.0.1:8124/robots.txt'); g.set_content(H); g.wait_for_load_state('networkidle'); g.evaluate('document.fonts.ready'); g.wait_for_timeout(500); g.screenshot(path='/tmp/sheet.png',full_page=True)
