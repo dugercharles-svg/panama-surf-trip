@@ -21,7 +21,7 @@ html=f'''<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1F3BC6">
 <meta name="description" content="Assiettes, couverts, planches et moulins en bois. Chaque pièce a ses veines, aucune n’a de jumelle.">
-<title>Veine, le bois habille la table</title>
+<title>Atelier Veine, le bois habille la table</title>
 <link rel="icon" href="/favicon.ico?a11" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/img/icone-grande.png?a11" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/img/icone.png?a11">
