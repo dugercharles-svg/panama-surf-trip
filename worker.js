@@ -32,11 +32,22 @@ async function depot(q,e,id){
 const tx=(v,n)=>v==null?null:String(v).slice(0,n), ID=/^[A-Za-z0-9_-]{1,60}$/;
 async function index(e){const g=await fetch(SRC+'index.txt',{cf:{cacheEverything:true,cacheTtl:60}});if(!g.ok){if(IDX)return IDX;throw 0}const n=(await g.text()).trim();if(n!==IDXN){const f=await fetch(SRC+'f/'+n,{cf:{cacheEverything:true,cacheTtl:2592000}});if(!f.ok){if(IDX)return IDX;throw 0}IDX=new TextDecoder().decode(await ouvre(e,n,0,await f.arrayBuffer()));IDXN=n}return IDX}
 async function etat(e){const [a,b,c]=await e.DB.batch([e.DB.prepare('SELECT * FROM etat'),e.DB.prepare('SELECT id,cible,auteur,texte,le FROM note ORDER BY le'),e.DB.prepare('SELECT id,nom,type,taille,rayon,post,auteur,le FROM fichier WHERE pret=1 ORDER BY le DESC')]);return {etat:a.results,notes:b.results,fichiers:c.results}}
+const GEN=['client','commande','fournisseur','depense','tache'],IDO=/^[A-Za-z0-9:@._+\-]{1,280}$/,nm=v=>{v=+v;return isFinite(v)&&v>0?v:0};
+// pubs : une ligne par pub et par jour. Meta donne la dépense, les vues et les clics ; les inscrits et ventes viennent de notre base.
+const range=(e,L,s)=>e.DB.batch(L.map(x=>e.DB.prepare('INSERT INTO pub (jour,cle,campagne,nom,depense,vues,clics,origine) VALUES (?1,?2,?3,?4,?5,?6,?7,?8) ON CONFLICT(jour,cle) DO UPDATE SET campagne=?3,nom=?4,depense=?5,vues=?6,clics=?7,origine=?8').bind(x.jour,tx(x.cle,60)||'pub',tx(x.campagne,120)||'',tx(x.nom,120),nm(x.depense),Math.round(nm(x.vues)),Math.round(nm(x.clics)),s)));
+async function meta(e){const c=String(e.META_COMPTE).replace(/^act_/,'').replace(/\D/g,''),z=new Date,a=new Date(z-30*864e5),i=x=>x.toISOString().slice(0,10);
+ let v='https://graph.facebook.com/v26.0/act_'+c+'/insights?'+new URLSearchParams({level:'ad',time_increment:'1',limit:'200',fields:'ad_id,ad_name,campaign_name,spend,impressions,inline_link_clicks',time_range:JSON.stringify({since:i(a),until:i(z)})}),L=[];
+ for(let k=0;v&&k<10;k++){if(!v.startsWith('https://graph.facebook.com/'))break;const r=await fetch(v,{headers:{authorization:'Bearer '+e.META_JETON}}),j=await r.json();if(j.error)throw Error(String(j.error.message||'erreur').slice(0,160));for(const x of j.data||[])L.push({jour:x.date_start,cle:'m'+x.ad_id,campagne:x.campaign_name,nom:x.ad_name,depense:x.spend,vues:x.impressions,clics:x.inline_link_clicks});v=j.paging&&j.paging.next}
+ for(let k=0;k<L.length;k+=60)await range(e,L.slice(k,k+60),'meta')}
+async function pubs(e,force){const connecte=!!(e.META_JETON&&e.META_COMPTE);let R=Object.fromEntries((await e.DB.prepare('SELECT cle,valeur FROM reglage').all()).results.map(x=>[x.cle,x.valeur])),erreur='';
+ if(connecte&&(force||!R.meta_maj||Date.now()-Date.parse(R.meta_maj)>18e5)){try{await meta(e);R.meta_maj=new Date().toISOString();await e.DB.prepare('INSERT INTO reglage (cle,valeur) VALUES (?1,?2) ON CONFLICT(cle) DO UPDATE SET valeur=?2').bind('meta_maj',R.meta_maj).run()}catch(x){erreur=String(x&&x.message||'').replaceAll(e.META_JETON,'')||'erreur'}}
+ const l=await e.DB.prepare('SELECT jour,cle,campagne,nom,depense,vues,clics FROM pub ORDER BY jour').all();return {connecte,erreur,maj:R.meta_maj||'',reglages:{budget:R.budget||'',objectif:R.objectif||''},lignes:l.results}}
 async function api(q,e,u){
  const p=u.pathname.slice(5),M=q.method;
  if(p==='tout'&&M==='GET'){const i=await index(e),s=await etat(e);return new Response(`{"index":${i},"etat":${JSON.stringify(s)}}`,{headers:{...S,'content-type':T.json,'cache-control':'no-store'}})}
  if(p==='etat'&&M==='GET')return J(await etat(e));
- if(p==='communaute'&&M==='GET'){const r=await e.SITE.prepare('SELECT numero,email,langue,piece,liste,convives,inscrit_le le,(SELECT count(*) FROM inscrits i WHERE i.parrain=m.code) invites,(SELECT numero FROM inscrits i WHERE i.code=m.parrain) par FROM inscrits m ORDER BY numero DESC').all();return J({membres:r.results})}
+ if(p==='gestion'&&M==='GET'){const [r,o]=await Promise.all([e.SITE.prepare('SELECT numero,email,langue,piece,liste,convives,source,inscrit_le le,(SELECT count(*) FROM inscrits i WHERE i.parrain=m.code) invites,(SELECT numero FROM inscrits i WHERE i.code=m.parrain) par FROM inscrits m ORDER BY numero DESC').all(),e.DB.prepare('SELECT id,genre,data,maj,maj_par,cree FROM objet').all()]);return J({membres:r.results,objets:o.results.map(x=>({...x,data:JSON.parse(x.data)}))})}
+ if(p==='pubs'&&M==='GET')return J(await pubs(e))
  if(M==='GET')return J({ok:false},404);
  if(q.headers.get('origin')!==u.origin)return J({ok:false},403);
  let m;
@@ -52,7 +63,12 @@ async function api(q,e,u){
   if(d.lien&&!/^https:\/\//.test(d.lien))return J({ok:false},400);
   const k=Object.keys(C).filter(k=>k in d);if(!k.length)return J({ok:false},400);
   await e.DB.prepare(`INSERT INTO etat (id,maj,maj_par,${k}) VALUES (?1,?2,?3,${k.map((_,i)=>'?'+(i+4))}) ON CONFLICT(id) DO UPDATE SET maj=?2,maj_par=?3,${k.map((x,i)=>x+'=?'+(i+4))}`).bind(d.id,le,qui,...k.map(x=>C[x](d[x]))).run();return J({ok:true})}
- if(p==='membre/effacer'){const m=tx(d.email,254)||'';await e.SITE.batch([e.SITE.prepare('UPDATE inscrits SET parrain=NULL WHERE parrain=(SELECT code FROM inscrits WHERE email=?1)').bind(m),e.SITE.prepare('DELETE FROM inscrits WHERE email=?1').bind(m)]);return J({ok:true})}
+ if(p==='objet'){if(!GEN.includes(d.genre)||!IDO.test(d.id||'')||!d.data||typeof d.data!=='object'||Array.isArray(d.data))return J({ok:false},400);const x=JSON.stringify(d.data);if(x.length>9000)return J({ok:false},413);await e.DB.prepare('INSERT INTO objet (id,genre,data,maj,maj_par,cree) VALUES (?1,?2,?3,?4,?5,?4) ON CONFLICT(id) DO UPDATE SET data=?3,maj=?4,maj_par=?5 WHERE genre=?2').bind(d.id,d.genre,x,le,qui).run();return J({ok:true})}
+ if(p==='objet/effacer'){await e.DB.prepare('DELETE FROM objet WHERE id=?1').bind(tx(d.id,280)||'').run();return J({ok:true})}
+ if(p==='reglage'){const K=['budget','objectif'].filter(k=>k in d);if(K.length)await e.DB.batch(K.map(k=>e.DB.prepare('INSERT INTO reglage (cle,valeur) VALUES (?1,?2) ON CONFLICT(cle) DO UPDATE SET valeur=?2').bind(k,tx(d[k],20))));return J({ok:true})}
+ if(p==='pubs/import'){const L=(Array.isArray(d.lignes)?d.lignes:[]).slice(0,100).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.jour)&&x.nom);if(L.length)await range(e,L,'import');return J({ok:true,n:L.length})}
+ if(p==='pubs/maj')return J(await pubs(e,1));
+ if(p==='membre/effacer'){const m=tx(d.email,254)||'';await e.DB.prepare('DELETE FROM objet WHERE id=?1').bind('c:'+m.toLowerCase()).run();await e.SITE.batch([e.SITE.prepare('UPDATE inscrits SET parrain=NULL WHERE parrain=(SELECT code FROM inscrits WHERE email=?1)').bind(m),e.SITE.prepare('DELETE FROM inscrits WHERE email=?1').bind(m)]);return J({ok:true})}
  if(p==='note'){const t=tx(d.texte,1500);if(!t||!t.trim()||!ID.test(d.cible||''))return J({ok:false},400);await e.DB.prepare('INSERT INTO note (cible,auteur,texte,le) VALUES (?1,?2,?3,?4)').bind(d.cible,qui,t.trim(),le).run();return J({ok:true})}
  if(p==='note/effacer'){await e.DB.prepare('DELETE FROM note WHERE id=?1').bind(+d.id||0).run();return J({ok:true})}
  if(p==='fichier'){const t=Math.floor(+d.taille);if(!(t>0&&t<=62914560))return J({ok:false,trop:true},413);
@@ -72,7 +88,7 @@ export default{async fetch(q,e){try{
   return new Response('{"ok":true}',{headers:{...S,'content-type':T.json,'cache-control':'no-store','set-cookie':`studio=${await jeton(e,c)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`}})}
  if(p==='/sortir'&&q.method==='POST')return new Response('{"ok":true}',{headers:{...S,'content-type':T.json,'set-cookie':'studio=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax'}});
  // la coquille (aucune donnée dedans)
- let c;if((q.method==='GET'||q.method==='HEAD')&&(p==='/'||(c=/^\/(app\.(js|css)|fonts\/[a-z-]+\.woff2|icone\.png|accueil\.webp|manifest\.json)$/.exec(p)))){
+ let c;if((q.method==='GET'||q.method==='HEAD')&&(p==='/'||(c=/^\/(app\.(js|css)|crm\.js|fonts\/[a-z-]+\.woff2|icone\.png|accueil\.webp|manifest\.json)$/.exec(p)))){
   const n=p==='/'?'index.html':p.slice(1),r=await fetch(SRC+n,{cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':/woff2|png|webp/.test(n)?86400:60,'400-599':0}}});if(!r.ok)return new Response('Studio momentanément indisponible, réessayez dans un instant.',{status:502,headers:{...S,'content-type':'text/plain; charset=utf-8'}});
   return new Response(r.body,{headers:{...S,'content-type':T[n.split('.').pop()],'cache-control':/woff2|png|webp/.test(n)?'public, max-age=86400':'no-cache',...(p==='/'?{'content-security-policy':CSP}:{})}})}
  const k=/(?:^|;\s*)studio=([a-f0-9]{64})/.exec(q.headers.get('cookie')||'');let bon=false;if(k)for(const c of codes(e))if(pareil(k[1],await jeton(e,c)))bon=true;if(!bon)return p.startsWith('/api/')||p.startsWith('/f/')||p.startsWith('/d/')?J({ok:false},401):Response.redirect(u.origin+'/',302);
