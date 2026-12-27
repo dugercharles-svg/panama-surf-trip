@@ -1,3 +1,4 @@
+import {connect} from 'cloudflare:sockets';
 // Studio Atelier Veine : espace privé. Les fichiers du dépôt sont chiffrés, seule cette page sait les ouvrir.
 const SRC='https://raw.githubusercontent.com/dugercharles-svg/panama-surf-trip/refs/heads/studio/';
 const T={webp:'image/webp',png:'image/png',jpg:'image/jpeg',mp4:'video/mp4',pdf:'application/pdf',json:'application/json; charset=utf-8',woff2:'font/woff2',html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',svg:'image/svg+xml'};
@@ -33,7 +34,7 @@ async function depot(q,e,id){
 const tx=(v,n)=>v==null?null:String(v).slice(0,n), ID=/^[A-Za-z0-9_-]{1,60}$/;
 async function index(e){const g=await fetch(SRC+'index.txt',{cf:{cacheEverything:true,cacheTtl:60}});if(!g.ok){if(IDX)return IDX;throw 0}const n=(await g.text()).trim();if(n!==IDXN){const f=await fetch(SRC+'f/'+n,{cf:{cacheEverything:true,cacheTtl:2592000}});if(!f.ok){if(IDX)return IDX;throw 0}IDX=new TextDecoder().decode(await ouvre(e,n,0,await f.arrayBuffer()));IDXN=n}return IDX}
 async function etat(e){const [a,b,c]=await e.DB.batch([e.DB.prepare('SELECT * FROM etat'),e.DB.prepare('SELECT id,cible,auteur,texte,le FROM note ORDER BY le'),e.DB.prepare('SELECT id,nom,type,taille,rayon,post,auteur,le FROM fichier WHERE pret=1 ORDER BY le DESC')]);return {etat:a.results,notes:b.results,fichiers:c.results}}
-const GEN=['client','commande','fournisseur','depense','tache'],IDO=/^[A-Za-z0-9:@._+\-]{1,280}$/,nm=v=>{v=+v;return isFinite(v)&&v>0?v:0};
+const GEN=['client','commande','fournisseur','depense','tache','acces'],IDO=/^[A-Za-z0-9:@._+\-]{1,280}$/,nm=v=>{v=+v;return isFinite(v)&&v>0?v:0};
 // pubs : une ligne par pub et par jour. Meta donne la dépense, les vues et les clics ; les inscrits et ventes viennent de notre base.
 const range=(e,L,s)=>e.DB.batch(L.map(x=>e.DB.prepare('INSERT INTO pub (jour,cle,campagne,nom,depense,vues,clics,origine) VALUES (?1,?2,?3,?4,?5,?6,?7,?8) ON CONFLICT(jour,cle) DO UPDATE SET campagne=?3,nom=?4,depense=?5,vues=?6,clics=?7,origine=?8').bind(x.jour,tx(x.cle,60)||'pub',tx(x.campagne,120)||'',tx(x.nom,120),nm(x.depense),Math.round(nm(x.vues)),Math.round(nm(x.clics)),s)));
 async function meta(e){const c=String(e.META_COMPTE).replace(/^act_/,'').replace(/\D/g,''),z=new Date,a=new Date(z-30*864e5),i=x=>x.toISOString().slice(0,10);
@@ -43,12 +44,43 @@ async function meta(e){const c=String(e.META_COMPTE).replace(/^act_/,'').replace
 async function pubs(e,force){const connecte=!!(e.META_JETON&&e.META_COMPTE);let R=Object.fromEntries((await e.DB.prepare('SELECT cle,valeur FROM reglage').all()).results.map(x=>[x.cle,x.valeur])),erreur='';
  if(connecte&&(force||!R.meta_maj||Date.now()-Date.parse(R.meta_maj)>18e5)){try{await meta(e);R.meta_maj=new Date().toISOString();await e.DB.prepare('INSERT INTO reglage (cle,valeur) VALUES (?1,?2) ON CONFLICT(cle) DO UPDATE SET valeur=?2').bind('meta_maj',R.meta_maj).run()}catch(x){erreur=String(x&&x.message||'').replaceAll(e.META_JETON,'')||'erreur'}}
  const l=await e.DB.prepare('SELECT jour,cle,campagne,nom,depense,vues,clics FROM pub ORDER BY jour').all();return {connecte,erreur,maj:R.meta_maj||'',reglages:{budget:R.budget||'',objectif:R.objectif||''},lignes:l.results}}
+// messagerie : Gmail par IMAP et SMTP chiffrés. L'adresse et le mot de passe d'application sont des secrets du Worker.
+const bin=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return s},b64=s=>btoa(bin(enc.encode(s))),cote=s=>'"'+String(s).replace(/[\r\n]/g,'').replace(/(["\\])/g,'\\$1')+'"';
+function fil(h,p){const k=connect({hostname:h,port:p},{secureTransport:'on',allowHalfOpen:false}),R=k.readable.getReader(),W=k.writable.getWriter();let L=[],t=0;
+ const lis=async()=>{let m;const r=await Promise.race([R.read(),new Promise((_,n)=>m=setTimeout(()=>n(Error('delai')),20000))]).finally(()=>clearTimeout(m));if(r.done)throw Error('coupe');L.push(r.value);t+=r.value.length};
+ const prend=n=>{const o=new Uint8Array(n);let i=0;while(i<n){const c=L[0],q=Math.min(c.length,n-i);o.set(c.subarray(0,q),i);i+=q;if(q===c.length)L.shift();else L[0]=c.subarray(q)}t-=n;return o};
+ return {ecris:s=>W.write(enc.encode(s)),octets:async n=>{while(t<n)await lis();return prend(n)},ligne:async()=>{let i=0,v=0;for(;;){for(;i<L.length;i++){const x=L[i].indexOf(10);if(x>=0)return bin(prend(v+x+1)).replace(/\r?\n$/,'');v+=L[i].length}await lis()}},ferme:()=>k.close().catch(()=>{})}}
+async function imap(e,fn){const f=fil('imap.gmail.com',993);let n=0;const dit=async c=>{const g='a'+ ++n,o=[];await f.ecris(g+' '+c+'\r\n');for(;;){let l=await f.ligne();const d=[];let m;while(m=/\{(\d+)\}$/.exec(l)){d.push(await f.octets(+m[1]));l=l.slice(0,m.index)+'~'+(await f.ligne())}if(l.startsWith(g+' ')){if(!/^\S+ OK/i.test(l))throw Error(c.startsWith('LOGIN')?'refus':'imap');return o}o.push({l,d})}};
+ try{await f.ligne();await dit('LOGIN '+cote(e.MAIL_ADRESSE.trim())+' '+cote(e.MAIL_CLE.replace(/\s/g,'')));return await fn(dit)}finally{f.ecris('z LOGOUT\r\n').catch(()=>{});f.ferme()}}
+const boite=async(dit,b)=>{if(b==='INBOX')return 'INBOX';const x=(await dit('LIST "" "*"')).find(x=>new RegExp('\\\\'+b+'\\b').test(x.l)),m=x&&/ ("(?:[^"\\]|\\.)*"|\S+)$/.exec(x.l);if(!m)throw Error('dossier');return m[1]};
+const BO={recus:'INBOX',envoyes:'Sent'};
+async function courrier(p,u,e){if(!(e.MAIL_ADRESSE&&e.MAIL_CLE))return p==='courrier'?{connecte:false}:{ok:false};
+ const b=BO[u.searchParams.get('b')]||'INBOX',id=/^courrier\/(\d{1,10})$/.exec(p);
+ try{return await imap(e,async dit=>{const n=await boite(dit,b);
+  if(id){await dit('SELECT '+n);const t=(await dit('UID FETCH '+id[1]+' (RFC822.SIZE)')).map(x=>/RFC822\.SIZE (\d+)/.exec(x.l)).find(Boolean);if(!t)return {ok:false};if(+t[1]>8e6)return {ok:false,lourd:true};const r=(await dit('UID FETCH '+id[1]+' (BODY.PEEK[])')).find(x=>x.d[0]);if(b==='INBOX')await dit('UID STORE '+id[1]+' +FLAGS.SILENT (\\Seen)');return {brut:r.d[0]}}
+  const s=await dit('EXAMINE '+n),N=+(s.map(x=>/^\* (\d+) EXISTS/.exec(x.l)).find(Boolean)||[0,0])[1],k=Math.min(Math.max(+u.searchParams.get('n')||40,1),200);
+  const L=N?await dit('FETCH '+Math.max(1,N-k+1)+':'+N+' (UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO SUBJECT DATE)])'):[];
+  return {connecte:true,adresse:e.MAIL_ADRESSE.trim(),total:N,messages:L.filter(x=>x.d[0]).map(x=>({uid:+(/UID (\d+)/.exec(x.l)||[])[1],lu:/\\Seen/.test(x.l),rep:/\\Answered/.test(x.l),le:(/INTERNALDATE "([^"]+)"/.exec(x.l)||[])[1],t:btoa(bin(x.d[0]))})).reverse()}})}catch(x){const m=String(x&&x.message);if(!/^(refus|delai|coupe|imap|dossier)$/.test(m))console.error('courrier',m);return p==='courrier'?{connecte:true,erreur:m==='refus'?'refus':'panne'}:{ok:false}}}
+async function range_mail(d,e){const id=Math.floor(+d.uid);if(!(id>0)||!['archiver','corbeille','nonlu'].includes(d.geste))return {ok:false};await imap(e,async dit=>{const v=d.geste==='nonlu'?0:await boite(dit,d.geste==='archiver'?'All':'Trash');await dit('SELECT INBOX');await dit(v?'UID MOVE '+id+' '+v:'UID STORE '+id+' -FLAGS.SILENT (\\Seen)')});return {ok:true}}
+async function envoie(d,e){const de=e.MAIL_ADRESSE.trim(),a=String(d.a||'').split(/[,;\s]+/).filter(Boolean),t=String(d.texte||'').slice(0,15000);if(!a.length||a.length>10||!t.trim()||a.some(x=>x.length>254||!/^[^\s@<>"',;:()\\]+@[^\s@<>"',;:()\\]+\.[A-Za-z0-9-]{2,}$/.test(x)))return {ok:false,adresse:true};
+ const mi=x=>(String(x||'').match(/<[^<>\s]{1,250}>/g)||[]).slice(-12).join(' '),mot=s=>{const o=[];let c='';for(const x of s){if(enc.encode(c+x).length>42){o.push(c);c=''}c+=x}o.push(c);return o.map(x=>'=?UTF-8?B?'+b64(x)+'?=').join('\r\n ')},r=mi(d.reponse).split(' ')[0],f=(mi(d.refs)+' '+r).trim(),dom=de.split('@')[1];
+ const M=['From: Atelier Veine <'+de+'>','To: '+a.join(', '),'Subject: '+mot(String(d.objet||'').replace(/[\r\n]+/g,' ').slice(0,200)),'Date: '+new Date().toUTCString().replace('GMT','+0000'),'Message-ID: <'+crypto.randomUUID()+'@'+dom+'>',...(r?['In-Reply-To: '+r,'References: '+f.split(' ').join('\r\n ')]:[]),'MIME-Version: 1.0','Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: base64','',b64(t.replace(/\r?\n/g,'\r\n')).replace(/(.{76})/g,'$1\r\n')].join('\r\n');
+ const s=fil('smtp.gmail.com',465),rep=async c=>{for(;;){const l=await s.ligne();if(l[3]!=='-'){if(!l.startsWith(c))throw Error('smtp '+l.slice(0,3));return}}},dit=async(x,c)=>{await s.ecris(x+'\r\n');await rep(c)};
+ try{await rep('220');await dit('EHLO studio.atelierveine.com','250');await dit('AUTH PLAIN '+b64('\0'+de+'\0'+e.MAIL_CLE.replace(/\s/g,'')),'235');await dit('MAIL FROM:<'+de+'>','250');for(const x of a)await dit('RCPT TO:<'+x+'>','25');await dit('DATA','354');await dit(M+'\r\n.','250');return {ok:true}}finally{s.ecris('QUIT\r\n').catch(()=>{});s.ferme()}}
+// accès partagés : le mot de passe est chiffré dans la base et n'est renvoyé que sur demande, un par un.
+const serrure=async(e,u)=>crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode('studio-veine'),info:enc.encode('acces')},await crypto.subtle.importKey('raw',enc.encode(e.COFFRE),'HKDF',false,['deriveKey']),{name:'AES-GCM',length:256},false,[u]);
+async function scelle(e,id,t){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(id)},await serrure(e,'encrypt'),enc.encode(t)));return btoa(bin(iv)+bin(c))}
+async function descelle(e,id,s){const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:enc.encode(id)},await serrure(e,'decrypt'),b.subarray(12)))}
+const secret=async(e,id)=>{const x=await e.DB.prepare('SELECT data FROM objet WHERE id=?1 AND genre=?2').bind(id,'acces').first();return x?JSON.parse(x.data).s||'':''};
+async function acces(e,id,d){const {mdp,s,a,vide,...r}=d,k=vide?'':mdp?await scelle(e,id,String(mdp).slice(0,500)):await secret(e,id);return k?{...r,s:k}:r}
+const voile=x=>{const d=JSON.parse(x.data);if(x.genre==='acces'){d.a=!!d.s;delete d.s}return {...x,data:d}};
 async function api(q,e,u){
  const p=u.pathname.slice(5),M=q.method;
  if(p==='tout'&&M==='GET'){const i=await index(e),s=await etat(e);return new Response(`{"index":${i},"etat":${JSON.stringify(s)}}`,{headers:{...S,'content-type':T.json,'cache-control':'no-store'}})}
  if(p==='etat'&&M==='GET')return J(await etat(e));
- if(p==='gestion'&&M==='GET'){const [r,o]=await Promise.all([e.SITE.prepare('SELECT numero,email,langue,piece,liste,convives,source,inscrit_le le,(SELECT count(*) FROM inscrits i WHERE i.parrain=m.code) invites,(SELECT numero FROM inscrits i WHERE i.code=m.parrain) par FROM inscrits m ORDER BY numero DESC').all(),e.DB.prepare('SELECT id,genre,data,maj,maj_par,cree FROM objet').all()]);return J({membres:r.results,objets:o.results.map(x=>({...x,data:JSON.parse(x.data)}))})}
- if(p==='pubs'&&M==='GET')return J(await pubs(e))
+ if(p==='gestion'&&M==='GET'){const [r,o]=await Promise.all([e.SITE.prepare('SELECT numero,email,langue,piece,liste,convives,source,inscrit_le le,(SELECT count(*) FROM inscrits i WHERE i.parrain=m.code) invites,(SELECT numero FROM inscrits i WHERE i.code=m.parrain) par FROM inscrits m ORDER BY numero DESC').all(),e.DB.prepare('SELECT id,genre,data,maj,maj_par,cree FROM objet').all()]);return J({membres:r.results,objets:o.results.map(voile)})}
+ if(p==='pubs'&&M==='GET')return J(await pubs(e));
+ if(M==='GET'&&/^courrier(\/\d+)?$/.test(p)){const x=await courrier(p,u,e);return x.brut?new Response(x.brut,{headers:{...S,'content-type':'application/octet-stream','cache-control':'no-store'}}):J(x,x.ok===false?(x.lourd?413:502):200)}
  if(M==='GET')return J({ok:false},404);
  if(q.headers.get('origin')!==u.origin)return J({ok:false},403);
  let m;
@@ -64,10 +96,12 @@ async function api(q,e,u){
   if(d.lien&&!/^https:\/\//.test(d.lien))return J({ok:false},400);
   const k=Object.keys(C).filter(k=>k in d);if(!k.length)return J({ok:false},400);
   await e.DB.prepare(`INSERT INTO etat (id,maj,maj_par,${k}) VALUES (?1,?2,?3,${k.map((_,i)=>'?'+(i+4))}) ON CONFLICT(id) DO UPDATE SET maj=?2,maj_par=?3,${k.map((x,i)=>x+'=?'+(i+4))}`).bind(d.id,le,qui,...k.map(x=>C[x](d[x]))).run();return J({ok:true})}
- if(p==='objet'){if(!GEN.includes(d.genre)||!IDO.test(d.id||'')||!d.data||typeof d.data!=='object'||Array.isArray(d.data))return J({ok:false},400);const x=JSON.stringify(d.data);if(x.length>9000)return J({ok:false},413);await e.DB.prepare('INSERT INTO objet (id,genre,data,maj,maj_par,cree) VALUES (?1,?2,?3,?4,?5,?4) ON CONFLICT(id) DO UPDATE SET data=?3,maj=?4,maj_par=?5 WHERE genre=?2').bind(d.id,d.genre,x,le,qui).run();return J({ok:true})}
+ if(p==='objet'){if(!GEN.includes(d.genre)||!IDO.test(d.id||'')||!d.data||typeof d.data!=='object'||Array.isArray(d.data))return J({ok:false},400);if(d.genre==='acces')d.data=await acces(e,d.id,d.data);const x=JSON.stringify(d.data);if(x.length>9000)return J({ok:false},413);await e.DB.prepare('INSERT INTO objet (id,genre,data,maj,maj_par,cree) VALUES (?1,?2,?3,?4,?5,?4) ON CONFLICT(id) DO UPDATE SET data=?3,maj=?4,maj_par=?5 WHERE genre=?2').bind(d.id,d.genre,x,le,qui).run();return J({ok:true})}
+ if(p==='acces/voir'){const id=tx(d.id,280)||'',s=await secret(e,id);return J({ok:true,mdp:s?await descelle(e,id,s):''})}
  if(p==='objet/effacer'){await e.DB.prepare('DELETE FROM objet WHERE id=?1').bind(tx(d.id,280)||'').run();return J({ok:true})}
  if(p==='reglage'){const K=['budget','objectif'].filter(k=>k in d);if(K.length)await e.DB.batch(K.map(k=>e.DB.prepare('INSERT INTO reglage (cle,valeur) VALUES (?1,?2) ON CONFLICT(cle) DO UPDATE SET valeur=?2').bind(k,tx(d[k],20))));return J({ok:true})}
  if(p==='pubs/import'){const L=(Array.isArray(d.lignes)?d.lignes:[]).slice(0,100).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.jour)&&x.nom);if(L.length)await range(e,L,'import');return J({ok:true,n:L.length})}
+ if(p==='courrier/ranger'||p==='courrier/envoyer'){if(!(e.MAIL_ADRESSE&&e.MAIL_CLE))return J({ok:false},409);const x=await(p==='courrier/ranger'?range_mail(d,e):envoie(d,e));return J(x,x.ok?200:400)}
  if(p==='pubs/maj')return J(await pubs(e,1));
  if(p==='membre/effacer'){const m=tx(d.email,254)||'';await e.DB.prepare('DELETE FROM objet WHERE id=?1').bind('c:'+m.toLowerCase()).run();await e.SITE.batch([e.SITE.prepare('UPDATE inscrits SET parrain=NULL WHERE parrain=(SELECT code FROM inscrits WHERE email=?1)').bind(m),e.SITE.prepare('DELETE FROM inscrits WHERE email=?1').bind(m)]);return J({ok:true})}
  if(p==='note'){const t=tx(d.texte,1500);if(!t||!t.trim()||!ID.test(d.cible||''))return J({ok:false},400);await e.DB.prepare('INSERT INTO note (cible,auteur,texte,le) VALUES (?1,?2,?3,?4)').bind(d.cible,qui,t.trim(),le).run();return J({ok:true})}
@@ -89,7 +123,7 @@ export default{async fetch(q,e){try{
   return new Response('{"ok":true}',{headers:{...S,'content-type':T.json,'cache-control':'no-store','set-cookie':`studio=${await jeton(e,c)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`}})}
  if(p==='/sortir'&&q.method==='POST')return new Response('{"ok":true}',{headers:{...S,'content-type':T.json,'set-cookie':'studio=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax'}});
  // la coquille (aucune donnée dedans)
- let c;if((q.method==='GET'||q.method==='HEAD')&&(p==='/'||(c=/^\/(app\.(js|css)|crm\.js|fonts\/[a-z-]+\.woff2|icone\.png|accueil\.webp|manifest\.json)$/.exec(p)))){
+ let c;if((q.method==='GET'||q.method==='HEAD')&&(p==='/'||(c=/^\/(app\.(js|css)|crm\.js|courrier\.js|fonts\/[a-z-]+\.woff2|icone\.png|accueil\.webp|manifest\.json)$/.exec(p)))){
   const n=p==='/'?'index.html':p.slice(1),r=await fetch(SRC+n,{cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':/woff2|png|webp/.test(n)?86400:60,'400-599':0}}});if(!r.ok)return new Response('Studio momentanément indisponible, réessayez dans un instant.',{status:502,headers:{...S,'content-type':'text/plain; charset=utf-8'}});
   return new Response(r.body,{headers:{...S,'content-type':T[n.split('.').pop()],'cache-control':/woff2|png|webp/.test(n)?'public, max-age=86400':'no-cache',...(p==='/'?{'content-security-policy':CSP}:{})}})}
  const k=/(?:^|;\s*)studio=([a-f0-9]{64})/.exec(q.headers.get('cookie')||'');let bon=false;if(k)for(const c of codes(e))if(pareil(k[1],await jeton(e,c)))bon=true;if(!bon)return p.startsWith('/api/')||p.startsWith('/f/')||p.startsWith('/d/')?J({ok:false},401):Response.redirect(u.origin+'/',302);
