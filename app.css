@@ -74,3 +74,5 @@ main{padding:0 12px 130px;max-width:1500px;margin:auto}
 .art{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.pan.et h2{padding-right:56px;overflow-wrap:anywhere}#fiche .pan.et .kp strong{font-size:44px}a.b{text-decoration:none}
 @media(min-width:820px){#sous{top:80px;justify-content:center;padding-bottom:16px}#fiche .pan.et{width:min(680px,94vw)}.cl{flex:1 0 230px}.gph{height:280px;gap:4px}.kp strong{font-size:52px}.hero h1.pe{font-size:clamp(130px,17vw,270px)}.duo2>section{min-width:0}}
 @media(max-width:819px){#nav button{padding:0 17px}}@media(max-width:374px){#nav button{padding:0 13px}}
+
+#porte .mdp{position:relative}#porte .mdp input{padding-right:96px}#porte .oeil{position:absolute;right:8px;top:7px;height:44px;padding:0 16px;border-radius:99px;font-size:15px;font-weight:600;color:var(--bleu);background:none;border:0}

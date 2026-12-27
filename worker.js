@@ -7,6 +7,7 @@ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(
 const enc=new TextEncoder(); let CLE,IDX,IDXN;
 const cle=async e=>CLE||(CLE=await crypto.subtle.importKey('raw',oct(e.COFFRE),'AES-CTR',false,['decrypt']));
 const codes=e=>e.ENTREE.split(','); // un code par personne
+const IDS=['charles','associe'],sid=x=>String(x||'').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase(); // un identifiant par code, dans le même ordre
 const jeton=async(e,c)=>hex(await crypto.subtle.sign('HMAC',await crypto.subtle.importKey('raw',enc.encode(e.COFFRE),{name:'HMAC',hash:'SHA-256'},false,['sign']),enc.encode('studio|'+c)));
 const pareil=(a,b)=>{if(a.length!==b.length)return false;let r=0;for(let i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0};
 async function ouvre(e,n,a,buf){const ctr=new Uint8Array(16);ctr.set(oct(n.slice(0,24)));new DataView(ctr.buffer).setUint32(12,a/16);return crypto.subtle.decrypt({name:'AES-CTR',counter:ctr,length:32},await cle(e),buf)}
@@ -84,7 +85,7 @@ export default{async fetch(q,e){try{
  if(p==='/entrer'&&q.method==='POST'){
   if(q.headers.get('origin')!==u.origin)return J({ok:false},403);
   const {success}=await e.LIMITE.limit({key:q.headers.get('cf-connecting-ip')||'x'});if(!success)return J({ok:false},429);
-  const c=(await q.text()).slice(0,200).trim().toLowerCase();if(!codes(e).some(x=>pareil(c,x)))return J({ok:false},401);
+  let c=(await q.text()).slice(0,400).trim(),v=null;if(c[0]==='{'){try{const d=JSON.parse(c);v=IDS.indexOf(sid(d.id));c=v<0?'':String(d.mdp||'').trim()}catch{c=''}}c=c.toLowerCase();if(v!==null&&!(v>=0&&codes(e)[v]&&pareil(c,codes(e)[v])))return J({ok:false},401);if(!codes(e).some(x=>pareil(c,x)))return J({ok:false},401);
   return new Response('{"ok":true}',{headers:{...S,'content-type':T.json,'cache-control':'no-store','set-cookie':`studio=${await jeton(e,c)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`}})}
  if(p==='/sortir'&&q.method==='POST')return new Response('{"ok":true}',{headers:{...S,'content-type':T.json,'set-cookie':'studio=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax'}});
  // la coquille (aucune donnée dedans)
