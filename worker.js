@@ -36,6 +36,7 @@ async function api(q,e,u){
  const p=u.pathname.slice(5),M=q.method;
  if(p==='tout'&&M==='GET'){const i=await index(e),s=await etat(e);return new Response(`{"index":${i},"etat":${JSON.stringify(s)}}`,{headers:{...S,'content-type':T.json,'cache-control':'no-store'}})}
  if(p==='etat'&&M==='GET')return J(await etat(e));
+ if(p==='communaute'&&M==='GET'){const r=await e.SITE.prepare('SELECT numero,email,langue,piece,convives,inscrit_le le,(SELECT count(*) FROM inscrits i WHERE i.parrain=m.code) invites,(SELECT numero FROM inscrits i WHERE i.code=m.parrain) par FROM inscrits m ORDER BY numero DESC').all();return J({membres:r.results})}
  if(M==='GET')return J({ok:false},404);
  if(q.headers.get('origin')!==u.origin)return J({ok:false},403);
  let m;
@@ -51,6 +52,7 @@ async function api(q,e,u){
   if(d.lien&&!/^https:\/\//.test(d.lien))return J({ok:false},400);
   const k=Object.keys(C).filter(k=>k in d);if(!k.length)return J({ok:false},400);
   await e.DB.prepare(`INSERT INTO etat (id,maj,maj_par,${k}) VALUES (?1,?2,?3,${k.map((_,i)=>'?'+(i+4))}) ON CONFLICT(id) DO UPDATE SET maj=?2,maj_par=?3,${k.map((x,i)=>x+'=?'+(i+4))}`).bind(d.id,le,qui,...k.map(x=>C[x](d[x]))).run();return J({ok:true})}
+ if(p==='membre/effacer'){const m=tx(d.email,254)||'';await e.SITE.batch([e.SITE.prepare('UPDATE inscrits SET parrain=NULL WHERE parrain=(SELECT code FROM inscrits WHERE email=?1)').bind(m),e.SITE.prepare('DELETE FROM inscrits WHERE email=?1').bind(m)]);return J({ok:true})}
  if(p==='note'){const t=tx(d.texte,1500);if(!t||!t.trim()||!ID.test(d.cible||''))return J({ok:false},400);await e.DB.prepare('INSERT INTO note (cible,auteur,texte,le) VALUES (?1,?2,?3,?4)').bind(d.cible,qui,t.trim(),le).run();return J({ok:true})}
  if(p==='note/effacer'){await e.DB.prepare('DELETE FROM note WHERE id=?1').bind(+d.id||0).run();return J({ok:true})}
  if(p==='fichier'){const t=Math.floor(+d.taille);if(!(t>0&&t<=62914560))return J({ok:false,trop:true},413);
