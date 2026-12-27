@@ -62,6 +62,14 @@ const old = this.state.place; if (!old) return;
 this.setState({ place: { ...old, [k]: v }, done: 'wait' });
 try { await this.ask({ [k]: v }); this.setState({ done: 'saved' }); } catch (e) { this.setState({ place: old, done: 'err' }); }
 }
+listOf(p) { const o = {}; if (!p) return o; if (p.liste == null) { if (/^p\d$/.test(p.piece || '')) o[p.piece[1]] = 1; return o; } p.liste.split(',').forEach((q) => { const m = /^p(\d):(\d+)$/.exec(q); if (m) o[m[1]] = +m[2]; }); return o; }
+bump(i, d) {
+const old = this.state.place; if (!old) return;
+const q = this.listOf(old); q[i] = Math.max(0, Math.min(12, (q[i] || 0) + d));
+const liste = Object.keys(q).filter((k) => q[k]).map((k) => 'p' + k + ':' + q[k]).join(',');
+this.setState({ place: { ...old, liste }, done: 'wait' }); clearTimeout(this.t4);
+this.t4 = setTimeout(async () => { try { await this.ask({ liste }); this.setState({ done: 'saved' }); } catch (e) { this.setState({ done: 'err' }); } }, 700);
+}
 async copy(t, k) {
 try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
 this.setState({ done: k }); clearTimeout(this.t3); this.t3 = setTimeout(() => { if (this.state.done === k) this.setState({ done: '' }); }, 2600);
@@ -124,7 +132,9 @@ const H = [['@@c0@@', '#1E3390'], ['@@h1@@', '#E7D2A6'], ['@@h2@@', '#E3AFB2', '
 const W = { home: ['veine', '#1F3BC6', '#FFFFFF'], boutique: ['La collection', '#F0DDA0', '#14161F'], looks: ['Les looks', '#C4DAE8', '#14161F'], bois: ['Le bois', '#CBD8AC', '#14161F'], avis: ['Les avis', '#EFBFC8', '#14161F'], table: ['La première table', '#1F3BC6', '#FFFFFF'] }[s.wipe] || ['', '#1F3BC6', '#FFFFFF'];
 const gal = [[p[8], tr('La pièce'), p[11]], [p[9], tr('En couleur'), p[11] + (E ? ', on a coloured background' : ', sur fond de couleur')], [p[10], tr('Les veines'), tr('Gros plan sur les veines du bois')], [lk[5], E ? 'In the ' + lk[0] + ' look' : 'Dans le look ' + lk[0], lk[6]]];
 const pl = s.place, nI = pl ? pl.invites || 0 : 0, LV = [1, 3, 5], nxt = LV.find((n) => n > nI), wUrl = pl ? 'https://atelierveine.com/i/' + pl.code : '';
-const GI = all2([['L’accès la veille', 'Vous ouvrez la boutique un jour avant les autres, quand tout est encore en stock.'], ['La gravure', 'Quelques lettres gravées sur une pièce de votre commande. Vos initiales, pas un roman.'], ['La cuillère', 'Une cuillère en bois glissée dans votre première commande. Avec ses propres veines.']]);
+const GI = all2([['L’accès la veille', 'Vous commandez un jour avant tout le monde, et votre colis passe devant.'], ['La gravure', 'Quelques lettres gravées sur une pièce de votre commande. Vos initiales, pas un roman.'], ['La cuillère', 'Une cuillère en bois glissée dans votre première commande. Avec ses propres veines.']]);
+const mine = this.listOf(pl), mineN = Object.values(mine).reduce((a, v) => a + v, 0), mineP = Object.keys(mine).reduce((a, k) => a + P[k][2] * mine[k], 0);
+const ST3 = all2([['Dès maintenant', 'On met le couvert.', 'Vous prenez votre place, vous faites votre liste, vous invitez qui vous voulez. Rien à payer.'], ['Au printemps', 'La précommande.', 'Deux semaines pour commander, au prix première table. Avec un invité, vous entrez la veille.'], ['Ensuite', 'On fabrique, on livre.', 'Uniquement ce qui a été commandé. La date de livraison est écrite avant de payer.']]);
 return {
 isTable: s.screen === 'table' && SOON, noPlace: !pl, hasPlace: !!pl, invited: !!s.inv, toTable: () => { this.setState({ open: false }); this.nav('table'); this.loadPlace(); },
 seatCta: pl ? (E ? 'See my seat' : 'Voir ma place') : (E ? 'Take my seat' : 'Prendre ma place'), hello: E ? 'Your seat' : 'Votre couvert', seatNo: (E ? 'no. ' : 'nº\u00a0') + (pl ? pl.numero : ''),
@@ -136,7 +146,9 @@ mineLabel: s.done === 'mine' ? (E ? 'Personal link copied' : 'Lien personnel cop
 leave: () => this.leaveTable(), leaveLabel: s.sure ? (E ? 'Tap again to erase everything' : 'Touchez encore pour tout effacer') : (E ? 'Leave the table and erase my data' : 'Quitter la table et effacer mes données'),
 savedText: s.done === 'saved' ? (E ? 'Noted.' : 'C’est noté.') : s.done === 'err' ? (E ? 'That didn’t go through. Try again in a moment.' : 'L’envoi n’a pas marché. Réessayez dans un instant.') : '',
 gifts: GI.map((g, i) => ({ id: 'g' + i, n: LV[i], k: nI >= LV[i] ? (E ? 'Yours' : 'C’est à vous') : E ? (i ? 'guests' : 'guest') : (i ? 'invités' : 'invité'), t: g[0], d: g[1], bg: ['#F0DDA0', '#EFBFC8', '#CBD8AC'][i], img: b + ['@@h8@@', '@@k5@@', '@@k7@@'][i], cls: nI >= LV[i] ? 'gift won' : 'gift' })),
-picks: P.map((d, i) => { const on = !!pl && pl.piece === 'p' + i; return { id: 'k' + i, on, name: d[0], img: b + d[9], cls: on ? 'pk cur' : 'pk', pick: () => this.tell('piece', 'p' + i) }; }),
+picks: P.map((d, i) => { const n = mine[i] || 0; return { id: 'k' + i, on: n > 0, off: !n, n, name: d[0], price: d[2], img: b + d[9], cls: n ? 'pk cur' : 'pk', add: () => this.bump(i, 1), less: () => this.bump(i, -1), addL: (E ? 'Add ' : 'Ajouter ') + d[0], lessL: (E ? 'Remove one: ' : 'Enlever : ') + d[0] }; }),
+listText: !mineN ? (E ? 'Your list is empty for now.' : 'Votre liste est vide pour l’instant.') : E ? mineN + (mineN > 1 ? ' items' : ' item') + ', about €' + mineP + ' before the first table discount.' : mineN + (mineN > 1 ? ' articles' : ' article') + ', environ ' + mineP + ' € avant la réduction première table.',
+steps: ST3.map((g, i) => ({ id: 'e' + i, n: i + 1, k: g[0], t: g[1], d: g[2] })),
 heads: [[1, E ? 'Just me' : 'Moi seul'], [2, E ? 'Two' : 'Deux'], [4, E ? 'Three or four' : 'Trois ou quatre'], [6, E ? 'Five or more' : 'Cinq et plus']].map((k) => { const on = !!pl && pl.convives === k[0]; return { id: 'n' + k[0], on, t: k[1], cls: on ? 'chip cur' : 'chip', pick: () => this.tell('convives', k[0]) }; }),
 seatLabel: ms === 'wait' ? '…' : (E ? 'Take my seat' : 'Prendre ma place'), seatInk: ms === 'bad' || ms === 'err' || ms === 'deja' ? '#F0DDA0' : '#DCE2FF',
 seatInfo: ms === 'deja' ? (E ? 'This address already has a seat. Open your personal link, or write to contact@atelierveine.com.' : 'Cette adresse a déjà sa place. Ouvrez votre lien personnel, ou écrivez à contact@atelierveine.com.') : ms === 'bad' ? (E ? 'This address looks incomplete.' : 'Cette adresse semble incomplète.') : ms === 'err' ? (E ? 'That didn’t go through. Try again in a moment.' : 'L’envoi n’a pas marché. Réessayez dans un instant.') : (E ? 'Free, no strings. Unsubscribe any time.' : 'Gratuit, sans engagement. Désinscription à tout moment.'),

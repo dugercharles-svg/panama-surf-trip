@@ -3,7 +3,7 @@ const T={html:'text/html; charset=utf-8',txt:'text/plain; charset=utf-8',webp:'i
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json','cache-control':'no-store','x-robots-tag':'noindex'}});
 const alea=n=>{const A='abcdefghijkmnpqrstuvwxyz23456789',o=[];while(o.length<n)for(const x of crypto.getRandomValues(new Uint8Array(n*2)))if(x<248&&o.length<n)o.push(A[x%31]);return o.join('')};
 const PI=/^[pl]\d$/,CO=/^[a-z0-9]{7}$/,JE=/^[a-z0-9]{24}$/;
-const fiche=(env,j)=>env.DB.prepare('SELECT numero,code,piece,convives,(SELECT count(*) FROM inscrits i WHERE i.parrain=m.code) invites FROM inscrits m WHERE jeton=?1').bind(j).first();
+const fiche=(env,j)=>env.DB.prepare('SELECT numero,code,piece,convives,liste,(SELECT count(*) FROM inscrits i WHERE i.parrain=m.code) invites FROM inscrits m WHERE jeton=?1').bind(j).first();
 async function lire(q,env,u,lim){
 if(q.method!=='POST')return J({ok:false},405);
 if(q.headers.get('origin')!==u.origin)return J({ok:false},403);
@@ -24,6 +24,7 @@ const d=await lire(q,env,u,env.LECTURE);if(d instanceof Response)return d;
 if(!JE.test(d.jeton||''))return J({ok:false},404);
 if(PI.test(d.piece||''))await env.DB.prepare('UPDATE inscrits SET piece=?2 WHERE jeton=?1').bind(d.jeton,d.piece).run();
 if([1,2,4,6].includes(d.convives))await env.DB.prepare('UPDATE inscrits SET convives=?2 WHERE jeton=?1').bind(d.jeton,d.convives).run();
+if(typeof d.liste==='string'&&/^(p[0-7]:([1-9]|1[0-2])(,(?=p)|$)){0,8}$/.test(d.liste))await env.DB.prepare('UPDATE inscrits SET liste=?2 WHERE jeton=?1').bind(d.jeton,d.liste).run();
 const f=await fiche(env,d.jeton);return f?J({ok:true,...f}):J({ok:false},404)}
 async function quitter(q,env,u){
 const d=await lire(q,env,u,env.LECTURE);if(d instanceof Response)return d;
