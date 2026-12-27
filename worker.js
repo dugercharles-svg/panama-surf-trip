@@ -36,7 +36,7 @@ async function api(q,e,u){
  const p=u.pathname.slice(5),M=q.method;
  if(p==='tout'&&M==='GET'){const i=await index(e),s=await etat(e);return new Response(`{"index":${i},"etat":${JSON.stringify(s)}}`,{headers:{...S,'content-type':T.json,'cache-control':'no-store'}})}
  if(p==='etat'&&M==='GET')return J(await etat(e));
- if(p==='communaute'&&M==='GET'){const r=await e.SITE.prepare('SELECT numero,email,langue,piece,convives,inscrit_le le,(SELECT count(*) FROM inscrits i WHERE i.parrain=m.code) invites,(SELECT numero FROM inscrits i WHERE i.code=m.parrain) par FROM inscrits m ORDER BY numero DESC').all();return J({membres:r.results})}
+ if(p==='communaute'&&M==='GET'){const r=await e.SITE.prepare('SELECT numero,email,langue,piece,liste,convives,inscrit_le le,(SELECT count(*) FROM inscrits i WHERE i.parrain=m.code) invites,(SELECT numero FROM inscrits i WHERE i.code=m.parrain) par FROM inscrits m ORDER BY numero DESC').all();return J({membres:r.results})}
  if(M==='GET')return J({ok:false},404);
  if(q.headers.get('origin')!==u.origin)return J({ok:false},403);
  let m;
