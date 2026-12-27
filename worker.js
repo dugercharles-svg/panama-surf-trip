@@ -8,7 +8,7 @@ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(
 const enc=new TextEncoder(); let CLE,IDX,IDXN;
 const cle=async e=>CLE||(CLE=await crypto.subtle.importKey('raw',oct(e.COFFRE),'AES-CTR',false,['decrypt']));
 const codes=e=>e.ENTREE.split(','); // un code par personne
-const IDS=['charles','associe'],sid=x=>String(x||'').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase(); // un identifiant par code, dans le même ordre
+const IDS=['charles','guillaume'],sid=x=>String(x||'').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase().replace(/^associe$/,'guillaume'); // un identifiant par code, dans le même ordre
 const jeton=async(e,c)=>hex(await crypto.subtle.sign('HMAC',await crypto.subtle.importKey('raw',enc.encode(e.COFFRE),{name:'HMAC',hash:'SHA-256'},false,['sign']),enc.encode('studio|'+c)));
 const pareil=(a,b)=>{if(a.length!==b.length)return false;let r=0;for(let i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0};
 async function ouvre(e,n,a,buf){const ctr=new Uint8Array(16);ctr.set(oct(n.slice(0,24)));new DataView(ctr.buffer).setUint32(12,a/16);return crypto.subtle.decrypt({name:'AES-CTR',counter:ctr,length:32},await cle(e),buf)}
