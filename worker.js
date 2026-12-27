@@ -21,9 +21,10 @@ async function fichier(q,e,n){
  h['content-range']=`bytes ${r[0]}-${r[0]+o.length-1}/${t}`;return new Response(o,{status:206,headers:h})}
 async function depot(q,e,id){
  const f=await e.DB.prepare('SELECT nom,type,taille,pas FROM fichier WHERE id=?1 AND pret=1').bind(id).first();if(!f)return new Response('',{status:404,headers:S});
- const r=plage(q,f.taille-1),a=r?r[0]:0,b=Math.min(r?r[1]:f.taille-1,f.taille-1,a+8*f.pas-1);if(a>=f.taille)return new Response('',{status:416,headers:S});
+ const r=plage(q,f.taille-1),a=r?r[0]:0,b=Math.min(r?r[1]:f.taille-1,f.taille-1,a+3*f.pas-1);if(a>=f.taille)return new Response('',{status:416,headers:S});
  const n0=Math.floor(a/f.pas),n1=Math.floor(b/f.pas),o=new Uint8Array(b-a+1);
- for(let n=n0;n<=n1;n++){const m=await e.DB.prepare('SELECT data FROM morceau WHERE fichier=?1 AND n=?2').bind(id,n).first();if(!m)return new Response('',{status:404,headers:S});
+ const Z=await Promise.all(Array.from({length:n1-n0+1},(_,q)=>e.DB.prepare('SELECT data FROM morceau WHERE fichier=?1 AND n=?2').bind(id,n0+q).first()));
+ for(let n=n0;n<=n1;n++){const m=Z[n-n0];if(!m)return new Response('',{status:404,headers:S});
   const d=new Uint8Array(m.data),x=n*f.pas,i=Math.max(a-x,0),j=Math.min(b-x+1,d.length);o.set(d.subarray(i,j),x+i-a)}
  const sur=/^(image\/(png|jpeg|webp|gif|heic|avif)|video\/(mp4|quicktime|webm)|application\/pdf)$/.test(f.type);
  const h={...S,'content-type':sur?f.type:'application/octet-stream','cache-control':'private, max-age=31536000, immutable','accept-ranges':'bytes','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'"};if(!sur)h['content-disposition']='attachment';
