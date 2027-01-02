@@ -78,6 +78,10 @@ h2 em,h1 em{font-style:normal;color:var(--feu)}
 
 /* Navigation */
 .nav{position:fixed;inset:14px var(--pad) auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 24px;border-radius:999px;background:rgba(244,237,224,.94);box-shadow:0 1px 0 rgba(38,36,16,.1);transition:background .4s,color .4s,transform .5s var(--doux)}
+.nav .marque{display:inline-flex;align-items:center;gap:11px}.nav{padding-left:16px}
+.nav .marque svg{width:44px;height:44px;flex:none;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.nav .marque .so{stroke:var(--feu)}
+.nav .marque path,.nav .marque circle{stroke-dasharray:1;stroke-dashoffset:0}
+@media(hover:hover){.nav .marque:hover path,.nav .marque:hover circle{animation:retrace2 .9s var(--net) both}}
 .nav.cache{transform:translateY(-140%)}
 .nav.sur-sombre{background:rgba(38,36,16,.94);color:var(--papier)}
 .marque{font:700 1.5rem/1 var(--titre);font-stretch:75%;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
@@ -95,7 +99,7 @@ h2 em,h1 em{font-style:normal;color:var(--feu)}
 .menu .bas{font-size:1rem;opacity:.8}
 .menu .bas a{font:500 1.15rem/1.6 var(--texte);display:inline}
 .fermer{position:absolute;top:18px;right:var(--pad);width:50px;height:50px;border-radius:50%;border:1.5px solid currentColor;background:none;cursor:pointer;font-size:1.3rem}
-@media(max-width:940px){.liens{display:none}.burger{display:grid}.nav{padding-left:20px}.nav .pill{display:none}}
+@media(max-width:940px){.liens{display:none}.burger{display:grid}.nav{padding-left:12px}.nav .pill{display:none}}
 
 /* Accueil : trois scènes dans l'ovale du logo */
 .accueil{padding-top:clamp(96px,8.5vw,124px);padding-bottom:clamp(30px,4vw,60px);position:relative}
@@ -561,7 +565,7 @@ input:not([type=range]),select,textarea{padding:.8em 1em;border-radius:15px}text
 <div class="progres" id="progres"></div>
 
 <header class="nav" id="nav">
-  <a class="marque" href="#haut" aria-label="Tiki Build, retour en haut">TIKI BUILD</a>
+  <a class="marque" href="#haut" aria-label="Tiki Build, retour en haut"><svg viewBox="74 106 276 274" aria-hidden="true"><circle class="so" pathLength="1" cx="153" cy="166" r="52"/><path pathLength="1" d="M82 298H342L212 232L118 298"/><path pathLength="1" d="M128 298V198M128 200C118 176 100 170 84 178M128 200C138 176 156 170 172 178M128 200C112 192 94 198 84 212M128 200C144 192 162 198 172 212"/><path pathLength="1" d="M298 298V344M108 370H316"/></svg>TIKI BUILD</a>
   <nav aria-label="Navigation principale">
     <ul class="liens">
       <li><a href="#realisations">Réalisations</a></li>
