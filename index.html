@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiki Build — De l’idée au lieu. Construction, rénovation et architecture d’intérieur à Tahiti (maquette)</title>
+<meta property="og:title" content="Tiki Build — De l’idée au lieu.">
+<meta property="og:description" content="Proposition de nouveau site.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tiki-build.dugercharles.workers.dev/">
+<meta property="og:image" content="https://tiki-build.dugercharles.workers.dev/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="img/logo.b0d3ac73.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/titres.woff2" crossorigin>
+<meta name="description" content="Maquette de refonte : construction, rénovation de maison, aménagement intérieur et maîtrise d’œuvre à Tahiti et en Polynésie française.">
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/titres.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument";src:url(fonts/textes.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --sable:#E6DCC9; --papier:#F4EDE0; --encre:#262410; --encre-2:#34311A; --tan:#C7AD87;
+  --sol-1:#E79A0C; --sol-2:#E0421A; --feu:#E8591C;
+  --grad:linear-gradient(105deg,var(--sol-1),var(--sol-2));
+  --trait:rgba(38,36,16,.22);
+  --r:34px; --pad:clamp(20px,4.2vw,64px);
+  --titre:"Bricolage",system-ui,sans-serif; --texte:"Instrument",system-ui,sans-serif;
+  --doux:cubic-bezier(.2,.8,.2,1); --net:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.bloque{overflow:hidden}
+body{font-family:var(--texte);color:var(--encre);background:var(--sable);font-size:17px;line-height:1.55;overflow-x:hidden}
+/* grain d'enduit, comme le fond du site actuel */
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .4 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+main,footer,header,.feuille,.menu,.charge{position:relative;z-index:2}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:800;font-stretch:80%;line-height:.94;letter-spacing:-.006em}
+h2{font-size:clamp(2.9rem,8vw,7.4rem)}
+h2 em,h1 em{font-style:normal;color:var(--feu)}
+:focus-visible{outline:3px solid var(--feu);outline-offset:3px;border-radius:8px}
+.wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.pill{display:inline-flex;align-items:center;gap:.6em;font:600 1rem/1 var(--texte);padding:1.05em 1.5em;border-radius:999px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:none;transition:transform .3s var(--doux),background .25s,color .25s,border-color .25s}
+.pill:hover{transform:translateY(-2px)}
+.pill:active{transform:scale(.97)}
+.pill.plein{background:var(--feu);color:var(--encre)}
+.pill.plein:hover{background:var(--encre);color:var(--papier)}
+.pill.discret{border-color:currentColor}
+.pill.discret:hover{background:var(--encre);color:var(--papier);border-color:var(--encre)}
+.sombre .pill.plein:hover{background:var(--papier);color:var(--encre)}
+.sombre .pill.discret:hover{background:var(--papier);color:var(--encre);border-color:var(--papier)}
+.pill svg{width:1em;height:1em;flex:none;transition:transform .3s var(--doux)}
+.pill:hover svg{transform:translateX(3px)}
+
+.anneau{position:absolute;border-radius:999px;padding:3px;background:var(--grad);pointer-events:none;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.cadre{position:relative;border-radius:var(--r);overflow:hidden;background:var(--tan)}
+.cadre img{width:100%;height:100%;object-fit:cover}
+
+/* Chargement : le logo se trace */
+.charge{position:fixed;inset:0;z-index:100;background:var(--sable);display:grid;place-items:center;transition:clip-path .7s var(--net),visibility 0s .7s}
+.charge.fini{clip-path:inset(0 0 100% 0);visibility:hidden}
+.charge svg{width:min(46vw,210px);overflow:visible}
+.charge .t{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trace .8s var(--net) forwards}
+.charge .o{stroke:url(#gs);stroke-width:5}
+.charge .f{stroke:url(#gs);stroke-width:2.6;animation-delay:.12s}
+.charge .m{stroke:var(--encre);stroke-width:3.4;animation-delay:.25s}
+.charge text{font:500 50px var(--titre);font-stretch:75%;fill:var(--encre);opacity:0;animation:fondu .4s .6s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+@keyframes fondu{to{opacity:1}}
+
+/* Barre de progression */
+.progres{position:fixed;inset:0 0 auto 0;height:3px;z-index:70;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+
+/* Navigation */
+.nav{position:fixed;inset:14px var(--pad) auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 24px;border-radius:999px;background:rgba(244,237,224,.94);box-shadow:0 1px 0 rgba(38,36,16,.1);transition:background .4s,color .4s,transform .5s var(--doux)}
+.nav.cache{transform:translateY(-140%)}
+.nav.sur-sombre{background:rgba(38,36,16,.94);color:var(--papier)}
+.marque{font:700 1.5rem/1 var(--titre);font-stretch:75%;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.liens{display:flex;gap:clamp(14px,2.2vw,32px);list-style:none;padding:0}
+.liens a{text-decoration:none;font-weight:500;font-size:.97rem;position:relative}
+.liens a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--feu);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.liens a:hover::after{transform:scaleX(1)}
+.nav .pill{padding:.85em 1.25em;font-size:.95rem}
+.nav .droite{display:flex;align-items:center;gap:8px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:none;cursor:pointer;place-items:center}
+.burger i{display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 6px 0 currentColor;transform:translateY(-3px)}
+.menu{position:fixed;inset:0;z-index:80;background:var(--encre);color:var(--papier);padding:90px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--net),visibility 0s .7s}
+.menu.ouvert{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--net)}
+.menu a{display:block;font:800 clamp(2.6rem,12vw,4.4rem)/1.05 var(--titre);font-stretch:78%;text-decoration:none;padding:.12em 0}
+.menu .bas{font-size:1rem;opacity:.8}
+.menu .bas a{font:500 1.15rem/1.6 var(--texte);display:inline}
+.fermer{position:absolute;top:18px;right:var(--pad);width:50px;height:50px;border-radius:50%;border:1.5px solid currentColor;background:none;cursor:pointer;font-size:1.3rem}
+@media(max-width:940px){.liens{display:none}.burger{display:grid}.nav{padding-left:20px}.nav .pill{display:none}}
+
+/* Accueil : trois scènes dans l'ovale du logo */
+.accueil{padding-top:clamp(96px,8.5vw,124px);padding-bottom:clamp(30px,4vw,60px);position:relative}
+.accueil .grille{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,90px);row-gap:clamp(14px,1.8vw,26px)}
+h1{font-size:clamp(4.7rem,13.4vw,13.6rem);letter-spacing:-.012em;line-height:.82;align-self:end}
+h1 .ligne{display:block;overflow:hidden;padding:.06em 0 .1em;margin-bottom:-.07em}
+h1 .ligne i{display:block;font-style:normal;transform:translateY(112%)}
+.pret h1 .ligne i{animation:monte 1.1s var(--doux) forwards}
+.pret h1 .ligne:nth-child(2) i{animation-delay:.12s}
+@keyframes monte{to{transform:none}}
+.fenetre{position:relative;grid-column:2;grid-row:1/3;width:min(100%,500px,58vh);min-width:min(100%,330px);margin-inline:auto;aspect-ratio:300/415;align-self:center}
+.fenetre .cadre{position:absolute;inset:0;border-radius:999px;background:#f4f4f1}
+.fenetre .cadre img{position:absolute;inset:0}
+.scene{position:absolute;inset:0;visibility:hidden;z-index:0}
+.scene.avant{visibility:visible;z-index:1}
+.scene.actif{visibility:visible;z-index:2;animation:aube 1.3s var(--net) both}
+.scene.actif.premier{animation:none}
+@keyframes aube{from{clip-path:circle(0 at 16% 17%)}to{clip-path:circle(125% at 16% 17%)}}
+.scene svg{width:100%;height:100%;display:block}
+.fenetre .a1{inset:-15px}
+.fenetre .soleil{width:31%;aspect-ratio:1;left:-9%;top:6%;padding:4px;z-index:3}
+.fenetre .soleil.bat{animation:bat 1.3s var(--doux)}
+@keyframes bat{35%{transform:scale(1.28)}}
+.bascule{position:absolute;left:50%;bottom:24px;translate:-50% 0;z-index:4;background:var(--papier);color:var(--encre);padding:.8em 1.15em;font-size:.92rem;border:0;white-space:nowrap;transition:opacity .3s,background .25s,color .25s}
+.bascule:hover{background:var(--encre);color:var(--papier);transform:none}
+/* scène duo : deux médaillons qui se rejoignent */
+.s-duo{background:linear-gradient(105deg,#F2AE2A,#E8591C);container-type:inline-size}
+.nomd{position:absolute;color:var(--encre)}
+.nomd.a{left:65%;top:25%}.nomd.f{right:65%;top:63%;text-align:right}
+.nomd strong{display:block;font:800 10.4cqw/1 var(--titre);font-stretch:78%}
+.nomd strong span{display:inline-flex;overflow:hidden;padding:.04em 0 .08em}
+.nomd i{font-style:normal;transform:translateY(115%)}
+.nomd u{display:block;height:3px;border-radius:3px;background:var(--papier);margin:1.6cqw 0 2cqw;transform:scaleX(0);transform-origin:left}
+.nomd.f u{transform-origin:right}
+.nomd p{font:600 clamp(12px,4.3cqw,20px)/1.2 var(--texte);opacity:0}
+.nomd.a{--r:.95s}.nomd.f{--r:1.2s}
+.actif .nomd i{animation:monte .6s calc(var(--r) + var(--n)*.05s) var(--doux) forwards}
+.actif .nomd u{animation:tire .6s calc(var(--r) + .3s) var(--net) forwards}
+.actif .nomd p{animation:glisse .6s calc(var(--r) + .5s) var(--doux) forwards}
+@keyframes tire{to{transform:none}}
+@keyframes glisse{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fenetre .soleil{transition:translate 1s var(--net)}
+.fenetre:has(.s-duo.actif) .soleil{translate:-30% -46%}
+.med{position:absolute;width:56%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--papier)}
+.fenetre .med img{object-position:50% 22%}
+.med.a{left:6%;top:13%}.med.f{right:6%;bottom:12%}
+.actif .med{animation:rejoint 1.2s .35s var(--doux) both}
+.med.a{--dx:-110%;--dy:-30%}.med.f{--dx:110%;--dy:30%}
+@keyframes rejoint{from{transform:translate(var(--dx),var(--dy)) rotate(-14deg)}to{transform:none}}
+/* scène métiers */
+.s-metiers{background:var(--encre)}
+.chantier .l{fill:none;stroke:var(--papier);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .75s var(--net)}
+.chantier .fin{stroke-width:1.6;opacity:.75}.chantier .feu{stroke:var(--sol-1)}
+.chantier .st.on .l{stroke-dashoffset:0}
+.chantier .c{fill:var(--c);opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .5s calc(var(--w,0s)*.6) var(--net),opacity .1s var(--w,0s)}
+.chantier .st.on .c{opacity:1;clip-path:inset(0)}
+/* scène zone */
+.s-zone{background:#1F5F6B}
+.recif path{fill:#3E8B93;stroke:#3E8B93;stroke-width:15;stroke-linejoin:round;opacity:0;transition:opacity 1s .9s}
+.ile{fill:var(--papier);fill-opacity:0;stroke:var(--papier);stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.carte text{font:600 13.5px var(--texte);fill:var(--papier)}
+.carte .nomile{font:800 23px var(--titre);font-stretch:78%;fill:var(--encre);opacity:0}
+.carte .nomile.p{font-size:15px;fill:var(--papier)}
+.com path{fill:none;stroke:var(--papier);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1}
+.com .pt{fill:var(--feu);stroke:var(--papier);stroke-width:1.4;scale:0;transform-box:fill-box;transform-origin:center}
+.com .onde{fill:none;stroke:var(--sol-1);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+.com text{opacity:0}
+.actif .ile{animation:trace 1.7s .35s var(--net) forwards,plein .7s 1.5s forwards}
+@keyframes plein{to{fill-opacity:1}}
+.actif .recif path{opacity:.75}.actif .nomile{animation:fondu .6s 1.9s forwards}
+.actif .com .pt{animation:pousse .5s calc(1.7s + var(--i)*.16s) var(--doux) forwards}
+.actif .com path{animation:trace .6s calc(1.85s + var(--i)*.16s) var(--net) forwards}
+.actif .com text{animation:fondu .4s calc(2.2s + var(--i)*.16s) forwards}
+@keyframes pousse{to{scale:1}}
+.com.on .onde{animation:onde 1.3s ease-out infinite}
+.com.on text{fill:#FFC24A}
+@keyframes onde{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(5)}}
+/* récit */
+.recit{grid-column:1;min-width:0}
+.chapitres{display:flex;align-items:flex-end;gap:clamp(12px,1.8vw,26px)}
+.chapitres [role=tab]{flex:1;text-align:left;background:none;border:0;cursor:pointer;padding:10px 0 13px;font:700 clamp(1.1rem,1.5vw,1.35rem)/1 var(--titre);font-stretch:84%;position:relative;color:rgba(38,36,16,.68);transition:color .3s}
+.chapitres [role=tab][aria-selected=true],.chapitres [role=tab]:hover{color:var(--encre)}
+.chapitres [role=tab]::after{content:"";position:absolute;inset:auto 0 0;height:3px;border-radius:3px;background:var(--trait)}
+.chapitres i{position:absolute;inset:auto 0 0;height:3px;border-radius:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;z-index:1}
+.chapitres [aria-selected=true] i{transform:scaleX(var(--k,1))}
+.pause{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--trait);background:none;cursor:pointer;display:grid;place-items:center}
+.pause::before{content:"";width:11px;height:13px;border-inline:3.5px solid var(--encre)}
+.pause.lire::before{width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:var(--encre);margin-left:3px}
+.pans{display:grid;margin-top:clamp(14px,1.6vw,22px)}
+.pan{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.pan.actif{visibility:visible;opacity:1;transform:none;transition:opacity .7s .2s var(--doux),transform .7s .2s var(--doux)}
+.pan p{max-width:36em;font-size:1.06rem}
+.pan .gros{font:800 clamp(1.7rem,2.7vw,2.6rem)/1.02 var(--titre);font-stretch:80%;margin-bottom:12px;max-width:none}
+.metiers{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.metiers li{display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.2;opacity:.5;transition:opacity .4s}
+.metiers li.on{opacity:1}
+.metiers .ico{width:38px;height:38px;flex:none}
+.metiers li.on .ico path{animation:retrace 1s var(--net) both}
+.communes{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.communes button{font:600 .95rem/1 var(--texte);padding:.72em 1em;border-radius:999px;border:1.5px solid var(--trait);background:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.communes button.on{background:var(--encre);color:var(--papier);border-color:var(--encre)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,2vw,26px)}
+.actu{margin-top:clamp(30px,4vw,56px);display:flex;align-items:center;gap:14px;border-top:1.5px solid var(--trait);padding-top:18px;font-size:.95rem}
+.actu b{font-weight:600;white-space:nowrap}
+.actu span{color:rgba(38,36,16,.76)}
+@media(max-width:940px){
+ .accueil .grille{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+ h1{font-size:min(26.5vw,13rem)}
+ .fenetre{grid-column:1;grid-row:auto;width:min(76%,370px);min-width:0;margin:22px auto 26px}
+ .actu{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media(max-width:480px){.metiers{grid-template-columns:1fr}.chapitres{gap:10px}.chapitres [role=tab]{font-size:1.05rem;white-space:nowrap}}
+
+/* Bandeau des valeurs */
+.bande{overflow:hidden;padding-block:clamp(18px,2.4vw,34px);border-block:1.5px solid var(--trait);margin-top:clamp(20px,3vw,40px)}
+.bande .file{display:flex;width:max-content;animation:defile 30s linear infinite}
+.bande span{font:800 clamp(2.4rem,6vw,5.6rem)/1 var(--titre);font-stretch:75%;text-transform:uppercase;padding-right:.5em;display:flex;align-items:center;gap:.5em;white-space:nowrap}
+.bande span::after{content:"";width:.42em;height:.42em;border-radius:50%;border:.07em solid var(--feu)}
+.bande span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--encre)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* Manifeste */
+.manifeste{padding-block:clamp(60px,8vw,120px)}
+.manifeste p{font:700 clamp(1.9rem,4.6vw,4.3rem)/1.06 var(--titre);font-stretch:82%;letter-spacing:-.02em;max-width:19em}
+.manifeste .mot{opacity:.16;transition:opacity .35s}
+.manifeste .mot.vu{opacity:1}
+.manifeste small{display:block;margin-top:clamp(20px,3vw,40px);font:500 1rem/1.5 var(--texte);color:rgba(38,36,16,.75)}
+
+/* Réalisations */
+.section{padding-block:clamp(56px,7vw,100px)}
+.tete{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,3.5vw,50px)}
+.filtres{display:flex;flex-wrap:wrap;gap:8px}
+.filtres button{font:600 .95rem/1 var(--texte);padding:.9em 1.2em;border-radius:999px;border:1.5px solid var(--trait);background:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.filtres button sup{font-size:.7em;margin-left:.35em;opacity:.7}
+.filtres button[aria-pressed="true"]{background:var(--encre);color:var(--papier);border-color:var(--encre)}
+.mur{display:flex;gap:clamp(12px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(var(--bord)*-1);padding-inline:var(--bord);scroll-padding-inline:var(--bord);--bord:max(var(--pad),(100vw - 1500px)/2);outline-offset:6px}
+.mur::-webkit-scrollbar{display:none}
+.projet{flex:0 0 clamp(250px,27vw,410px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:none;border:0;padding:0;cursor:pointer;transition:opacity .4s,transform .5s var(--doux)}
+.projet:nth-child(3n+2){flex-basis:clamp(270px,33vw,500px)}
+.projet .cadre{width:100%;flex:none;height:clamp(330px,56vh,520px)}
+.rail{display:flex;align-items:center;gap:12px;margin-top:26px}.rail span{font-weight:600;min-width:3.6em;text-align:right;margin-right:8px}
+.jauge{flex:1;height:3px;border-radius:3px;background:var(--trait);overflow:hidden}.jauge i{display:block;height:100%;background:var(--grad);border-radius:3px;width:30%}
+.rail button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--encre);background:none;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s,opacity .25s}.rail button:hover{background:var(--encre);color:var(--papier)}.rail button:disabled{opacity:.3;pointer-events:none}
+.rail svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.projet .cadre img{transition:transform 1.2s var(--doux)}
+.projet:hover .cadre img,.projet:focus-visible .cadre img{transform:scale(1.06)}
+.projet small{display:block;margin-top:14px;font-size:.9rem;color:rgba(38,36,16,.68)}
+.projet h3{font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1;margin-top:5px}
+.projet.sorti{display:none}
+.projet.entre{animation:entre .6s var(--doux) both}
+@keyframes entre{from{opacity:0;transform:translateY(24px)}}
+.curseur{position:fixed;left:0;top:0;z-index:65;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--feu);color:var(--encre);display:grid;place-items:center;font:600 .9rem var(--texte);pointer-events:none;scale:0;transition:scale .35s var(--doux)}
+.curseur.actif{scale:1}
+@media(max-width:700px){.projet,.projet:nth-child(n){flex-basis:72vw}.projet .cadre{height:96vw;max-height:58vh}}
+@media(hover:none){.curseur{display:none}}
+
+/* Fiche projet */
+.feuille{position:fixed;inset:0;z-index:90;background:var(--papier);overflow-y:auto;overscroll-behavior:contain;transform:translateY(102%);visibility:hidden;transition:transform .8s var(--net),visibility 0s .8s}
+.feuille.ouvert{transform:none;visibility:visible;transition:transform .8s var(--net)}
+.feuille .haut{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);background:rgba(244,237,224,.94)}
+.feuille .corps{padding:clamp(20px,4vw,60px) var(--pad) clamp(50px,7vw,100px);max-width:1500px;margin-inline:auto}
+.feuille .intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,70px);align-items:center;margin-bottom:clamp(26px,4vw,56px)}
+.feuille h2{font-size:clamp(2.5rem,5.6vw,5.4rem)}.intro .cadre{aspect-ratio:4/5;max-height:76vh;width:100%}.intro figcaption{font-size:.92rem;margin-top:9px;color:rgba(38,36,16,.75)}
+.feuille .intro p{margin-top:24px;font-size:clamp(1.05rem,1.4vw,1.3rem);max-width:32em}
+.feuille .cat{font-weight:600;margin-bottom:14px;display:block;color:var(--feu)}
+.galerie,.onze{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,32px) clamp(12px,1.6vw,24px)}
+.galerie .cadre{aspect-ratio:3/4}.galerie.carre .cadre{aspect-ratio:1}
+.galerie figure,.onze figure,.intro figure{margin:0}
+.feuille .soustitre{font-size:clamp(1.9rem,3.4vw,3rem);margin:clamp(34px,5vw,72px) 0 20px}
+.lecture{position:relative;display:block;text-decoration:none}.lecture .cadre{aspect-ratio:3/4}
+.lecture .jouer{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--feu);display:grid;place-items:center;transition:transform .4s var(--doux)}.lecture:hover .jouer{transform:scale(1.12)}.jouer svg{width:30px;fill:var(--encre);margin-left:5px}
+.galerie .cadre{border-radius:clamp(18px,2.2vw,30px)}
+.galerie .cadre img{width:100%;height:100%;object-fit:cover}
+.galerie figcaption,.paire figcaption,.onze figcaption{font-size:.92rem;margin-top:9px;color:rgba(38,36,16,.75)}
+.paire{margin-bottom:clamp(26px,4vw,56px)}
+.paire h3{font-size:clamp(1.6rem,2.6vw,2.4rem);margin-bottom:16px}
+.paire .deux{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}
+.paire .deux .cadre{aspect-ratio:1/1.05}
+.feuille .pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;margin-top:clamp(30px,4vw,60px);padding-top:26px;border-top:1.5px solid var(--trait)}
+@media(max-width:940px){.feuille .intro{grid-template-columns:1fr}.galerie,.onze{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.onze{grid-template-columns:1fr}.galerie{gap:16px 10px}.galerie figcaption{font-size:.84rem}}
+
+/* Avant / après */
+.sombre{background:var(--encre);color:var(--papier)}
+.bloc{border-radius:clamp(28px,4vw,56px);margin-inline:clamp(8px,1.2vw,18px);padding-block:clamp(50px,6.5vw,96px);position:relative;overflow:hidden}
+.aa-tete{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:clamp(26px,3.5vw,48px)}
+.aa-tete p{max-width:26em;margin-top:16px;color:rgba(244,237,224,.8)}
+.onglets{display:flex;flex-wrap:wrap;gap:8px}
+.onglets button{font:600 .95rem/1 var(--texte);padding:.9em 1.2em;border-radius:999px;border:1.5px solid rgba(244,237,224,.4);background:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.onglets button[aria-selected="true"]{background:var(--papier);color:var(--encre);border-color:var(--papier)}
+.compare{--pos:50%;position:relative;aspect-ratio:4/3;max-height:70vh;width:100%;border-radius:var(--r);overflow:hidden;background:var(--encre-2);touch-action:pan-y;user-select:none}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--oy,50%)}
+.compare .avant{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare .etiq{position:absolute;top:18px;font:600 .85rem/1 var(--texte);padding:.65em 1em;border-radius:999px;background:var(--papier);color:var(--encre);z-index:3;pointer-events:none}
+.compare .etiq.g{left:18px}.compare .etiq.d{right:18px;background:var(--feu)}
+.compare .barre{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--papier);z-index:2;transform:translateX(-1px);pointer-events:none}
+.compare .barre::after{content:"";position:absolute;top:50%;left:50%;width:60px;height:60px;border-radius:50%;translate:-50% -50%;background:var(--feu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23262410' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.compare:has(input:focus-visible){outline:3px solid var(--feu);outline-offset:4px}
+.vitrine{display:grid;gap:clamp(12px,1.6vw,24px)}.vitrine.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.compare.port{aspect-ratio:571/652;max-height:none}.compare.port .etiq{top:auto;bottom:16px}.compare.port .barre::after{width:46px;height:46px;background-size:20px}
+.vitrine figure{margin:0}.vitrine figcaption{margin-top:12px;font-weight:600}
+@media(max-width:700px){.vitrine.tri{grid-template-columns:1fr}.vitrine.tri figure:nth-child(n+2){display:none}}
+.aa-pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;margin-top:22px;align-items:center}
+.aa-pied p{max-width:40em;color:rgba(244,237,224,.86)}
+@media(max-width:940px){.aa-tete{grid-template-columns:1fr}.compare{aspect-ratio:4/4.2}.compare.port{aspect-ratio:571/652}}
+
+/* Le duo */
+.passage{display:grid;place-items:center;padding:30px clamp(14px,1.6vw,26px)}
+.ovale{position:relative;width:min(100%,480px);aspect-ratio:300/415;--p:0}
+.ovale .a1{inset:-13px}
+.ovale .cadre{position:absolute;inset:0;border-radius:999px;background:#f4f4f1}
+.ovale img{position:absolute;inset:0}
+.ovale .lieu{clip-path:inset(0 0 0 calc(100% - var(--p)*100%))}
+.ovale b{position:absolute;top:0;bottom:0;left:calc(100% - var(--p)*100%);width:4px;margin-left:-2px;background:var(--feu)}
+.ovale.main .lieu{transition:clip-path 1.3s var(--net)}.ovale.main b{transition:left 1.3s var(--net)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr) minmax(0,1fr);gap:clamp(8px,1.2vw,18px);margin-inline:clamp(8px,1.2vw,18px)}
+.duo article{border-radius:clamp(28px,4vw,56px);padding:clamp(20px,2.2vw,34px);display:flex;flex-direction:column;gap:clamp(20px,2.2vw,32px)}
+.duo .a{background:var(--papier)}
+.duo .f{background:var(--encre);color:var(--papier)}
+.duo article .cadre{aspect-ratio:16/11;border-radius:clamp(18px,2vw,28px)}
+.duo .qui{display:flex;align-items:center;gap:clamp(12px,1.3vw,20px)}
+.duo .portrait{flex:none;width:clamp(84px,7.6vw,128px);aspect-ratio:4/5;object-fit:cover;border-radius:999px}
+.duo h2{font-size:clamp(2.1rem,3.7vw,4rem)}
+.duo h2 b{font-weight:800;color:var(--feu)}
+.duo p{max-width:29em;font-size:1.08rem}
+.duo ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.duo li{padding:.55em 1em;border-radius:999px;border:1.5px solid currentColor;font-size:.93rem;font-weight:500}
+.duo article>div:last-child{margin-top:auto}
+.ensemble{grid-column:1/-1;border-radius:clamp(28px,4vw,56px);background:var(--grad);padding:clamp(26px,3.4vw,50px) clamp(28px,4.4vw,70px);display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:18px 40px}
+.ensemble h3{font-size:clamp(1.9rem,3.6vw,3.4rem)}
+.ensemble .pill{background:var(--encre);color:var(--papier)}
+.ensemble .pill:hover{background:var(--papier);color:var(--encre)}
+@media(max-width:940px){.duo{grid-template-columns:minmax(0,1fr)}.duo h2{font-size:clamp(2.6rem,9vw,4.6rem)}.ovale{width:min(78%,380px)}.ensemble{grid-template-columns:1fr}}
+
+/* Savoir-faire : quatre missions */
+.missions{margin-top:clamp(30px,4vw,56px);border-top:1.5px solid var(--encre)}
+.mission{border-bottom:1.5px solid var(--encre)}
+.mission>button{width:100%;display:grid;grid-template-columns:clamp(44px,4.6vw,66px) 1fr auto 2.6rem;gap:clamp(14px,2vw,30px);align-items:center;text-align:left;background:none;border:0;cursor:pointer;padding:clamp(16px,2vw,28px) 0}
+.mission .ico{width:clamp(44px,4.6vw,66px);height:auto}
+.mission h3{font-size:clamp(1.6rem,3.6vw,3.4rem);transition:transform .45s var(--doux)}
+.mission>button:hover h3{transform:translateX(14px)}
+.mission .par{font-weight:500;font-size:.95rem;padding:.5em .9em;border-radius:999px;border:1.5px solid var(--trait);white-space:nowrap}
+.plus{width:2.6rem;height:2.6rem;border-radius:50%;border:1.5px solid currentColor;position:relative;transition:background .3s,color .3s,transform .5s var(--doux)}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.5px;background:currentColor;translate:-50% -50%}
+.plus::after{rotate:90deg;transition:rotate .4s var(--doux)}
+[aria-expanded="true"] .plus{background:var(--encre);color:var(--papier)}
+[aria-expanded="true"] .plus::after{rotate:0deg}
+.pli{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--doux)}
+.pli>div{overflow:hidden}
+.pli.ouvert{grid-template-rows:1fr}
+.mission .pli p{max-width:44em;padding:0 0 clamp(18px,2.4vw,30px) calc(clamp(44px,4.6vw,66px) + clamp(14px,2vw,30px));font-size:1.08rem}
+@media(max-width:700px){.mission>button{grid-template-columns:44px 1fr 2.6rem}.mission .par{display:none}.mission .pli p{padding-left:0}}
+
+/* Matières : le nuancier */
+.voeux{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px);align-items:center;padding-block:clamp(60px,8vw,120px) 0;scroll-margin-top:60px}
+.cartes{position:relative;aspect-ratio:1/.92}
+.cartes button{padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in;position:absolute;width:74%;aspect-ratio:1;border-radius:clamp(18px,2.2vw,30px);box-shadow:0 18px 50px rgba(38,36,16,.2);transition:transform .9s var(--doux) .25s}
+.cartes button:first-child{left:0;top:0;transform:rotate(-5deg)}.cartes button:last-child{right:0;bottom:0;transform:rotate(4deg)}
+.js .cartes:not(.vu) button{transform:translate(0,60px) rotate(0)}
+@media(hover:hover){.cartes:hover button{transition-delay:0s}.cartes:hover button:first-child{transform:translate(-4%,-3%) rotate(-9deg)}.cartes:hover button:last-child{transform:translate(4%,3%) rotate(7deg)}}
+.cartes button img{width:100%;height:100%;display:block}
+.loupe.carte{width:min(92vw,calc(100dvh - 116px),900px);background:none;overflow:visible;border-radius:0}.loupe.carte[open]{display:block}.loupe.carte .lp-t{display:none}
+.loupe.carte .lp-v{min-height:0;aspect-ratio:1;border-radius:clamp(20px,3vw,36px)}.loupe.carte .lp-v img{animation:entre .5s var(--doux)}
+.choix{display:none}.loupe.carte .choix{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.choix button{font:600 .95rem/1 var(--texte);padding:.9em 1.3em;border-radius:999px;border:1.5px solid var(--papier);background:none;color:var(--papier);cursor:pointer}.choix button[aria-pressed=true]{background:var(--papier);color:var(--encre)}
+.loupe.carte .lp-f{position:fixed;top:16px;right:16px;background:var(--papier);color:var(--encre)}.loupe.carte[open]{animation-name:none}
+.loupe.carte::backdrop{background:rgba(38,36,16,.88)}
+.voeux small{font-weight:600;color:#A8360A;font-size:.95rem}.voeux h2{font-size:clamp(2.2rem,4.2vw,4rem);margin:12px 0 22px;text-wrap:balance}.voeux p{margin-top:10px;max-width:35em}.voeux .sign{font-weight:600;margin-top:20px}
+@media(max-width:860px){.voeux{grid-template-columns:minmax(0,1fr)}}
+.lire-actu{color:inherit;background:none;border:0;padding:0;font:600 1em var(--texte);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mat-nom{font-weight:600;margin-bottom:16px;color:rgba(244,237,224,.8)}
+.mat-tabs{display:flex;gap:8px;margin-bottom:clamp(30px,4.5vw,64px)}
+.mat-tabs button{flex:1 1 0;display:grid;gap:12px;justify-items:start;align-content:space-between;text-align:left;font:700 clamp(1.02rem,1.3vw,1.25rem)/1.08 var(--titre);font-stretch:84%;padding:16px 18px 18px;min-height:118px;border-radius:24px;border:1.5px solid rgba(244,237,224,.3);background:none;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .4s var(--doux)}
+.mat-tabs button:hover{transform:translateY(-3px);border-color:var(--papier)}
+.mat-tabs button[aria-selected=true]{background:var(--papier);color:var(--encre);border-color:var(--papier)}
+.mat-tabs .ico{width:36px;height:36px}.mat-tabs .ico .k{stroke:currentColor}
+.mat-tabs button[aria-selected=true] .ico path{animation:retrace 1.1s var(--net) both}.mat-tabs button[aria-selected=true] .ico .s{animation-delay:.25s}
+.mat-pan{display:none}.mat-pan.actif{display:block;animation:entre .7s var(--doux) both}
+.mat-tete{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,90px);align-items:start;margin-bottom:clamp(26px,3.4vw,48px)}
+.mat-tete p,.pierre p{color:rgba(244,237,224,.88);max-width:36em}
+.matieres aside{margin-top:20px;padding-top:18px;border-top:1.5px solid rgba(244,237,224,.28)}
+.matieres aside h3{font-size:1.3rem;margin-bottom:6px}.matieres aside p{font-size:.97rem}
+.matieres .note{margin-top:18px;font-size:.92rem;color:rgba(244,237,224,.72)}
+.matieres figure{margin:0}
+.poses{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.5vw,22px)}
+.poses .cadre{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;aspect-ratio:4/5;border-radius:26px;overflow:hidden}
+.poses .cadre img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--doux)}.poses figure:hover img{transform:scale(1.07)}
+.poses figcaption{display:flex;gap:14px;align-items:center;margin-top:14px}.poses h3{font-size:1.25rem}
+.poses svg{width:54px;flex:none;fill:none;stroke:var(--sol-1);stroke-width:1.8;stroke-linejoin:round}
+.poses svg path{stroke-dasharray:1;stroke-dashoffset:0}
+.mat-pan.actif .poses svg path{animation:retrace 1.6s .2s var(--net) both}.poses figure:hover svg path{animation:retrace2 1.1s var(--net) both!important}
+@keyframes retrace2{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.nuancier{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,40px);align-items:stretch}
+.mur-teinte{position:relative;border-radius:var(--r);min-height:320px;background:var(--teinte,#D9A27A);transition:background .7s var(--doux);overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(16px,2vw,26px);gap:12px}
+.mur-teinte::before{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.42;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='450'%3E%3Cfilter id='t' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .014' numOctaves='4' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.9' intercept='-.45'/%3E%3CfeFuncG type='linear' slope='1.9' intercept='-.45'/%3E%3CfeFuncB type='linear' slope='1.9' intercept='-.45'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E") center/cover}
+.mur-teinte>*{position:relative}
+.vrai{flex:none;width:clamp(104px,11vw,168px);background:var(--papier);color:var(--encre);padding:7px 7px 9px;border-radius:20px;text-align:center;font-weight:600;font-size:.82rem;transform:rotate(3deg);transition:transform .5s var(--doux)}
+.mur-teinte:hover .vrai{transform:rotate(0) scale(1.05)}
+.vrai div{position:relative;aspect-ratio:1.05;border-radius:14px;overflow:hidden;margin-bottom:7px}.vrai i{position:absolute;inset:-3%}
+.vrai i.va{animation:taloche .7s var(--net) both}@keyframes taloche{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.mur-teinte .nom{font:800 clamp(2.2rem,5vw,4.6rem)/.9 var(--titre);font-stretch:78%;color:var(--sur-teinte,#262410)}
+.pastilles{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.saison{font-size:1.2rem;margin:20px 0 12px}
+.pastilles button{aspect-ratio:1;border-radius:12px;border:0;padding:0;cursor:pointer;position:relative;overflow:hidden;background:none;transition:transform .3s var(--doux),box-shadow .3s}
+.sw i{position:absolute;inset:-3%;display:block}
+.pastilles button:hover{transform:scale(1.14);z-index:1}
+.pastilles button[aria-pressed=true]{box-shadow:0 0 0 2px var(--encre),0 0 0 4px var(--papier)}
+.pierre{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,90px);align-items:center}
+.pierre .cadre{aspect-ratio:1;border-radius:var(--r)}.pierre h2{margin-bottom:22px}
+.sous{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.sous button{font:600 .95rem/1 var(--texte);padding:.85em 1.15em;border-radius:999px;border:1.5px solid rgba(244,237,224,.4);background:none;cursor:pointer;transition:background .25s,color .25s}
+.sous button[aria-pressed=true]{background:var(--papier);color:var(--encre)}
+.carreaux{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.2vw,32px) clamp(14px,1.8vw,28px)}
+.carreaux h3{font-size:1.06rem;margin-bottom:10px}
+.carreaux .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start}
+.carreaux button,.les button{display:block;width:100%;background:none;border:0;padding:0;text-align:left;cursor:zoom-in;font:500 .84rem/1.25 var(--texte);color:rgba(244,237,224,.86)}
+.carreaux .sw{display:block;position:relative;overflow:hidden;aspect-ratio:257/310;border-radius:10px;margin-bottom:7px;transition:transform .45s var(--doux)}
+.carreaux button:hover .sw{transform:translateY(-5px) scale(1.04)}
+.entree>*{animation:entre .6s var(--doux) both;animation-delay:calc(var(--i)*45ms)}
+.les{display:grid;align-items:start;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.les .le{display:block;overflow:hidden;border-radius:16px;aspect-ratio:257/360;margin-bottom:9px;transform-origin:top}
+.les .le img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--doux)}.les button:hover img{transform:scale(1.08)}
+.les button{font-size:.95rem;font-weight:600}
+.echant{margin-top:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;border-top:1.5px solid rgba(244,237,224,.3);padding-top:clamp(20px,3vw,34px)}
+.echant p{font:700 clamp(1.3rem,2vw,1.85rem)/1.12 var(--titre);font-stretch:82%;max-width:27em}
+.loupe{position:fixed;inset:0;margin:auto;border:0;padding:0;width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:var(--r);background:var(--papier);color:var(--encre)}
+.loupe[open]{display:grid;grid-template-columns:1.1fr .9fr;animation:entre .45s var(--doux)}.loupe::backdrop{background:rgba(38,36,16,.72)}
+.lp-v{position:relative;min-height:min(520px,60vh);overflow:hidden}.lp-v i{position:absolute;inset:-2%}.lp-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lp-t{padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px}
+.lp-t h3{font-size:clamp(2rem,4vw,3.2rem);line-height:.95}.lp-t small{font-weight:600;color:#B23A0C}.lp-t p:empty{display:none}.lp-l{font-weight:600;font-size:.95rem}.lp-l[hidden],.lp-a[hidden]{display:none}
+.lp-f{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--encre);color:var(--papier);cursor:pointer;font-size:1rem}
+.loupe.mot .lp-v{min-height:0;aspect-ratio:1;align-self:start}.loupe.mot h3{font-size:1.9rem;line-height:1.05}.loupe.mot .lp-t p{font-size:.97rem;white-space:pre-line}
+@media(max-width:940px){
+ .mat-tabs{overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding:4px var(--pad)}.mat-tabs button{flex:0 0 148px;min-height:112px}
+ .mat-tete,.nuancier,.pierre{grid-template-columns:minmax(0,1fr)}.poses{grid-template-columns:1fr 1fr}.poses figcaption{gap:10px}.poses svg{width:38px}.poses h3{font-size:1.05rem}
+ .carreaux{grid-template-columns:1fr 1fr}.les{grid-template-columns:repeat(3,1fr)}.mur-teinte{min-height:240px}
+}
+@media(max-width:640px){.loupe[open]{grid-template-columns:1fr}.lp-v{min-height:0;aspect-ratio:1/1}}
+@media(max-width:480px){.carreaux h3{font-size:.95rem;min-height:2.3em;display:flex;align-items:flex-end}.carreaux button{font-size:.74rem;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}}
+
+/* Méthode */
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,56px);margin-top:clamp(34px,4.5vw,64px);position:relative;padding:0;list-style:none}
+.etapes::before{content:"";position:absolute;top:13px;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--net)}
+.etapes.vu::before{transform:scaleX(1)}
+.etapes li{padding-top:50px;position:relative}
+.etapes li::before{content:"";position:absolute;top:2px;left:0;width:22px;height:22px;border-radius:50%;border:3px solid var(--feu);background:var(--sable)}
+.etapes h3{font-size:clamp(1.8rem,3vw,3rem)}
+.etapes .ico{width:clamp(64px,6.4vw,92px);height:auto;margin-bottom:16px}
+.etapes p{margin-top:12px;color:rgba(38,36,16,.8);max-width:24em}
+@media(max-width:860px){.etapes{grid-template-columns:1fr;gap:30px}.etapes::before{top:0;bottom:0;left:10px;right:auto;width:2px;height:auto;transform:scaleY(0);transform-origin:top;background:linear-gradient(var(--sol-1),var(--sol-2))}.etapes.vu::before{transform:scaleY(1)}.etapes li{padding:0 0 0 48px}}
+
+/* Questions */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,90px);margin-top:clamp(56px,7vw,100px)}
+.faq h2{font-size:clamp(2.4rem,5.4vw,5rem)}
+.faq .q{border-bottom:1.5px solid var(--trait)}
+.faq .q:first-child{border-top:1.5px solid var(--trait)}
+.faq .q>button{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;text-align:left;background:none;border:0;cursor:pointer;padding:20px 0;font:600 1.12rem/1.3 var(--texte)}
+.faq .plus{flex:none;width:2.2rem;height:2.2rem}
+.faq .pli p{padding:0 3.4rem 22px 0;color:rgba(38,36,16,.84)}
+@media(max-width:940px){.faq{grid-template-columns:1fr}}
+
+/* Avis */
+.avis{margin-top:clamp(56px,7vw,100px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,3vw,50px);align-items:center;border:1.5px dashed var(--encre);border-radius:var(--r);padding:clamp(24px,3.4vw,50px)}
+.avis h3{font-size:clamp(2rem,3.4vw,3.2rem)}
+.avis .manque{font-weight:600;background:var(--encre);color:var(--papier);display:inline-block;padding:.35em .8em;border-radius:8px;font-size:.9rem;margin-bottom:14px}
+.avis p{max-width:34em}
+@media(max-width:860px){.avis{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,90px)}
+.coord{margin-top:clamp(26px,3vw,44px);display:grid;gap:2px}
+.coord a{font:800 clamp(1.8rem,3.2vw,3rem)/1.1 var(--titre);font-stretch:80%;text-decoration:none;width:fit-content;background:linear-gradient(var(--feu),var(--feu)) 0 100%/0 2px no-repeat;transition:background-size .35s}
+.coord a:hover{background-size:100% 2px}
+.coord small{font-size:.92rem;color:rgba(244,237,224,.7);margin-top:14px}
+.zones{margin-top:26px;color:rgba(244,237,224,.8);max-width:27em}
+form{display:grid;gap:14px}
+form label{display:grid;gap:7px;font-size:.92rem;font-weight:500}
+form .large{grid-column:1/-1}
+input:not([type=range]),select,textarea{font:400 1rem/1.3 var(--texte);padding:1em 1.1em;border-radius:18px;border:1.5px solid rgba(244,237,224,.35);background:rgba(244,237,224,.06);color:var(--papier);width:100%}
+.fichiers small{opacity:.72;font-weight:400}input[type=file]{padding:.8em 1em}input[type=file]::file-selector-button{font:600 .9rem var(--texte);border:0;border-radius:999px;padding:.6em 1em;margin-right:1em;background:var(--papier);color:var(--encre);cursor:pointer}
+select option{color:var(--encre)}
+textarea{min-height:120px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(244,237,224,.5)}
+input:not([type=range]):focus,select:focus,textarea:focus{border-color:var(--feu);outline:none;background:rgba(244,237,224,.1)}
+form .pill{justify-self:start;border:0}
+.retour,.mention{grid-column:1/-1;font-size:.9rem;color:rgba(244,237,224,.72)}
+.retour{font-weight:600;color:var(--papier);min-height:1.5em}
+@media(max-width:940px){.contact{grid-template-columns:1fr}}
+
+/* Pied */
+footer{padding:clamp(50px,6vw,90px) 0 0;overflow:hidden}
+.pied-haut{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,5vw,80px);align-items:center}
+.pied-haut img{width:clamp(120px,13vw,190px)}
+.pied-haut p{font:700 clamp(1.5rem,2.8vw,2.6rem)/1.05 var(--titre);font-stretch:82%;max-width:18em}
+.pied-liens{display:grid;gap:6px;font-weight:500}
+.pied-liens a{text-decoration:none}
+.pied-liens a:hover{text-decoration:underline}
+.pied-bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;font-size:.92rem;margin-top:clamp(30px,4vw,56px);padding-top:18px;border-top:1.5px solid var(--trait)}
+.pied-bas a{text-decoration:none;margin-left:1.4em}
+.geant{font:800 clamp(5rem,27vw,31rem)/.8 var(--titre);font-stretch:75%;letter-spacing:-.02em;white-space:nowrap;text-align:center;margin-top:clamp(16px,2.4vw,30px);transform:translateY(.1em);color:var(--encre)}
+@media(max-width:860px){.pied-haut{grid-template-columns:1fr}}
+.maquette{position:fixed;right:10px;bottom:10px;z-index:95;font:600 .72rem/1 var(--texte);opacity:.88;background:var(--encre);color:var(--papier);padding:.7em 1em;border-radius:999px}
+
+/* Icônes : se tracent à l'arrivée, puis au survol */
+.ico{display:block;overflow:visible}
+.ico path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.ico .k{stroke:currentColor}.ico .s{stroke:url(#gi);stroke-width:2.4}
+.js .ap .ico path{stroke-dashoffset:1}
+.js .ap.vu .ico path{animation:trace 1.5s calc(var(--d,0s) + .25s) var(--net) forwards}
+.js .ap.vu .ico .s{animation-delay:calc(var(--d,0s) + .85s)}
+@media(hover:hover){.js .mission.vu button:hover .ico path,.js .etapes li.vu:hover .ico path{animation:retrace 1.1s var(--net) both}.js .mission.vu button:hover .ico .s,.js .etapes li.vu:hover .ico .s{animation-delay:.3s}}
+@keyframes retrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* Apparitions */
+.js .ap{opacity:0;transform:translateY(36px);transition:opacity 1s var(--doux),transform 1s var(--doux);transition-delay:var(--d,0s)}
+.js .ap.vu{opacity:1;transform:none}
+.js .voile{clip-path:inset(12% 8% 12% 8% round var(--r));transition:clip-path 1.3s var(--net)}
+.js .voile.vu{clip-path:inset(0 round var(--r))}
+/* Page resserrée */
+.section>h2,.section .tete h2,.aa-tete h2{font-size:clamp(2.5rem,5.4vw,5.2rem)}#savoir-faire .tete br{display:none}
+footer{padding-top:clamp(36px,4vw,56px)}.pied-haut img{width:clamp(96px,8.5vw,128px)}.pied-haut p{font-size:clamp(1.4rem,2.2vw,2.1rem)}.pied-bas{margin-top:26px}.geant{font-size:clamp(5rem,21vw,24rem)}
+form label{align-content:end}
+.section{padding-block:clamp(44px,5.2vw,76px)}.bloc{padding-block:clamp(42px,4.8vw,70px)}
+.voeux{grid-template-columns:.8fr 1.2fr;padding-block:clamp(40px,5vw,72px) 0}.cartes{width:100%;max-width:440px;justify-self:center}.voeux h2{font-size:clamp(2rem,3.5vw,3.3rem);margin:10px 0 14px}
+.suite{background:none;border:0;padding:0;margin-top:10px;font:600 1rem var(--texte);text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:inherit}
+.manifeste{padding-block:clamp(44px,5.4vw,80px)}.manifeste p{font-size:clamp(1.65rem,3.3vw,3.1rem);max-width:25em}.manifeste small{margin-top:18px}
+.duo article{gap:clamp(16px,1.6vw,22px)}.duo article .cadre{aspect-ratio:16/9}.duo .portrait{width:clamp(76px,6.4vw,104px)}.duo h2{font-size:clamp(2rem,3.2vw,3.4rem)}.duo p{font-size:1.02rem}.ovale{width:min(100%,410px)}.passage{padding-block:18px}
+.ensemble{padding-block:clamp(20px,2.2vw,32px)}.ensemble h3{font-size:clamp(1.7rem,2.6vw,2.5rem)}
+@media(min-width:941px){.missions{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,4vw,64px);align-items:start;margin-top:30px}.mission>button{grid-template-columns:48px 1fr 2.6rem;gap:20px;padding:18px 0}.mission .ico{width:48px}.mission h3{font-size:clamp(1.4rem,1.9vw,1.8rem)}.mission .par{display:none}.mission .pli p{padding-left:68px;font-size:1rem}.mission>button:hover h3{transform:translateX(7px)}
+ .faq{grid-template-columns:1fr;gap:24px}#faq{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,4vw,64px);align-items:start}.faq .q{border-top:0!important}}
+.faq{margin-top:clamp(40px,4.6vw,66px)}.faq h2{font-size:clamp(2.2rem,4vw,3.7rem)}.faq .q>button{padding:16px 0;font-size:1.06rem}
+.mat-tabs{margin-bottom:clamp(24px,3vw,42px)}.mat-tabs button{min-height:100px}.mat-tete{margin-bottom:clamp(20px,2.4vw,34px)}.mat-tete h2,.pierre h2{font-size:clamp(2.2rem,4.4vw,4.2rem)}.echant{margin-top:clamp(22px,2.6vw,36px);padding-top:clamp(18px,2vw,26px)}.pierre .cadre{aspect-ratio:5/4}.poses .cadre{aspect-ratio:1}
+.etapes{margin-top:30px}.etapes h3{font-size:clamp(1.6rem,2.3vw,2.2rem)}.etapes .ico{width:clamp(56px,5vw,72px);margin-bottom:10px}.etapes li{padding-top:42px}
+.avis{margin-top:clamp(36px,4vw,58px);padding:clamp(20px,2.4vw,34px)}.avis h3{font-size:clamp(1.7rem,2.5vw,2.4rem)}
+form{grid-template-columns:repeat(6,1fr);gap:12px}form label{grid-column:span 3;gap:5px;min-width:0}form .tiers{grid-column:span 2}form .large{grid-column:1/-1}form>.pill{grid-column:1/-1}
+input:not([type=range]),select,textarea{padding:.8em 1em;border-radius:15px}textarea{min-height:88px}
+@media(max-width:940px){form .tiers:nth-of-type(n){grid-column:span 3}form .tiers.fin{grid-column:1/-1}.duo article .cadre{aspect-ratio:2/1}.ovale{width:min(64%,290px)}.duo article{padding:20px}#savoir-faire .duo article .cadre{aspect-ratio:2.5/1}.duo ul{margin-top:12px}.missions{margin-top:22px}.mission h3{font-size:1.3rem}.etapes{gap:22px!important}.etapes li{padding-top:0}.etapes li .ico{position:static}}
+@media(max-width:860px){.voeux{grid-template-columns:minmax(0,1fr);gap:22px}.cartes{max-width:300px}}
+@media(max-width:480px){.les{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:34vw;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .ap{opacity:1;transform:none}.js .voile{clip-path:none}.manifeste .mot{opacity:1}.bande .file{animation:none}.charge{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="charge" id="charge" aria-hidden="true">
+  <svg viewBox="0 0 405 655">
+    <defs><linearGradient id="gs" x1="0" x2="1"><stop stop-color="#E79A0C"/><stop offset="1" stop-color="#E0421A"/></linearGradient></defs>
+    <rect class="t o" x="36" y="22" width="352" height="612" rx="176" pathLength="1"/>
+    <path class="t f" pathLength="1" d="M66 180A147 147 0 0 1 358 186"/>
+    <path class="t f" pathLength="1" d="M67 470A147 147 0 0 0 358 468"/>
+    <circle class="t f" cx="153" cy="168" r="52" pathLength="1" style="stroke-width:4.4"/>
+    <path class="t m" pathLength="1" d="M81 298H342L212 237L125 298M81 298L163 252M128 298V200M128 252H190M236 252H294V272M262 252L300 278M297 298V354M107 370H315"/>
+    <path class="t m" pathLength="1" d="M128 200C120 180 104 172 92 176M128 200C136 180 152 172 164 176M128 200C116 192 100 194 90 202M128 200C140 192 156 194 166 202"/>
+    <text x="212" y="432" text-anchor="middle" letter-spacing="2">TIKI BUILD</text>
+  </svg>
+</div>
+<svg class="sr" aria-hidden="true"><defs><linearGradient id="gi" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="0"><stop stop-color="#E79A0C"/><stop offset="1" stop-color="#E0421A"/></linearGradient></defs></svg>
+<div class="progres" id="progres"></div>
+
+<header class="nav" id="nav">
+  <a class="marque" href="#haut" aria-label="Tiki Build, retour en haut">TIKI BUILD</a>
+  <nav aria-label="Navigation principale">
+    <ul class="liens">
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#savoir-faire">Savoir-faire</a></li>
+      <li><a href="#matieres">Matière et finition</a></li>
+      <li><a href="#methode">Méthode</a></li>
+    </ul>
+  </nav>
+  <div class="droite">
+    <a class="pill plein" href="#contact">Parlons de votre projet</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="fermer" id="fermer-menu" aria-label="Fermer le menu">✕</button>
+  <nav>
+    <a href="#realisations">Réalisations</a><a href="#savoir-faire">Savoir-faire</a><a href="#matieres">Matière et finition</a><a href="#methode">Méthode</a><a href="#contact">Contact</a>
+  </nav>
+  <p class="bas">Florian <a href="tel:+68987725100">87 72 51 00</a><br>Audrey <a href="tel:+68989574826">89 57 48 26</a></p>
+</div>
+
+<main id="haut">
+  <section class="accueil wrap">
+    <div class="grille">
+      <h1><span class="ligne"><i>De l’idée</i></span><span class="ligne"><i>au lieu<em>.</em></i></span></h1>
+      <div class="fenetre" data-par="-.04">
+        <span class="anneau a1"></span>
+        <div class="cadre" id="scenes">
+          <div class="scene s-metiers"><svg class="chantier" viewBox="0 0 300 415" aria-hidden="true">
+<g class="st" data-s="0"><path class="l fin" pathLength="1" d="M62 306H238V360H62ZM132 306V334M168 360V334H238"/><path class="l feu" pathLength="1" d="M62 372H238M62 367V377M238 367V377M132 334A22 22 0 0 1 110 356"/></g>
+<g class="st" data-s="1"><path class="l" pathLength="1" d="M26 284H274M62 284V200H238V284M132 284V226H168V284M82 222H112V252H82ZM186 222H220V284"/><path class="l" pathLength="1" d="M34 200H266L150 128ZM74 200L112 176"/></g>
+<g class="st" data-s="2"><path class="c" style="--c:#F4EDE0" d="M62 201H238V284H62Z"/><path class="c" style="--c:#B4532F;--w:.15s" d="M34 200H266L150 128Z"/><path class="c" style="--c:#1F6673;--w:.3s" d="M132 284V226H168V284Z"/><path class="c" style="--c:#8FC79A;--w:.42s" d="M82 222H112V252H82ZM186 222H220V284H186Z"/><path class="c" style="--c:#C98B55;--w:.54s" d="M26 284H274V292H26Z"/></g>
+<g class="st" data-s="3"><circle class="l feu" pathLength="1" cx="216" cy="96" r="30"/><path class="l" pathLength="1" d="M46 284C44 246 40 214 46 178M46 178C38 160 24 156 14 162M46 178C52 160 68 156 78 164M46 178C32 172 18 180 12 192M46 178C60 172 74 180 80 190"/><path class="l feu" pathLength="1" d="M204 96L213 105L230 87"/></g></svg></div>
+          <div class="scene s-zone"><svg class="carte" viewBox="0 -22 300 415" role="img" aria-label="Carte de Tahiti et Moorea avec les communes de Papeete, Pirae, Arue, Faa’a, Punaauia et Paea">
+<g class="recif"><path d="M252.7 234.9C257.8 236.7 257.5 239.4 259.3 243.2C261.2 246.9 263.2 252.8 263.6 257.5C263.9 262.2 263.6 267.9 261.5 271.5C259.3 275.1 253.1 278.0 250.5 279.1C248.0 280.2 249.7 278.8 246.3 277.8C242.9 276.8 233.6 274.2 229.9 273.1C226.3 271.9 227.1 273.3 224.5 270.8C221.9 268.3 217.4 262.6 214.5 258.1C211.5 253.7 208.5 248.4 206.9 244.1C205.3 239.9 205.5 234.9 204.8 232.7C204.1 230.5 203.4 231.1 202.7 230.8C201.9 230.5 201.3 230.5 200.5 230.8C199.8 231.1 198.7 231.8 198.1 232.7C197.6 233.6 197.6 235.4 197.2 236.2C196.8 236.9 197.3 236.8 196.0 237.1C194.7 237.5 193.6 236.9 189.6 238.1C185.6 239.3 176.1 243.1 172.0 244.1C168.0 245.1 167.2 244.2 165.4 244.1C163.6 244.0 163.5 244.2 161.1 243.5C158.8 242.8 156.0 240.7 151.4 239.7C146.9 238.6 137.3 237.9 133.8 237.1C130.4 236.3 132.0 238.4 130.5 234.9C129.0 231.4 126.3 219.7 125.1 216.1C123.8 212.6 123.8 214.4 122.9 213.6C122.0 212.8 120.5 212.6 119.6 211.4C118.7 210.1 118.2 207.9 117.5 206.0C116.8 204.0 115.9 201.7 115.4 199.6C114.8 197.5 114.0 197.1 114.1 193.6C114.3 190.1 114.4 182.6 116.3 178.6C118.1 174.6 121.6 171.7 125.1 169.4C128.5 167.1 132.8 166.1 137.2 164.6C141.6 163.2 146.9 161.6 151.4 160.8C156.0 160.0 159.9 159.6 164.5 159.9C169.0 160.1 174.4 160.9 178.7 162.1C183.1 163.3 186.7 165.2 190.5 167.2C194.3 169.2 199.3 172.4 201.4 174.2C203.6 175.9 202.7 176.4 203.6 177.7C204.5 178.9 206.1 180.3 206.9 181.8C207.7 183.3 207.8 184.8 208.1 186.6C208.5 188.4 209.0 188.1 209.0 192.6C209.0 197.1 208.1 209.0 208.1 213.6C208.1 218.2 207.6 217.4 209.0 220.0C210.5 222.6 213.6 227.1 216.9 229.2C220.2 231.2 222.8 231.4 228.7 232.4C234.7 233.3 247.6 233.1 252.7 234.9Z"/><path d="M67.2 150.0C68.4 150.3 69.9 150.7 70.5 151.6C71.1 152.4 71.6 152.2 70.5 155.1C69.4 158.0 66.0 165.0 64.1 168.8C62.3 172.5 61.4 175.3 59.6 177.7C57.8 180.0 55.2 181.9 53.2 182.8C51.3 183.6 50.0 183.3 47.8 182.8C45.5 182.2 42.6 181.0 39.9 179.3C37.2 177.6 33.9 174.9 31.4 172.6C28.9 170.2 26.2 167.5 24.7 165.3C23.3 163.0 22.4 160.9 22.6 159.2C22.8 157.6 24.5 156.5 25.9 155.4C27.4 154.3 29.6 153.3 31.4 152.9C33.2 152.4 35.6 152.4 36.9 152.9C38.1 153.3 38.5 154.5 39.0 155.4C39.5 156.4 39.3 158.1 39.9 158.6C40.4 159.1 41.6 158.7 42.3 158.6C43.1 158.4 43.9 158.0 44.4 157.6C44.9 157.3 44.8 156.9 45.3 156.7C45.9 156.4 47.0 156.3 47.8 156.0C48.5 155.8 49.2 155.4 49.9 155.1C50.6 154.8 51.1 154.2 52.0 154.5C52.9 154.7 54.6 156.9 55.3 156.7C56.0 156.4 55.7 153.9 56.3 152.9C56.8 151.9 57.6 151.1 58.7 150.6C59.8 150.2 61.5 150.1 62.9 150.0C64.3 149.9 65.9 149.7 67.2 150.0Z"/></g><path class="ile" pathLength="1" d="M252.7 234.9C257.8 236.7 257.5 239.4 259.3 243.2C261.2 246.9 263.2 252.8 263.6 257.5C263.9 262.2 263.6 267.9 261.5 271.5C259.3 275.1 253.1 278.0 250.5 279.1C248.0 280.2 249.7 278.8 246.3 277.8C242.9 276.8 233.6 274.2 229.9 273.1C226.3 271.9 227.1 273.3 224.5 270.8C221.9 268.3 217.4 262.6 214.5 258.1C211.5 253.7 208.5 248.4 206.9 244.1C205.3 239.9 205.5 234.9 204.8 232.7C204.1 230.5 203.4 231.1 202.7 230.8C201.9 230.5 201.3 230.5 200.5 230.8C199.8 231.1 198.7 231.8 198.1 232.7C197.6 233.6 197.6 235.4 197.2 236.2C196.8 236.9 197.3 236.8 196.0 237.1C194.7 237.5 193.6 236.9 189.6 238.1C185.6 239.3 176.1 243.1 172.0 244.1C168.0 245.1 167.2 244.2 165.4 244.1C163.6 244.0 163.5 244.2 161.1 243.5C158.8 242.8 156.0 240.7 151.4 239.7C146.9 238.6 137.3 237.9 133.8 237.1C130.4 236.3 132.0 238.4 130.5 234.9C129.0 231.4 126.3 219.7 125.1 216.1C123.8 212.6 123.8 214.4 122.9 213.6C122.0 212.8 120.5 212.6 119.6 211.4C118.7 210.1 118.2 207.9 117.5 206.0C116.8 204.0 115.9 201.7 115.4 199.6C114.8 197.5 114.0 197.1 114.1 193.6C114.3 190.1 114.4 182.6 116.3 178.6C118.1 174.6 121.6 171.7 125.1 169.4C128.5 167.1 132.8 166.1 137.2 164.6C141.6 163.2 146.9 161.6 151.4 160.8C156.0 160.0 159.9 159.6 164.5 159.9C169.0 160.1 174.4 160.9 178.7 162.1C183.1 163.3 186.7 165.2 190.5 167.2C194.3 169.2 199.3 172.4 201.4 174.2C203.6 175.9 202.7 176.4 203.6 177.7C204.5 178.9 206.1 180.3 206.9 181.8C207.7 183.3 207.8 184.8 208.1 186.6C208.5 188.4 209.0 188.1 209.0 192.6C209.0 197.1 208.1 209.0 208.1 213.6C208.1 218.2 207.6 217.4 209.0 220.0C210.5 222.6 213.6 227.1 216.9 229.2C220.2 231.2 222.8 231.4 228.7 232.4C234.7 233.3 247.6 233.1 252.7 234.9Z"/><path class="ile" pathLength="1" d="M67.2 150.0C68.4 150.3 69.9 150.7 70.5 151.6C71.1 152.4 71.6 152.2 70.5 155.1C69.4 158.0 66.0 165.0 64.1 168.8C62.3 172.5 61.4 175.3 59.6 177.7C57.8 180.0 55.2 181.9 53.2 182.8C51.3 183.6 50.0 183.3 47.8 182.8C45.5 182.2 42.6 181.0 39.9 179.3C37.2 177.6 33.9 174.9 31.4 172.6C28.9 170.2 26.2 167.5 24.7 165.3C23.3 163.0 22.4 160.9 22.6 159.2C22.8 157.6 24.5 156.5 25.9 155.4C27.4 154.3 29.6 153.3 31.4 152.9C33.2 152.4 35.6 152.4 36.9 152.9C38.1 153.3 38.5 154.5 39.0 155.4C39.5 156.4 39.3 158.1 39.9 158.6C40.4 159.1 41.6 158.7 42.3 158.6C43.1 158.4 43.9 158.0 44.4 157.6C44.9 157.3 44.8 156.9 45.3 156.7C45.9 156.4 47.0 156.3 47.8 156.0C48.5 155.8 49.2 155.4 49.9 155.1C50.6 154.8 51.1 154.2 52.0 154.5C52.9 154.7 54.6 156.9 55.3 156.7C56.0 156.4 55.7 153.9 56.3 152.9C56.8 151.9 57.6 151.1 58.7 150.6C59.8 150.2 61.5 150.1 62.9 150.0C64.3 149.9 65.9 149.7 67.2 150.0Z"/>
+<text class="nomile" x="172" y="187" text-anchor="middle">Tahiti</text><text class="nomile p" x="43" y="206" text-anchor="middle">Moorea</text><g class="com" data-c="0" style="--i:0"><path pathLength="1" d="M133.5 170.0L112 88"/><circle class="onde" cx="133.5" cy="170.0" r="4"/><circle class="pt" cx="133.5" cy="170.0" r="3.6"/><text x="112" y="81" text-anchor="middle">Papeete</text></g><g class="com" data-c="1" style="--i:1"><path pathLength="1" d="M142.3 167.2L160 66"/><circle class="onde" cx="142.3" cy="167.2" r="4"/><circle class="pt" cx="142.3" cy="167.2" r="3.6"/><text x="160" y="59" text-anchor="middle">Pirae</text></g><g class="com" data-c="2" style="--i:2"><path pathLength="1" d="M150.2 164.9L206 100"/><circle class="onde" cx="150.2" cy="164.9" r="4"/><circle class="pt" cx="150.2" cy="164.9" r="3.6"/><text x="206" y="93" text-anchor="middle">Arue</text></g><g class="com" data-c="3" style="--i:3"><path pathLength="1" d="M121.4 177.3L64 222"/><circle class="onde" cx="121.4" cy="177.3" r="4"/><circle class="pt" cx="121.4" cy="177.3" r="3.6"/><text x="64" y="236" text-anchor="middle">Faa’a</text></g><g class="com" data-c="4" style="--i:4"><path pathLength="1" d="M118.7 193.9L84 260"/><circle class="onde" cx="118.7" cy="193.9" r="4"/><circle class="pt" cx="118.7" cy="193.9" r="3.6"/><text x="84" y="274" text-anchor="middle">Punaauia</text></g><g class="com" data-c="5" style="--i:5"><path pathLength="1" d="M127.2 218.7L122 298"/><circle class="onde" cx="127.2" cy="218.7" r="4"/><circle class="pt" cx="127.2" cy="218.7" r="3.6"/><text x="122" y="312" text-anchor="middle">Paea</text></g></svg></div>
+          <div class="scene s-duo"><figure class="med a"><img data-k="audrey" alt="Portrait d’Audrey"></figure><figure class="med f"><img data-k="florian" alt="Portrait de Florian"></figure><div class="nomd a"><strong aria-label="Audrey"><span aria-hidden="true"><i style="--n:0">A</i><i style="--n:1">u</i><i style="--n:2">d</i><i style="--n:3">r</i><i style="--n:4">e</i><i style="--n:5">y</i></span></strong><u aria-hidden="true"></u><p>Architecture<br>d’intérieur</p></div><div class="nomd f"><strong aria-label="Florian"><span aria-hidden="true"><i style="--n:0">F</i><i style="--n:1">l</i><i style="--n:2">o</i><i style="--n:3">r</i><i style="--n:4">i</i><i style="--n:5">a</i><i style="--n:6">n</i></span></strong><u aria-hidden="true"></u><p>Construction<br>&amp; rénovation</p></div></div>
+        </div>
+        <span class="anneau soleil"></span>
+      </div>
+      <div class="recit" id="recit">
+        <div class="chapitres" role="tablist" aria-label="Présentation de Tiki Build">
+          <button role="tab" id="ch0" aria-controls="pa0" aria-selected="true">Les métiers<i></i></button><button role="tab" id="ch1" aria-controls="pa1" aria-selected="false" tabindex="-1">La zone<i></i></button><button role="tab" id="ch2" aria-controls="pa2" aria-selected="false" tabindex="-1">Le duo<i></i></button>
+          <button type="button" class="pause" id="pause" aria-label="Mettre le défilement en pause"></button>
+        </div>
+        <div class="pans">
+          <div class="pan" role="tabpanel" id="pa0" aria-labelledby="ch0"><p class="gros">Quatre métiers, une seule équipe à Tahiti.</p><ul class="metiers"><li data-s="0"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M6 8H42V40H28M18 40H6V8M6 24H20M28 8V18"/><path class="s" pathLength="1" d="M18 40V30A10 10 0 0 1 28 40M33 26H37V34H33Z"/></svg><span>Architecture d’intérieur et aménagement</span></li><li data-s="1"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M4 27L24 13L44 27H4M10 27V42H38V27M20 42V33H28V42"/><path class="s" pathLength="1" d="M36 15A6 6 0 1 0 30 8"/></svg><span>Construction et agrandissement</span></li><li data-s="2"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M8 8H36V18H8ZM36 13H42V25H24V30M21 30H27V43H21Z"/><path class="s" pathLength="1" d="M10 23V31M15 23V27M31 31V37"/></svg><span>Rénovation de maison et d’espaces intérieurs</span></li><li data-s="3"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M17 9H10V43H38V9H31M17 6H31V13H17ZM25 22H33M25 33H33"/><path class="s" pathLength="1" d="M14 22L17 25L21 19M14 33L17 36L21 30"/></svg><span>Maîtrise d’œuvre et suivi de chantier</span></li></ul></div>
+          <div class="pan" role="tabpanel" id="pa1" aria-labelledby="ch1"><p class="gros">À Tahiti, et ailleurs en Polynésie.</p><ul class="communes"><li><button type="button" data-c="0">Papeete</button></li><li><button type="button" data-c="1">Pirae</button></li><li><button type="button" data-c="2">Arue</button></li><li><button type="button" data-c="3">Faa’a</button></li><li><button type="button" data-c="4">Punaauia</button></li><li><button type="button" data-c="5">Paea</button></li></ul><p>Un projet à Moorea ou sur une autre île ? Précisez l’île et la commune dès le premier échange.</p></div>
+          <div class="pan" role="tabpanel" id="pa2" aria-labelledby="ch2"><p class="gros">Deux interlocuteurs, du croquis aux finitions.</p><p>Architecture d’intérieur, construction et rénovation à Tahiti. Audrey dessine votre projet, Florian le construit, et ils partagent une même vision, de la première idée à la réception du chantier.</p></div>
+        </div>
+        <div class="actions"><a class="pill plein" href="#contact">Parlons de votre projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill discret" href="#realisations">Voir les réalisations</a></div>
+      </div>
+    </div>
+    <p class="actu"><b>Actualité · 30.12.2026</b><span>De belles fêtes et une merveilleuse année 2027 ! Mauruuru et bonne année à toutes les familles du fenua.</span> <a href="#voeux" class="lire-actu">Lire le message</a></p>
+  </section>
+
+  <div class="bande" aria-hidden="true"><div class="file">
+    <span>Qualité</span><span>Écoute</span><span>Durabilité</span><span>Confiance</span><span>Qualité</span><span>Écoute</span><span>Durabilité</span><span>Confiance</span>
+    <span>Qualité</span><span>Écoute</span><span>Durabilité</span><span>Confiance</span><span>Qualité</span><span>Écoute</span><span>Durabilité</span><span>Confiance</span>
+  </div></div>
+  <p class="sr">Qualité, écoute, durabilité, confiance.</p>
+
+  <section class="voeux wrap" id="voeux">
+    <div class="cartes ap" aria-label="Cartes de vœux Tiki Build"><button type="button" data-carte="0" aria-label="Voir la carte Joyeux Noël en grand"><img data-k="voeux" alt="Joyeux Noël et belles fêtes de fin d’année. À toutes les familles du fenua."></button><button type="button" data-carte="1" aria-label="Voir la carte Bonne année en grand"><img data-k="voeux-annee" alt="Bonne année 2027. Mauruuru. À toutes les familles du fenua."></button></div>
+    <div class="ap" style="--d:.12s"><small>Actualité · 30.12.2026</small><h2>De belles fêtes et une merveilleuse année 2027&nbsp;!</h2><p>2026 a été une année de belles rencontres, de défis et de projets auxquels nous avons eu le plaisir de donner vie.</p><button type="button" class="suite" aria-expanded="false">Lire la suite</button><div class="pli"><div><p>Merci à nos clients, partenaires et artisans pour leur confiance et pour tous ces moments partagés.</p><p>Pour 2027, nous vous souhaitons du bonheur, la santé et de nouveaux projets qui vous ressemblent.</p><p>Au plaisir de continuer à imaginer, transformer et construire à vos côtés.</p><p>Mauruuru et bonne année à toutes les familles du fenua !</p></div></div><p class="sign">Florian, Audrey et toute l’équipe TIKI BUILD</p></div>
+  </section>
+
+  <section class="manifeste wrap">
+    <p id="manifeste">Tiki Build imagine et réalise des espaces de vie en harmonie avec leur environnement. De la conception à la réalisation, nous accompagnons chaque projet avec exigence, créativité et engagement, en Polynésie.</p>
+    <small>Conception · Architecture intérieure · Maîtrise d’œuvre · Réalisation</small>
+  </section>
+
+  <section class="section wrap" id="realisations" style="padding-top:0">
+    <div class="tete">
+      <h2 class="ap">Réalisations<em>.</em></h2>
+      <div class="filtres ap" id="filtres" role="group" aria-label="Filtrer les réalisations"></div>
+    </div>
+    <div class="mur" id="mur" tabindex="0" role="region" aria-label="Galerie des réalisations, à faire défiler"></div>
+    <div class="rail"><div class="jauge"><i id="jauge"></i></div><span id="compte" aria-live="polite"></span><button type="button" id="prec" aria-label="Projets précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="suiv" aria-label="Projets suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <section class="bloc sombre" id="avant-apres" data-sombre>
+    <div class="wrap">
+      <div class="aa-tete">
+        <div class="ap">
+          <h2>Avant<em>.</em> Après<em>.</em></h2>
+          <p>Faites glisser le curseur. C’est le même endroit, une fois le chantier terminé.</p>
+        </div>
+        <div class="onglets ap" role="tablist" aria-label="Choisir un chantier" style="--d:.1s">
+          <button role="tab" aria-selected="true" data-i="0">La maison</button>
+          <button role="tab" aria-selected="false" data-i="1">Le claustra</button>
+          <button role="tab" aria-selected="false" data-i="2">La jardinière, côté piscine</button>
+        </div>
+      </div>
+      <div class="vitrine ap" id="compare"></div>
+      <div class="aa-pied">
+        <p id="aa-texte"></p>
+        <button class="pill discret" id="aa-lien" type="button">Voir ce chantier</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="savoir-faire">
+    <div class="wrap tete"><h2 class="ap">Deux savoir-faire. <br>Un projet commun<em>.</em></h2></div>
+    <div class="duo">
+      <article class="a ap">
+        <div class="cadre voile"><img data-k="agence" alt="Plans, nuancier et croquis au feutre posés sur une table en bois" style="object-position:50% 80%"></div>
+        <div class="qui"><img class="portrait" data-k="audrey" alt="Portrait d’Audrey"><h2>Audrey<br><b>dessine.</b></h2></div>
+        <div>
+          <p>Audrey accompagne la conception de vos espaces intérieurs. Elle travaille les volumes, les circulations et les usages pour imaginer un lieu adapté à votre manière de vivre.</p>
+          <ul><li>Agencement</li><li>Volumes &amp; usages</li><li>Matières &amp; finitions</li></ul>
+        </div>
+      </article>
+      <div class="passage ap" id="passage" style="--d:.06s">
+        <div class="ovale">
+          <span class="anneau a1"></span>
+          <div class="cadre"><img data-k="croquis" alt="Illustration au trait de la maison et de sa terrasse en bois"><img class="lieu" data-k="hero" alt="La même maison construite : terrasse en bois, deux fauteuils verts, façade blanche à lames verticales"><b aria-hidden="true"></b></div>
+          <button type="button" class="pill bascule" id="bascule" aria-pressed="false">Revoir le croquis</button>
+        </div>
+      </div>
+      <article class="f ap" style="--d:.12s" data-sombre>
+        <div class="cadre voile"><img data-k="maison-terrasse-08" alt="Terrasse couverte d’une maison de plain-pied, en fin de chantier" style="object-position:50% 42%"></div>
+        <div class="qui"><img class="portrait" data-k="florian" alt="Portrait de Florian"><h2>Florian<br><b>construit.</b></h2></div>
+        <div>
+          <p>Florian prend en charge la construction et la rénovation. Son rôle est de traduire le projet en travaux concrets, en tenant compte de l’existant, des contraintes techniques et du résultat attendu.</p>
+          <ul><li>Construction</li><li>Transformation de l’existant</li><li>Réalisation</li></ul>
+        </div>
+      </article>
+      <div class="ensemble ap">
+        <h3>La maîtrise d’œuvre, ensemble.</h3>
+        <p>Vous avancez avec deux interlocuteurs qui partagent une même vision de votre projet.</p>
+        <a class="pill" href="#contact">Présentez-nous votre projet</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="missions" id="missions">
+        <div class="mission ap"><button aria-expanded="false"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M6 8H42V40H28M18 40H6V8M6 24H20M28 8V18"/><path class="s" pathLength="1" d="M18 40V30A10 10 0 0 1 28 40M33 26H37V34H33Z"/></svg><h3>Architecture d’intérieur et aménagement</h3><span class="par">Audrey</span><span class="plus" aria-hidden="true"></span></button>
+          <div class="pli"><div><p>Audrey conçoit l’agencement des espaces : volumes, circulation, usages, choix des matériaux, couleurs et finitions. Les plans et les visualisations 2D ou 3D permettent de préparer votre projet d’aménagement intérieur à Tahiti et en Polynésie française.</p></div></div></div>
+        <div class="mission ap"><button aria-expanded="false"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M4 27L24 13L44 27H4M10 27V42H38V27M20 42V33H28V42"/><path class="s" pathLength="1" d="M36 15A6 6 0 1 0 30 8"/></svg><h3>Construction et agrandissement</h3><span class="par">Florian</span><span class="plus" aria-hidden="true"></span></button>
+          <div class="pli"><div><p>Florian prépare et réalise les travaux de construction, du gros œuvre aux finitions. Un agrandissement de logement ou une extension de terrasse se définit à partir de l’existant, des contraintes techniques et du périmètre convenu.</p></div></div></div>
+        <div class="mission ap"><button aria-expanded="false"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M8 8H36V18H8ZM36 13H42V25H24V30M21 30H27V43H21Z"/><path class="s" pathLength="1" d="M10 23V31M15 23V27M31 31V37"/></svg><h3>Rénovation de maison et d’espaces intérieurs</h3><span class="par">Audrey &amp; Florian</span><span class="plus" aria-hidden="true"></span></button>
+          <div class="pli"><div><p>Rénover un logement, repenser une salle d’eau ou transformer un espace existant demande de relier conception et réalisation. Tiki Build accompagne les projets de rénovation intérieure, de revêtements et de finitions selon les besoins du chantier.</p></div></div></div>
+        <div class="mission ap"><button aria-expanded="false"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M17 9H10V43H38V9H31M17 6H31V13H17ZM25 22H33M25 33H33"/><path class="s" pathLength="1" d="M14 22L17 25L21 19M14 33L17 36L21 30"/></svg><h3>Maîtrise d’œuvre et suivi de chantier</h3><span class="par">Audrey &amp; Florian</span><span class="plus" aria-hidden="true"></span></button>
+          <div class="pli"><div><p>Audrey et Florian assurent ensemble l’organisation des étapes, la coordination des intervenants et le suivi des travaux jusqu’à leur réception, selon la mission convenue. Un accompagnement pour garder le lien entre votre projet et sa réalisation.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc sombre matieres" id="matieres" data-sombre>
+    <div class="wrap">
+      <p class="mat-nom ap">Matière et finition</p>
+      <div class="mat-tabs ap" role="tablist" aria-label="Choisir une famille de matières" id="mat-tabs"><button role="tab" id="mt-bois" aria-controls="mp-bois" aria-selected="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M6 6H42V42H6Z"/><path class="s" pathLength="1" d="M6 20L24 34L42 20M6 8L24 22L42 8M24 6V42"/></svg>Calepinages bois</button><button role="tab" id="mt-beton" aria-controls="mp-beton" aria-selected="false" tabindex=-1><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M6 30H42V38H6Z"/><path class="s" pathLength="1" d="M14 30V22C14 17 34 17 34 22V30"/></svg>Nuancier et béton ciré</button><button role="tab" id="mt-pierre" aria-controls="mp-pierre" aria-selected="false" tabindex=-1><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M8 34L14 14L30 8L41 20L37 38L18 42Z"/><path class="s" pathLength="1" d="M14 14L24 22L41 20M24 22L18 42"/></svg>Feuille de pierre</button><button role="tab" id="mt-carrelage" aria-controls="mp-carrelage" aria-selected="false" tabindex=-1><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M6 6H42V42H6Z"/><path class="s" pathLength="1" d="M6 18H42M6 30H42M18 6V42M30 6V42"/></svg>Carrelages et mosaïques</button><button role="tab" id="mt-papier" aria-controls="mp-papier" aria-selected="false" tabindex=-1><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M14 6H40V36H14Z"/><path class="s" pathLength="1" d="M14 6C6 6 6 42 14 42C20 42 20 36 20 36M22 28C22 18 32 16 32 16C32 26 22 28 22 28"/></svg>Papiers peints</button></div>
+      <div class="ap" style="--d:.1s">
+      <div class="mat-pan actif" role="tabpanel" id="mp-bois" aria-labelledby="mt-bois">
+        <div class="mat-tete"><h2>Le sens du bois<em>.</em></h2><div><p>Une lame, deux façons de dessiner le sol : en pointe, les joints se rejoignent en V ; à bâtons rompus, les lames rectangulaires s’emboîtent. On compare le motif, la teinte et le sens de pose avant de choisir ce qui convient à la pièce.</p></div></div>
+        <div class="poses"><figure><button type="button" class="cadre" data-z="calepinage-hongrie-clair" data-n="Point de Hongrie clair" data-g="Calepinages bois"><img data-k="calepinage-hongrie-clair" alt="Échantillon clair : les lames coupées en biais se rejoignent en pointe."></button><figcaption><svg viewBox="0 0 64 40" aria-hidden="true"><path pathLength="1" d="M2 4L32 22L62 4M2 13L32 31L62 13M2 22L32 39L62 22M32 2V39"/></svg><h3>Point de Hongrie clair</h3></figcaption></figure><figure><button type="button" class="cadre" data-z="calepinage-chevron-fonce" data-n="Chevron foncé" data-g="Calepinages bois"><img data-k="calepinage-chevron-fonce" alt="Échantillon en bois foncé avec un motif en V ouvert."></button><figcaption><svg viewBox="0 0 64 40" aria-hidden="true"><path pathLength="1" d="M2 4L32 22L62 4M2 13L32 31L62 13M2 22L32 39L62 22M32 2V39"/></svg><h3>Chevron foncé</h3></figcaption></figure><figure><button type="button" class="cadre" data-z="calepinage-baton-rompu-dore" data-n="Bâtons rompus · doré" data-g="Calepinages bois"><img data-k="calepinage-baton-rompu-dore" alt="Échantillon doré : les lames rectangulaires s’emboîtent en zigzag."></button><figcaption><svg viewBox="0 0 64 40" aria-hidden="true"><path pathLength="1" d="M4 26L24 6L30 12L10 32ZM30 12L50 32L44 38L24 18M34 8L40 2L60 22L54 28Z"/></svg><h3>Bâtons rompus · doré</h3></figcaption></figure><figure><button type="button" class="cadre" data-z="calepinage-baton-rompu-naturel" data-n="Bâtons rompus · naturel" data-g="Calepinages bois"><img data-k="calepinage-baton-rompu-naturel" alt="Échantillon de teinte naturelle avec des lames posées à bâtons rompus."></button><figcaption><svg viewBox="0 0 64 40" aria-hidden="true"><path pathLength="1" d="M4 26L24 6L30 12L10 32ZM30 12L50 32L44 38L24 18M34 8L40 2L60 22L54 28Z"/></svg><h3>Bâtons rompus · naturel</h3></figcaption></figure></div>
+        <p class="note">Photos d’échantillons. Les tracés montrent le principe de pose, sans échelle.</p>
+      </div>
+      <div class="mat-pan" role="tabpanel" id="mp-beton" aria-labelledby="mt-beton">
+        <div class="mat-tete"><h2>La couleur n’est que le début<em>.</em></h2><div><p>Sable, terracotta, gris ou vert sourd : le nuancier donne une direction. Le geste de la taloche, la lumière et la finition changent la façon dont on perçoit la teinte.</p><aside><h3>Deux teintes, une vraie lumière.</h3><p>Placez deux échantillons près du bois, du carrelage ou du tissu avec lequel ils vont vivre. Regardez-les dans la pièce, le matin puis en fin de journée, avant de choisir.</p></aside></div></div>
+        <div class="nuancier">
+          <div class="mur-teinte" id="mur-teinte"><span class="nom" id="teinte-nom" aria-live="polite"></span><figure class="vrai"><div><i aria-hidden="true"></i></div><figcaption>L’échantillon réel</figcaption></figure></div>
+          <div><div class="pastilles" id="pastilles" role="group" aria-label="Choisir une teinte de béton ciré"></div>
+          <h3 class="saison">Les 9 teintes du printemps 2026</h3><div class="pastilles" id="pastilles2" role="group" aria-label="Les 9 teintes du printemps 2026"></div></div>
+        </div>
+        <p class="note">45 teintes de béton ciré. Le rendu à l’écran est indicatif : validez la teinte sur un échantillon fini.</p>
+      </div>
+      <div class="mat-pan" role="tabpanel" id="mp-pierre" aria-labelledby="mt-pierre">
+        <div class="pierre">
+          <figure><div class="cadre"><img data-k="feuille-de-pierre" alt="Une main tient une feuille de pierre sombre devant un éventail d’échantillons de différentes teintes."></div><figcaption class="note">Échantillons de feuilles de pierre dans différentes teintes et textures.</figcaption></figure>
+          <div><h2>Le relief change avec la lumière<em>.</em></h2><p>Des gris ardoise aux tons sable et cuivrés, la feuille de pierre présente des nuances qu’une photo ne restitue pas toujours. Regardez un même échantillon de face puis en lumière rasante : le relief ne se lit pas de la même façon.</p>
+          <aside><h3>Comparez-la avec le reste de la pièce.</h3><p>Placez deux échantillons à côté du bois ou du carrelage prévu. Pour un mur, redressez-les et comparez-les dans la lumière de la pièce.</p></aside></div>
+        </div>
+      </div>
+      <div class="mat-pan" role="tabpanel" id="mp-carrelage" aria-labelledby="mt-carrelage">
+        <div class="mat-tete"><h2>Le dessin se joue dans les joints<em>.</em></h2><div><p>Carrés, rectangles ou hexagones : le format donne le rythme, et la pose peut changer le dessin sans changer de couleur. Comparez une pose alignée, décalée ou en chevron dans le nuancier ci-dessous.</p><aside><h3>Comparez aussi la couleur du joint.</h3><p>Un joint proche du carreau laisse la couleur dominer ; un joint contrasté met le motif en évidence. Regardez les deux dans la lumière de la pièce.</p></aside></div></div>
+        <div class="sous" id="sous-c" role="group" aria-label="Choisir une forme de carreau"></div>
+        <div class="carreaux" id="carreaux"></div>
+        <p class="note">Les teintes à l’écran sont indicatives.</p>
+      </div>
+      <div class="mat-pan" role="tabpanel" id="mp-papier" aria-labelledby="mt-papier">
+        <div class="mat-tete"><h2>Un mur suffit à changer la pièce<em>.</em></h2><div><p>Un effet tissé pour réchauffer une pièce, un motif botanique pour souligner un mur ou un dessin graphique pour rythmer un couloir. Comparez les motifs dans la lumière de la pièce, à côté de vos matières.</p></div></div>
+        <div class="sous" id="sous-p" role="group" aria-label="Choisir une famille de papiers peints"></div>
+        <div class="les" id="les"></div>
+      </div>
+      </div>
+      <div class="echant">
+        <p id="echant-t">Tous nos échantillons sont disponibles : vous pouvez les voir, les toucher et les comparer.</p>
+        <a class="pill discret" href="#contact" id="echant-b">Parlons de vos échantillons</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="methode">
+    <h2 class="ap">Construisons votre projet ensemble<em>.</em></h2>
+    <p class="ap" style="max-width:34em;margin-top:18px;font-size:1.12rem">Un projet commence par une conversation. Vos envies, votre manière de vivre et les contraintes du lieu guident la suite.</p>
+    <ol class="etapes" id="etapes">
+      <li class="ap"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M5 8H31V26H17L10 32V26H5Z"/><path class="s" pathLength="1" d="M36 17H43V35H38V41L31 35H20V31"/></svg><h3>Échanger &amp; comprendre</h3><p>Nous faisons le point sur vos besoins. Une visite permet de vérifier l’existant et de préciser les travaux envisagés.</p></li>
+      <li class="ap" style="--d:.12s"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M6 42V14L34 42ZM13 35V30L18 35Z"/><path class="s" pathLength="1" d="M24 20L38 6L43 11L29 25L22 27ZM34 10L39 15"/></svg><h3>Concevoir &amp; définir</h3><p>Nous travaillons les solutions et précisons le périmètre, les matériaux et le budget dans le devis.</p></li>
+      <li class="ap" style="--d:.24s"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="k" pathLength="1" d="M21 27L42 6M35 13L40 18M30 18L34 22"/><path class="s" pathLength="1" d="M24 33A9 9 0 1 1 6 33A9 9 0 1 1 24 33M14 33H16"/></svg><h3>Réaliser &amp; accompagner</h3><p>Nous préparons et suivons les travaux selon la mission convenue, jusqu’aux finitions et à la réception.</p></li>
+    </ol>
+
+    <div class="faq">
+      <h2 class="ap">Avant de nous écrire<em>.</em></h2>
+      <div id="faq"></div>
+    </div>
+
+    <div class="avis ap">
+      <div>
+        <span class="manque">[À COMPLÉTER]</span>
+        <h3>Ce qu’en disent vos clients.</h3>
+      </div>
+      <div>
+        <p>Emplacement réservé à trois vrais avis Google, avec prénom, commune et type de chantier. En attendant, ce bouton envoie vos clients directement sur votre fiche pour en laisser un.</p>
+        <div class="actions"><a class="pill discret" href="https://maps.google.com/maps?cid=973453480555531395" target="_blank" rel="noopener">Laisser un avis sur Google</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc sombre" id="contact" data-sombre>
+    <div class="wrap contact">
+      <div class="ap">
+        <h2>Parlons de votre projet<em>.</em></h2>
+        <div class="coord">
+          <small>Florian, construction et rénovation</small>
+          <a href="tel:+68987725100">87 72 51 00</a>
+          <small>Audrey, architecture d’intérieur</small>
+          <a href="tel:+68989574826">89 57 48 26</a>
+          <small>E-mail</small>
+          <a href="mailto:contact@tiki-build.com">contact@tiki-build.com</a>
+        </div>
+        <p class="zones">Nous nous déplaçons chez nos clients à Tahiti, notamment à Papeete, Punaauia, Faa’a, Pirae, Arue et Paea. Pour un projet ailleurs en Polynésie, précisez l’île et la commune dès le premier échange.</p>
+      </div>
+      <form class="ap" id="form" style="--d:.1s" novalidate>
+        <label>Prénom *<input name="prenom" autocomplete="given-name" required></label>
+        <label>Nom *<input name="nom" autocomplete="family-name" required></label>
+        <label>E-mail *<input name="email" type="email" autocomplete="email" required></label>
+        <label>Téléphone *<input name="tel" type="tel" autocomplete="tel" required></label>
+        <label class="large">Localisation du projet *<input name="lieu" placeholder="Île et commune" required></label>
+        <label>Type de projet *<select name="projet" required><option value="">Choisir</option><option>Construction</option><option>Rénovation</option><option>Architecture intérieure</option><option>Maîtrise d’œuvre</option><option>Projet à définir</option></select></label>
+        <label>Type de bien *<select name="bien" required><option value="">Choisir</option><option>Maison</option><option>Appartement</option><option>Local professionnel</option><option>Terrain</option><option>Autre</option></select></label>
+        <label class="tiers">Surface approximative (m²)<input name="surface" type="number" min="0" inputmode="numeric"></label>
+        <label class="tiers">Budget envisagé (XPF)<input name="budget" inputmode="numeric"></label>
+        <label class="tiers fin">Période souhaitée pour les travaux<input name="periode"></label>
+        <label class="large">Message<textarea name="message"></textarea></label>
+        <label class="large fichiers">Ajouter des plans ou des photos<input name="files" type="file" accept=".jpg,.jpeg,.png,.pdf" multiple><small>JPG, PNG, PDF · 20 Mo au total · 5 fichiers maximum</small></label>
+        <button class="pill plein" type="submit">Envoyer ma demande
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="retour" id="retour" role="status"></p>
+        <p class="mention">Les champs marqués * sont obligatoires. Vos informations servent uniquement à l’étude de votre demande par Tiki Build.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pied-haut">
+      <img data-k="logo" alt="Tiki Build — conception, plans 2D-3D, rénovation, construction" data-par="-.04">
+      <p>Qualité, écoute, durabilité, confiance. Mauruuru.</p>
+      <nav class="pied-liens" aria-label="Pied de page">
+        <a href="#realisations">Réalisations</a><a href="#savoir-faire">Savoir-faire</a><a href="#matieres">Matière et finition</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="pied-bas">
+      <span>Tiki Build · Polynésie française</span>
+      <span><a href="#">Mentions légales</a><a href="#">Gérer les cookies</a><a href="https://tiki-build.com/en/">EN</a></span>
+    </div>
+  </div>
+  <div class="geant" aria-hidden="true">TIKI BUILD</div>
+</footer>
+
+<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-labelledby="f-titre">
+  <div class="haut"><span class="marque">TIKI BUILD</span><button class="pill discret" id="f-fermer" type="button">Fermer ✕</button></div>
+  <div class="corps" id="f-corps"></div>
+</div>
+<dialog class="loupe" id="loupe" aria-labelledby="lp-n"><button class="lp-f" type="button" id="lp-f" aria-label="Fermer">✕</button><div class="lp-v" id="lp-v"></div><div class="lp-t"><small id="lp-g"></small><h3 id="lp-n"></h3><p id="lp-d"></p><a class="pill plein" id="lp-a" href="#contact">Demander cet échantillon</a><a class="lp-l" id="lp-l" target="_blank" rel="noopener">Voir ce papier peint chez Tropicaliving</a></div><div class="choix" id="choix"><button type="button">Joyeux Noël</button><button type="button">Bonne année</button></div></dialog>
+<div class="curseur" id="curseur" aria-hidden="true">Voir</div>
+<div class="maquette">Maquette · proposition de refonte</div>
+
+<script>
+var IMG={"agence": "img/agence.5e333b9f.webp", "audrey": "img/audrey.dfa0f0ce.webp", "bar-apres": "img/bar-apres.f8633c8b.webp", "bar-avant": "img/bar-avant.e4df0eb3.webp", "bar-salle": "img/bar-salle.612e29e5.webp", "bleu-chambre": "img/bleu-chambre.0a8f72bf.webp", "bleu-cuisine": "img/bleu-cuisine.837d906b.webp", "bleu-etageres": "img/bleu-etageres.0525aade.webp", "bleu-salle-eau": "img/bleu-salle-eau.e4eaf0e6.webp", "bois-chambre": "img/bois-chambre.9a13e292.webp", "bois-porte": "img/bois-porte.3d9dd2da.webp", "bois-sejour": "img/bois-sejour.35c2ce99.webp", "calepinage-baton-rompu-dore": "img/calepinage-baton-rompu-dore.50b56a95.webp", "calepinage-baton-rompu-naturel": "img/calepinage-baton-rompu-naturel.c37a3042.webp", "calepinage-chevron-fonce": "img/calepinage-chevron-fonce.9c48882d.webp", "calepinage-hongrie-clair": "img/calepinage-hongrie-clair.8751c1f1.webp", "chambre-banquette": "img/chambre-banquette.42f5ea4d.webp", "chambre-lits": "img/chambre-lits.a8db8d6a.webp", "claustra-apres": "img/claustra-apres.aa727123.webp", "claustra-avant": "img/claustra-avant.b08f6549.webp", "claustra-avant-cote": "img/claustra-avant-cote.dc537815.webp", "claustra-couverture": "img/claustra-couverture.12d2d9d0.webp", "claustra-lecture": "img/claustra-lecture.6f2dd3c8.webp", "coin-cuisine-detail": "img/coin-cuisine-detail.d260dfe4.webp", "coin-cuisine-vue": "img/coin-cuisine-vue.0b72e596.webp", "croquis": "img/croquis.4e162471.webp", "feuille-de-pierre": "img/feuille-de-pierre.134d5206.webp", "florian": "img/florian.f9d8f7d2.webp", "hero": "img/hero.d209aa33.webp", "interieur-jardin-01": "img/interieur-jardin-01.17059fa0.webp", "interieur-jardin-03": "img/interieur-jardin-03.eb7d2171.webp", "interieur-jardin-04": "img/interieur-jardin-04.17ff37d7.webp", "interieur-jardin-05": "img/interieur-jardin-05.c694d8a6.webp", "interieur-jardin-07": "img/interieur-jardin-07.70cfc8b8.webp", "interieur-jardin-08": "img/interieur-jardin-08.4e487bc6.webp", "interieur-jardin-09": "img/interieur-jardin-09.f9b84aa2.webp", "interieur-jardin-11": "img/interieur-jardin-11.15d4804e.webp", "logo": "img/logo.b0d3ac73.png", "maison-aa-01-apres": "img/maison-aa-01-apres.5fbf3809.webp", "maison-aa-01-avant": "img/maison-aa-01-avant.e780730e.webp", "maison-aa-02-apres": "img/maison-aa-02-apres.eb1660c2.webp", "maison-aa-02-avant": "img/maison-aa-02-avant.9a2b6e80.webp", "maison-aa-03-apres": "img/maison-aa-03-apres.2aeb4591.webp", "maison-aa-03-avant": "img/maison-aa-03-avant.2301d4e4.webp", "maison-aa-04-apres": "img/maison-aa-04-apres.9769a408.webp", "maison-aa-04-avant": "img/maison-aa-04-avant.c1fbf6be.webp", "maison-aa-05-apres": "img/maison-aa-05-apres.287497b8.webp", "maison-aa-05-avant": "img/maison-aa-05-avant.fb564ab2.webp", "maison-aa-06-apres": "img/maison-aa-06-apres.73117e03.webp", "maison-aa-06-avant": "img/maison-aa-06-avant.e65b9d61.webp", "maison-aa-07-apres": "img/maison-aa-07-apres.63c72155.webp", "maison-aa-07-avant": "img/maison-aa-07-avant.5bf15c66.webp", "maison-aa-08-apres": "img/maison-aa-08-apres.a36c8121.webp", "maison-aa-08-avant": "img/maison-aa-08-avant.042b1921.webp", "maison-aa-09-apres": "img/maison-aa-09-apres.ed2a55dc.webp", "maison-aa-09-avant": "img/maison-aa-09-avant.7c5fdddb.webp", "maison-aa-10-apres": "img/maison-aa-10-apres.2c4904ee.webp", "maison-aa-10-avant": "img/maison-aa-10-avant.3ea250fd.webp", "maison-aa-11-apres": "img/maison-aa-11-apres.b797db85.webp", "maison-aa-11-avant": "img/maison-aa-11-avant.2461a642.webp", "maison-terrasse-01": "img/maison-terrasse-01.569a64be.webp", "maison-terrasse-04": "img/maison-terrasse-04.53cdcce4.webp", "maison-terrasse-06": "img/maison-terrasse-06.6c2bb9ad.webp", "maison-terrasse-07": "img/maison-terrasse-07.ba1a7754.webp", "maison-terrasse-08": "img/maison-terrasse-08.308bf311.webp", "maison-terrasse-12": "img/maison-terrasse-12.25271b70.webp", "maison-terrasse-14": "img/maison-terrasse-14.a21af836.webp", "maison-terrasse-17": "img/maison-terrasse-17.c3fd62f3.webp", "maison-terrasse-19": "img/maison-terrasse-19.0f9f9909.webp", "maison-terrasse-20": "img/maison-terrasse-20.0862baa7.webp", "niche-apres": "img/niche-apres.69903745.webp", "niche-avant": "img/niche-avant.24849131.webp", "papier-botanic": "img/papier-botanic.3c3fe9e0.webp", "papier-cuadro": "img/papier-cuadro.0883b030.webp", "papier-cupula": "img/papier-cupula.1fbb259b.webp", "papier-edge": "img/papier-edge.093278cc.webp", "papier-esparto-africano": "img/papier-esparto-africano.1c52f07b.webp", "papier-flore": "img/papier-flore.b4d4877a.webp", "papier-honolulu": "img/papier-honolulu.4a5e90e0.webp", "papier-kailua": "img/papier-kailua.e2a8065b.webp", "papier-maui": "img/papier-maui.045735f3.webp", "papier-ovillo": "img/papier-ovillo.061c5682.webp", "papier-pandan-textura": "img/papier-pandan-textura.4f50ab0f.webp", "papier-patchwork": "img/papier-patchwork.29f9b906.webp", "papier-puna": "img/papier-puna.6dbf23dc.webp", "papier-sisal": "img/papier-sisal.24ae3f9b.webp", "papier-strelitzia": "img/papier-strelitzia.c118df3d.webp", "papier-talamanca": "img/papier-talamanca.5f9bd3f4.webp", "papier-tamba": "img/papier-tamba.32d700ea.webp", "papier-tamba-textura-ignis": "img/papier-tamba-textura-ignis.1b4b3a5b.webp", "papier-tasar": "img/papier-tasar.4b66fa2d.webp", "piscine-apres": "img/piscine-apres.499ef882.webp", "piscine-avant": "img/piscine-avant.fb94660a.webp", "terrasse-apres": "img/terrasse-apres.5a7f5d5d.webp", "terrasse-avant": "img/terrasse-avant.248b42b2.webp", "voeux": "img/voeux.981463b1.webp", "voeux-annee": "img/voeux-annee.47c37ebb.webp", "sprite-carrelage": "img/sprite-carrelage.efe7ec4f.webp", "sprite-teinte": "img/sprite-teinte.2009013c.webp"};
+var TEINTES=[{"n": "Nature", "c": "#F5F5F6"}, {"n": "Orage", "c": "#ABBAC1"}, {"n": "Perle", "c": "#CACAC8"}, {"n": "Roche", "c": "#ADAEA9"}, {"n": "Lune", "c": "#D5D6D8"}, {"n": "Écume", "c": "#939BA5"}, {"n": "Fer", "c": "#7F848B"}, {"n": "Galet", "c": "#6C757E"}, {"n": "Graphite", "c": "#5B636D"}, {"n": "Brun noir", "c": "#615F63"}, {"n": "Greige", "c": "#DDD2D4"}, {"n": "Colombin", "c": "#B89FA6"}, {"n": "Bisque", "c": "#EEE0D5"}, {"n": "Quartz rose", "c": "#E9CEBA"}, {"n": "Pêche", "c": "#DBBAA5"}, {"n": "Saumon", "c": "#F8CAB1"}, {"n": "Bonbon", "c": "#E9CBCB"}, {"n": "Mousseline", "c": "#D3A9AD"}, {"n": "Passion", "c": "#D49876"}, {"n": "Brique", "c": "#B37374"}, {"n": "Ficelle", "c": "#E6D7CF"}, {"n": "Lin", "c": "#C7B4AC"}, {"n": "Pétale", "c": "#B1948E"}, {"n": "Macchiato", "c": "#967A6F"}, {"n": "Dune", "c": "#F3EDDF"}, {"n": "Pierre", "c": "#EDE6CC"}, {"n": "Vanille", "c": "#E9E0B8"}, {"n": "Coquillage", "c": "#DEDFD1"}, {"n": "Sable", "c": "#C6C09C"}, {"n": "Givré", "c": "#ADD3B9"}, {"n": "Céladon", "c": "#87ABAA"}, {"n": "Sauge", "c": "#6BA783"}, {"n": "Lilas", "c": "#B3C8E5"}, {"n": "Lavande", "c": "#717FBB"}, {"n": "Nocturne", "c": "#535C83"}, {"n": "Moutarde", "c": "#E2CB6A"}, {"n": "Ombre naturelle", "c": "#E6D4C6"}, {"n": "Latte", "c": "#C9BDBD"}, {"n": "Taupe", "c": "#B2A2A2"}, {"n": "Brut", "c": "#948A8B"}, {"n": "Sahara", "c": "#D2CDBE"}, {"n": "Amande", "c": "#C7CBB4"}, {"n": "Kaki", "c": "#A0A391"}, {"n": "Corail", "c": "#F29E95"}, {"n": "Pétrole", "c": "#6C7886"}];
+var PROJETS=[{"id": "jardin", "cat": "Réalisation", "f": "rea", "t": "Une chambre côté jardin", "cover": "hero", "hero": ["hero", "Façade et terrasse côté jardin"], "d": "La baie vitrée prolonge le coin nuit sur une terrasse en bois, au milieu de la végétation. À l’intérieur, le comptoir relie la cuisine à l’espace de vie. La faïence bleu profond fait écho aux textiles, jusque dans la salle d’eau.", "imgs": [["interieur-jardin-08", "Le couchage ouvert sur la terrasse"], ["interieur-jardin-04", "Coin repas et couchage"], ["interieur-jardin-07", "Vue vers la cuisine"], ["interieur-jardin-03", "Cuisine"], ["interieur-jardin-01", "Salle d’eau"], ["interieur-jardin-05", "Détail des toilettes"], ["interieur-jardin-09", "Le comptoir et la baie vitrée"], ["interieur-jardin-11", "Terrasse en bois"]]},
+ {"id": "maison", "cat": "Réalisation", "f": "rea", "t": "Maison de plain-pied, terrasse couverte", "cover": "maison-terrasse-04", "hero": ["maison-terrasse-04", "Vue d’ensemble"], "grille": true, "d": "De la pièce de vie à la terrasse couverte, les grandes baies relient l’intérieur à l’extérieur. Le carrelage clair aux veines dorées dans le séjour contraste avec les parois foncées et le sol effet bois de la salle d’eau.", "paires": [{"t": "La maison côté jardin", "a": "maison-aa-05-avant", "b": "maison-aa-05-apres", "port": true, "glisse": true}, {"t": "La terrasse couverte", "a": "maison-aa-07-avant", "b": "maison-aa-07-apres", "port": true, "glisse": true}, {"t": "La façade latérale", "a": "maison-aa-04-avant", "b": "maison-aa-04-apres", "port": true, "glisse": true}, {"t": "La façade côté pignon", "a": "maison-aa-06-avant", "b": "maison-aa-06-apres", "port": true, "glisse": true}, {"t": "Le séjour, vers les baies", "a": "maison-aa-02-avant", "b": "maison-aa-02-apres", "port": true, "glisse": true}, {"t": "Le séjour, autre angle", "a": "maison-aa-08-avant", "b": "maison-aa-08-apres", "port": true, "glisse": true}, {"t": "La pièce au sol effet bois", "a": "maison-aa-01-avant", "b": "maison-aa-01-apres", "port": true, "glisse": true}, {"t": "La pièce vue depuis l’entrée", "a": "maison-aa-03-avant", "b": "maison-aa-03-apres", "port": true, "glisse": true}, {"t": "La pièce au carrelage clair", "a": "maison-aa-11-avant", "b": "maison-aa-11-apres", "port": true, "glisse": true}, {"t": "La salle d’eau", "a": "maison-aa-09-avant", "b": "maison-aa-09-apres", "port": true, "glisse": true}, {"t": "Le détail de la douche", "a": "maison-aa-10-avant", "b": "maison-aa-10-apres", "port": true, "glisse": true}], "titre": "Les espaces en images", "imgs": [["maison-terrasse-07", "Pièce de vie"], ["maison-terrasse-08", "Terrasse couverte"], ["maison-terrasse-20", "Salle d’eau"], ["maison-terrasse-01", "Pièce de vie, angle opposé"], ["maison-terrasse-17", "Douche et meuble vasque"], ["maison-terrasse-14", "Pièce au carrelage clair"], ["maison-terrasse-19", "Pièce au sol effet bois"], ["maison-terrasse-06", "Façade et entrée"], ["maison-terrasse-12", "Façade opposée"]]},
+ {"id": "claustra", "cat": "Aménagement extérieur", "f": "ext", "t": "Un claustra en bois pour filtrer les regards", "cover": "claustra-couverture", "hero": ["claustra-couverture", ""], "cta": "Parlons de votre aménagement", "d": "Au-dessus du muret de cette terrasse, des lames de bois orientables permettent de régler l’ouverture d’un geste. Depuis la table, on peut ouvrir la vue sur l’extérieur ou tourner les lames pour gagner en intimité, sans fermer la terrasse.", "paires": [{"a": "claustra-avant", "b": "claustra-apres", "la": "Avant la pose", "lb": "Après la pose", "glisse": true, "oy": "36%"}], "imgs": [["claustra-avant-cote", "Avant la pose, le muret vu de côté"]], "video": {"t": "Les lames en mouvement", "k": "claustra-lecture", "u": "https://tiki-build.com/videos/claustra-orientable.mp4"}},
+ {"id": "jardinieres", "cat": "Rénovation extérieure · Tahiti", "f": "ext", "t": "Une terrasse, deux jardinières.", "cover": "piscine-apres", "hero": ["piscine-apres", ""], "cta": "Parlons de votre aménagement", "d": "Une banquette intégrée côté terrasse, une jardinière basse côté piscine pour garder la vue dégagée.", "paires": [{"t": "Côté terrasse", "a": "terrasse-avant", "b": "terrasse-apres"}, {"t": "Côté piscine", "a": "piscine-avant", "b": "piscine-apres", "glisse": true, "oy": "60%"}]},
+ {"id": "niche", "cat": "Rénovation intérieure", "f": "int", "t": "De la niche au vaisselier.", "cover": "niche-apres", "hero": ["niche-apres", ""], "d": "Une arche claire et des étagères en bois pour la vaisselle du quotidien.", "paires": [{"a": "niche-avant", "b": "niche-apres"}], "note": "Photo avant travaux : cadrage d’origine, personnes masquées."},
+ {"id": "bar", "cat": "Rénovation intérieure", "f": "int", "t": "Un bar qui s’ouvre sur la salle.", "cover": "bar-salle", "hero": ["bar-salle", "Vue d’ensemble"], "d": "Le comptoir se pare de carreaux aux tons naturels et les arches prennent la lumière.", "paires": [{"a": "bar-avant", "b": "bar-apres"}]},
+ {"id": "coin", "cat": "Rénovation intérieure", "f": "int", "t": "Chaque mètre compte.", "cover": "coin-cuisine-vue", "hero": ["coin-cuisine-vue", "Le coin cuisine"], "carre": true, "d": "Un coin cuisine en vert d’eau et une chambre avec banquette intégrée.", "imgs": [["coin-cuisine-detail", "Détail du coin cuisine"], ["chambre-banquette", "La chambre"], ["chambre-lits", "Vue sur les deux lits"]]},
+ {"id": "bleu", "cat": "Rénovation intérieure", "f": "int", "t": "Du bleu dans les détails.", "cover": "bleu-cuisine", "hero": ["bleu-cuisine", "Cuisine"], "carre": true, "d": "Faïence bleue, bois clair et une niche en arche : trois pièces, des matières qui se répondent.", "imgs": [["bleu-etageres", "Étagères"], ["bleu-salle-eau", "Salle d’eau"], ["bleu-chambre", "Chambre"]]},
+ {"id": "bois", "cat": "Rénovation intérieure", "f": "int", "t": "Le bois donne le ton.", "cover": "bois-sejour", "hero": ["bois-sejour", "Séjour"], "carre": true, "d": "Dans le séjour comme dans la chambre, la patine du bois se détache sur les murs clairs.", "imgs": [["bois-porte", "Entrée de la chambre"], ["bois-chambre", "Chambre"]]}];
+var CARRELAGES=[["Carrés et mosaïques", [["Micro-mosaïque · 12 × 12 mm", ["Super Blanc", "Noir", "Vert Foncé"]], ["Mosaïque · 20 × 20 mm", ["Blanc", "Rouge", "Rose"]], ["Cabochons · 35 × 35 mm", ["Super Blanc", "Pistache", "Havane"]], ["50 × 50 mm", ["Noir", "Bleu Foncé", "Ardoise"]], ["70 × 70 mm", ["Taupe", "Jaune", "Vert Australien"]], ["150 × 150 mm", ["Noir", "Blanc", "Vert"]], ["100 × 100 mm", ["Noir", "Bleu Pâle", "Rose"]], ["200 × 200 mm", ["Anthracite", "Rouge", "Café"]]]], ["Rectangles", [["Briquettes 50 × 23,5 mm · alignées", ["Noir", "Gris", "Miel"]], ["100 × 50 mm · alignés", ["Blanc", "Vert Foncé", "Anthracite"]], ["Briquettes 50 × 23,5 mm · décalées", ["Ardoise", "Caramel", "Bleu"]], ["100 × 50 mm · décalés", ["Noir", "Rouge", "Vert Pâle"]], ["Baguettes 150 × 25 mm · alignées", ["Blanc", "Noir", "Vert Foncé"]], ["150 × 50 mm · chevron", ["Super Blanc", "Bleu Nuit", "Pistache"]], ["150 × 50 mm · alignés", ["Noir", "Gris Pâle", "Vanille"]], ["200 × 100 mm · décalés", ["Gris", "Rouge", "Jaune"]]]], ["Hexagones", [["25 mm", ["Super Blanc", "Anthracite", "Rouge"]], ["50 mm", ["Noir", "Blanc", "Vert Foncé"]], ["100 mm", ["Ardoise", "Gris", "Rose"]], ["150 mm", ["Noir", "Super Blanc", "Vert"]]]]];
+var PAPIERS=[["Motifs botaniques", [["Kailua", "papier-kailua", "https://www.tropicaliving.pf/shop/81500-kailua-papier-peint-606?category=101"], ["Maui", "papier-maui", "https://www.tropicaliving.pf/shop/maui-papier-peint-605?category=101"], ["Botanic", "papier-botanic", "https://www.tropicaliving.pf/shop/botanic-papier-peint-692?category=101"], ["Strelitzia", "papier-strelitzia", "https://www.tropicaliving.pf/shop/strelitzia-papier-peint-690?category=101"], ["Flore", "papier-flore", "https://www.tropicaliving.pf/shop/flore-papier-peint-716?category=101"], ["Honolulu", "papier-honolulu", "https://www.tropicaliving.pf/shop/honolulu-papier-peint-363?category=101"]]], ["Effets tissés", [["Sisal", "papier-sisal", "https://www.tropicaliving.pf/shop/26700-sisal-papier-peint-722?category=101"], ["Esparto Africano", "papier-esparto-africano", "https://www.tropicaliving.pf/shop/18946-esparto-africano-papier-peint-723?category=101"], ["Puna", "papier-puna", "https://www.tropicaliving.pf/shop/81545-puna-papier-peint-719?category=101"], ["Pandan Textura", "papier-pandan-textura", "https://www.tropicaliving.pf/shop/pandan-textura-papier-peint-604?category=101"], ["Tasar", "papier-tasar", "https://www.tropicaliving.pf/shop/72025-tasar-papier-peint-721?category=101"], ["Ovillo", "papier-ovillo", "https://www.tropicaliving.pf/shop/63542-ovillo-papier-peint-715?category=101"], ["Talamanca", "papier-talamanca", "https://www.tropicaliving.pf/shop/talamanca-papier-peint-720?category=101"]]], ["Motifs graphiques", [["Cuadro", "papier-cuadro", "https://www.tropicaliving.pf/shop/49547-cuadro-papier-peint-727?category=101"], ["Patchwork", "papier-patchwork", "https://www.tropicaliving.pf/shop/12050-patchwork-papier-peint-724?category=101"], ["Edge", "papier-edge", "https://www.tropicaliving.pf/shop/64521b-edge-papier-peint-717?category=101"], ["Cupula", "papier-cupula", "https://www.tropicaliving.pf/shop/73561-cupula-papier-peint-718?category=101"], ["Tamba", "papier-tamba", "https://www.tropicaliving.pf/shop/tamba-papier-peint-714?category=101"], ["Tamba Textura Ignis", "papier-tamba-textura-ignis", "https://www.tropicaliving.pf/shop/tamba-textura-ignis-papier-peint-1113?category=101"]]]];
+var FAQ=[
+ ['Quels projets confier à Tiki Build à Tahiti ?','Tiki Build réunit l’architecture d’intérieur, la construction, la rénovation et la maîtrise d’œuvre. Votre demande peut concerner l’aménagement d’un logement, une transformation de l’existant, un agrandissement ou le suivi de travaux. La mission est définie avec vous selon le projet.'],
+ ['Comment préparer une demande pour des travaux de rénovation ?','Indiquez l’île et la commune, le type de bien, la surface approximative, le budget envisagé et la période souhaitée. Des plans ou des photos aident à comprendre l’existant et à préparer le premier échange.'],
+ ['Quelle différence entre architecture intérieure et maîtrise d’œuvre ?','L’architecture d’intérieur concerne la conception des espaces, leurs usages et les choix de matériaux. La maîtrise d’œuvre porte sur l’organisation, la coordination et le suivi du chantier selon la mission convenue. Chez Tiki Build, ces savoir-faire se complètent.'],
+ ['Comment sont définis le périmètre et le budget du projet ?','Le projet commence par un échange sur vos besoins et les contraintes du lieu. Une visite permet de préciser l’existant. Les solutions, les matériaux, le périmètre des travaux et le budget sont ensuite définis dans le devis.'],
+ ['Qui conçoit le projet et qui réalise les travaux ?','Chez TIKI BUILD, Audrey s’occupe de l’architecture d’intérieur : agencement, choix des matières et, selon la mission, plans ou vues 3D. Florian prépare et réalise les travaux de construction et de rénovation. Ils assurent ensemble la maîtrise d’œuvre lorsqu’elle fait partie de la mission.'],
+ ['Où intervient TIKI BUILD ?','Nous nous déplaçons chez nos clients à Tahiti, en Polynésie française, notamment à Papeete, Punaauia, Faa’a, Pirae, Arue et Paea. Pour un projet ailleurs en Polynésie, précisez l’île et la commune dès le premier échange.'],
+ ['Comment demander un devis à TIKI BUILD ?','Utilisez le formulaire de contact pour indiquer la commune, le type de travaux, la surface et le délai souhaité. Si vous avez des plans cotés ou des photos, ajoutez-les. Nous vous indiquons les éléments à préciser avant de chiffrer le périmètre des travaux.']
+];
+
+var doc=document.documentElement,calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+doc.classList.add('js');
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return [].slice.call((c||document).querySelectorAll(s))}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function images(c){$$('img[data-k]',c).forEach(function(i){if(!i.src){i.loading='lazy';i.src=IMG[i.dataset.k]||''}})}
+images();
+
+/* Chargement puis entrée */
+
+/* Accueil : trois chapitres qui s'enchaînent */
+var scenes=$$('.scene'),tabsH=$$('.chapitres [role=tab]'),pans=$$('.pan'),soleil=$('.soleil'),pauseB=$('#pause'),
+    etapesC=$$('.chantier .st'),metiers=$$('.metiers li'),coms=$$('.com'),chips=$$('.communes button'),
+    DUREE=[6000,8500,6500],chap=0,temps=0,avance=!calme,survol=false,visible=true,parti=false,sous=-1,dernierT=0;
+function metier(n){etapesC.forEach(function(g,i){g.classList.toggle('on',i<=n)});metiers.forEach(function(l,i){l.classList.toggle('on',i<=n)})}
+function commune(n){coms.forEach(function(g,i){g.classList.toggle('on',i===n)});chips.forEach(function(b,i){b.classList.toggle('on',i===n)})}
+function chapitre(n,premier){
+  var avant=chap;chap=n;temps=0;sous=-1;
+  tabsH.forEach(function(b,i){b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1;b.style.setProperty('--k',avance?0:1)});
+  pans.forEach(function(p,i){p.classList.toggle('actif',i===n)});
+  scenes.forEach(function(s,i){s.classList.remove('actif','avant','premier');if(i===avant&&i!==n)s.classList.add('avant')});
+  void scenes[n].offsetWidth;scenes[n].classList.add('actif');if(premier)scenes[n].classList.add('premier');
+  if(!premier){soleil.classList.remove('bat');void soleil.offsetWidth;soleil.classList.add('bat')}
+  if(n===0)metier(calme?3:-1);if(n===1)commune(-1);
+}
+function auto(o){avance=o;pauseB.classList.toggle('lire',!o);pauseB.setAttribute('aria-label',o?'Mettre le défilement en pause':'Relancer le défilement');tabsH[chap].style.setProperty('--k',o?temps/DUREE[chap]:1)}
+function battement(t){
+  var dt=Math.min(t-dernierT,100);dernierT=t;
+  if(parti&&visible){
+    if(!(avance&&survol))temps+=dt;
+    var s;
+    if(chap===0){s=Math.min(3,Math.floor((temps-60)/620));if(s!==sous){sous=s;metier(s)}}
+    if(chap===1&&temps>3300&&sous<100){s=Math.min(5,Math.floor((temps-3300)/1000));if(s!==sous){sous=s;commune(s)}}
+    if(avance){tabsH[chap].style.setProperty('--k',Math.min(1,temps/DUREE[chap]).toFixed(3));if(temps>DUREE[chap])chapitre((chap+1)%3)}
+  }
+  requestAnimationFrame(battement);
+}
+tabsH.forEach(function(b,i){
+  b.addEventListener('click',function(){auto(false);chapitre(i)});
+  b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?2:0;if(d){e.preventDefault();var n=(i+d)%3;auto(false);chapitre(n);tabsH[n].focus()}});
+});
+pauseB.onclick=function(){auto(!avance)};
+chips.forEach(function(b,i){function va(){sous=100;commune(i)}b.addEventListener('click',function(){auto(false);va()});b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')va()})});
+['#recit','.fenetre'].forEach(function(s){var z=$(s);z.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')survol=true});z.addEventListener('pointerleave',function(){survol=false});z.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible'))survol=true});z.addEventListener('focusout',function(){survol=false})});
+new IntersectionObserver(function(es){var v=es[es.length-1].isIntersecting;if(v&&!visible&&parti&&avance)chapitre(0);visible=v}).observe($('.fenetre'));
+auto(avance);chapitre(0,true);
+function pret(){$('#charge').classList.add('fini');doc.classList.add('pret');parti=true}
+setTimeout(pret,calme?0:1150);
+if(!calme)requestAnimationFrame(battement);
+
+/* Audrey dessine, Florian construit : le croquis devient photo au défilement */
+var ovale=$('.ovale'),bas=$('#bascule'),main=false,prog1=0;
+function passe(p){prog1=p;ovale.style.setProperty('--p',p.toFixed(3));bas.setAttribute('aria-pressed',p<.5);bas.textContent=p<.5?'Voir le lieu':'Revoir le croquis'}
+function suitDefilement(){if(main)return;var r=ovale.getBoundingClientRect();passe(Math.max(0,Math.min(1,(innerHeight*.72-r.top)/(innerHeight*.62))))}
+if(calme)passe(1);else{addEventListener('scroll',function(){requestAnimationFrame(suitDefilement)},{passive:true});suitDefilement()}
+bas.addEventListener('click',function(){main=true;ovale.classList.add('main');passe(prog1<.5?1:0)});
+
+/* Apparitions */
+var vus=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');vus.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+function observe(c){$$('.ap,.voile,.etapes',c).forEach(function(x){vus.observe(x)})}
+
+/* Manifeste : les mots s'allument au défilement */
+var man=$('#manifeste'),mots=[];
+man.innerHTML=man.textContent.split(' ').map(function(m){return '<span class="mot">'+m+'</span>'}).join(' ');
+mots=$$('.mot',man);
+
+/* Défilement : progression, menu, parallaxe, manifeste */
+var nav=$('#nav'),prog=$('#progres'),sombres=$$('[data-sombre]'),pars=$$('[data-par]'),dernierY=0,tic=false;
+function auDefilement(){
+  tic=false;var y=scrollY,h=doc.scrollHeight-innerHeight;
+  prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+  nav.classList.toggle('cache',y>dernierY&&y>400);dernierY=y;
+  var ny=nav.getBoundingClientRect().bottom-20;
+  nav.classList.toggle('sur-sombre',sombres.some(function(b){var r=b.getBoundingClientRect();return r.top<ny&&r.bottom>ny&&r.left<innerWidth/2+1&&r.right>innerWidth/2}));
+  if(!calme){
+    pars.forEach(function(p){var r=p.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;p.style.translate='0 '+(c*parseFloat(p.dataset.par)).toFixed(1)+'px'});
+    var mr=man.getBoundingClientRect(),k=(innerHeight*.82-mr.top)/(mr.height+innerHeight*.3),n=Math.round(Math.max(0,Math.min(1,k))*mots.length);
+    mots.forEach(function(m,i){m.classList.toggle('vu',i<n)});
+  }
+}
+addEventListener('scroll',function(){if(!tic){tic=true;requestAnimationFrame(auDefilement)}},{passive:true});
+addEventListener('resize',auDefilement);auDefilement();
+
+/* Menu mobile */
+var menu=$('#menu'),burger=$('#burger');
+function ouvreMenu(o){menu.classList.toggle('ouvert',o);burger.setAttribute('aria-expanded',o);doc.classList.toggle('bloque',o);if(o)$('#fermer-menu').focus();else burger.focus()}
+burger.onclick=function(){ouvreMenu(true)};$('#fermer-menu').onclick=function(){ouvreMenu(false)};
+$$('a',menu).forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('ouvert');burger.setAttribute('aria-expanded',false);doc.classList.remove('bloque')})});
+
+/* Comparateur avant / après */
+function comparateur(c,p){
+  c.innerHTML='<img alt="Après les travaux" src="'+IMG[p.b]+'"><img class="avant" alt="Avant les travaux" src="'+IMG[p.a]+'"><span class="etiq g">'+(p.la||'Avant')+'</span><span class="etiq d">'+(p.lb||'Après')+'</span><div class="barre" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" step="0.5" aria-label="Comparer avant et après">';
+  c.classList.toggle('port',!!p.port);c.style.setProperty('--oy',p.oy||'50%');c.style.setProperty('--pos','50%');
+  var r=$('input',c);r.addEventListener('input',function(){c.style.setProperty('--pos',r.value+'%')});return r;
+}
+var vedette=[
+ {p:[4,9,1].map(function(n){return PROJETS[1].paires[n]}),id:'maison',texte:PROJETS[1].d,lien:'Voir les 11 avant / après'},
+ {p:[PROJETS[2].paires[0]],id:'claustra',texte:PROJETS[2].d},
+ {p:[PROJETS[3].paires[1]],id:'jardinieres',texte:PROJETS[3].d}
+],comp=$('#compare'),tabs=$$('.onglets button'),courant=0,glissieres=[];
+function montre(i){courant=i;var v=vedette[i];comp.innerHTML='';comp.classList.toggle('tri',v.p.length>1);
+  glissieres=v.p.map(function(p){var f=el('figure'),c=el('div','compare');f.appendChild(c);if(p.t&&v.p.length>1)f.appendChild(el('figcaption','',p.t));comp.appendChild(f);return comparateur(c,p)});
+  $('#aa-texte').textContent=v.texte;$('#aa-lien').textContent=v.lien||'Voir ce chantier';tabs.forEach(function(t,n){t.setAttribute('aria-selected',n===i)})}
+function balaie(){if(calme)return;var t0=null,g=glissieres;(function pas(t){t0=t0||t;var fin=true;g.forEach(function(r,n){var k=Math.max(0,Math.min((t-t0-n*220)/1800,1));if(k<1)fin=false;if(r.touche)return;var v=50+Math.sin(k*Math.PI*2)*30*(1-k*.25);r.value=v;r.parentNode.style.setProperty('--pos',v+'%')});if(!fin&&g===glissieres)requestAnimationFrame(pas)})(performance.now())}
+comp.addEventListener('pointerdown',function(e){e.target.touche=true});
+tabs.forEach(function(t){t.addEventListener('click',function(){montre(+t.dataset.i);balaie()})});montre(0);
+$('#aa-lien').onclick=function(){ouvre(vedette[courant].id)};
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();balaie()}},{threshold:.35}).observe(comp);
+
+/* Réalisations : mur, filtres, curseur */
+var mur=$('#mur'),curseur=$('#curseur'),filtres=[['tous','Tous'],['rea','Réalisations'],['int','Rénovation intérieure'],['ext','Extérieur']];
+PROJETS.forEach(function(p,i){
+  var b=el('button','projet ap','<div class="cadre"><img loading="lazy" alt="" src="'+IMG[p.cover]+'"></div><small>'+p.cat+'</small><h3>'+p.t+'</h3>');
+  b.type='button';b.dataset.f=p.f;b.style.setProperty('--d',(i%3*.08)+'s');b.setAttribute('aria-label','Voir le projet : '+p.t);
+  b.addEventListener('click',function(){ouvre(p.id)});
+  b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')curseur.classList.add('actif')});
+  b.addEventListener('pointerleave',function(){curseur.classList.remove('actif')});
+  mur.appendChild(b);
+});
+addEventListener('pointermove',function(e){curseur.style.translate=e.clientX+'px '+e.clientY+'px'},{passive:true});
+filtres.forEach(function(f,i){
+  var n=f[0]==='tous'?PROJETS.length:PROJETS.filter(function(p){return p.f===f[0]}).length;
+  var b=el('button','',f[1]+'<sup>'+n+'</sup>');b.type='button';b.setAttribute('aria-pressed',i===0);
+  b.onclick=function(){$$('button',$('#filtres')).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    $$('.projet',mur).forEach(function(c,k){var ok=f[0]==='tous'||c.dataset.f===f[0];c.classList.toggle('sorti',!ok);c.classList.remove('entre');if(ok){void c.offsetWidth;c.classList.add('entre','vu');c.style.animationDelay=(k%4*.05)+'s'}})};
+  $('#filtres').appendChild(b);b.addEventListener('click',function(){mur.scrollTo({left:0});railMaj()});
+});
+function visibles(){return $$('.projet',mur).filter(function(x){return !x.classList.contains('sorti')})}
+function railMaj(){var m=mur.scrollWidth-mur.clientWidth,x=mur.scrollLeft,v=visibles(),g=mur.getBoundingClientRect(),d=v.filter(function(c){var b=c.getBoundingClientRect();return b.left+b.width*.6<g.right}).length;
+  $('#jauge').style.width=Math.max(8,m>4?(x+mur.clientWidth)/mur.scrollWidth*100:100)+'%';$('#compte').textContent=Math.max(1,d)+' / '+v.length;$('#prec').disabled=x<4;$('#suiv').disabled=x>m-4}
+function pousse(s){mur.scrollBy({left:s*mur.clientWidth*.7,behavior:calme?'auto':'smooth'})}
+$('#prec').onclick=function(){pousse(-1)};$('#suiv').onclick=function(){pousse(1)};
+mur.addEventListener('scroll',railMaj,{passive:true});addEventListener('resize',railMaj);railMaj();
+/* glisser à la souris */
+var gl=null;mur.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button===0)gl={x:e.clientX,s:mur.scrollLeft,b:false}});
+addEventListener('pointermove',function(e){if(!gl)return;var d=e.clientX-gl.x;if(Math.abs(d)>6){gl.b=true;mur.style.scrollSnapType='none'}if(gl.b)mur.scrollLeft=gl.s-d});
+addEventListener('pointerup',function(){if(!gl)return;var b=gl.b;gl=null;mur.style.scrollSnapType='';if(b){mur.addEventListener('click',stop,true);setTimeout(function(){mur.removeEventListener('click',stop,true)},60)}});
+function stop(e){e.stopPropagation();e.preventDefault()}
+mur.addEventListener('dragstart',function(e){e.preventDefault()});
+
+/* Fiche projet */
+var feuille=$('#feuille'),corps=$('#f-corps'),retourFocus=null;
+function ouvre(id){
+  var i=PROJETS.findIndex(function(p){return p.id===id}),p=PROJETS[i],s=PROJETS[(i+1)%PROJETS.length];
+  var fig=function(g){return '<figure><div class="cadre"><img alt="'+(g[1]||p.t)+'" data-k="'+g[0]+'"></div>'+(g[1]?'<figcaption>'+g[1]+'</figcaption>':'')+'</figure>'};
+  var h='<div class="intro"><div><span class="cat">'+p.cat+'</span><h2 id="f-titre">'+p.t+'</h2><p>'+p.d+'</p></div>'+fig(p.hero)+'</div>';
+  if(p.paires)h+='<h3 class="soustitre">Avant / après</h3>';
+  if(p.grille)h+='<div class="onze">'+p.paires.map(function(q,n){return '<figure><div class="compare" data-paire="'+n+'"></div><figcaption>'+q.t+'</figcaption></figure>'}).join('')+'</div>';
+  else (p.paires||[]).forEach(function(q,n){
+    h+='<section class="paire">'+(q.t?'<h3>'+q.t+'</h3>':'');
+    if(q.glisse)h+='<div class="compare" data-paire="'+n+'"></div>';
+    else h+='<div class="deux">'+[[q.a,'Avant'],[q.b,'Après']].map(fig).join('')+'</div>';
+    h+='</section>';
+  });
+  if(p.note)h+='<p style="font-size:.92rem;margin:-20px 0 30px;color:rgba(38,36,16,.75)">'+p.note+'</p>';
+  if(p.titre)h+='<h3 class="soustitre">'+p.titre+'</h3>';
+  if(p.imgs)h+='<div class="galerie'+(p.carre?' carre':'')+'">'+p.imgs.map(fig).join('')+(p.video?'<figure><a class="lecture" href="'+p.video.u+'" target="_blank" rel="noopener" aria-label="Ouvrir la vidéo"><div class="cadre"><img alt="" data-k="'+p.video.k+'"></div><span class="jouer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3L21 12L5 21Z"/></svg></span></a><figcaption>'+p.video.t+'</figcaption></figure>':'')+'</div>';
+  h+='<div class="pied"><a class="pill plein" href="#contact" id="f-contact">'+(p.cta||'Parlons de votre projet')+'</a><button class="pill discret" type="button" id="f-suivant">Projet suivant : '+s.t+'</button></div>';
+  corps.innerHTML=h;images(corps);
+  $$('.compare',corps).forEach(function(c){comparateur(c,p.paires[+c.dataset.paire])});
+  $('#f-suivant').onclick=function(){feuille.scrollTo({top:0,behavior:calme?'auto':'smooth'});ouvre(s.id)};
+  $('#f-contact').onclick=function(){ferme()};
+  if(!feuille.classList.contains('ouvert')){retourFocus=document.activeElement;feuille.scrollTop=0;feuille.classList.add('ouvert');doc.classList.add('bloque');curseur.classList.remove('actif');$('#f-fermer').focus()}
+}
+function ferme(){feuille.classList.remove('ouvert');doc.classList.remove('bloque');if(retourFocus)retourFocus.focus({preventScroll:true})}
+$('#f-fermer').onclick=ferme;
+addEventListener('keydown',function(e){if(e.key==='Escape'){if(feuille.classList.contains('ouvert'))ferme();else if(menu.classList.contains('ouvert'))ouvreMenu(false)}});
+
+/* Plis : missions et questions */
+function pli(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.classList.toggle('ouvert',o)})}
+$$('.mission>button,.suite').forEach(pli);$('.suite').addEventListener('click',function(){this.textContent=this.getAttribute('aria-expanded')==='true'?'Replier':'Lire la suite'});
+FAQ.forEach(function(q){var d=el('div','q ap','<button aria-expanded="false"><span>'+q[0]+'</span><span class="plus" aria-hidden="true"></span></button><div class="pli"><div><p>'+q[1]+'</p></div></div>');$('#faq').appendChild(d);pli($('button',d))});
+
+/* Matières : planches d'échantillons (images du site de Tiki Build) */
+var css=el('style');css.textContent='.sp-c{background:url('+IMG['sprite-carrelage']+') 0 0/300% 2000%}.sp-t{background:url('+IMG['sprite-teinte']+') 0 0/900% 500%}';document.head.appendChild(css);
+function posC(r,c){return 'background-position:'+c*50+'% '+(r/19*100)+'%'}
+function posT(i){return 'background-position:'+(i%9*12.5)+'% '+(Math.floor(i/9)*25)+'%'}
+var loupe=$('#loupe');
+function zoom(o){loupe.classList.remove('carte');loupe.classList.toggle('mot',!!o.mot);$('#lp-v').innerHTML=o.v;$('#lp-g').textContent=o.g;$('#lp-n').textContent=o.n;$('#lp-d').textContent=o.d||'';$('#lp-a').hidden=!!o.mot;$('#lp-a').style.display=o.mot?'none':'';var l=$('#lp-l');l.hidden=!o.u;if(o.u)l.href=o.u;loupe.showModal()}
+$('#lp-f').onclick=$('#lp-a').onclick=function(){loupe.close()};loupe.addEventListener('click',function(e){if(e.target===loupe)loupe.close()});
+$$('[data-z]').forEach(function(b){b.onclick=function(){zoom({v:'<img alt="" src="'+IMG[b.dataset.z]+'">',g:b.dataset.g,n:b.dataset.n})}});
+/* cartes de vœux en grand */
+var CV=$$('[data-carte]'),cx=$$('#choix button');
+function carte(i){var s=$('img',CV[i]);loupe.classList.add('carte');$('#lp-n').textContent=s.alt;$('#lp-v').innerHTML='';$('#lp-v').appendChild(s.cloneNode());cx.forEach(function(b,n){b.setAttribute('aria-pressed',n===i)});if(!loupe.open)loupe.showModal()}
+CV.forEach(function(b,i){b.onclick=function(){carte(i)}});cx.forEach(function(b,i){b.onclick=function(){carte(i)}});
+/* onglets */
+var mt=$$('#mat-tabs button');
+function matiere(i,foc){mt.forEach(function(b,n){var o=n===i;b.setAttribute('aria-selected',o);b.tabIndex=o?0:-1;$('#'+b.getAttribute('aria-controls')).classList.toggle('actif',o)});
+  $('#echant-t').textContent=i===4?'Vous souhaitez voir, toucher ou comparer un échantillon ? Contactez-nous pour vérifier sa disponibilité.':'Tous nos échantillons sont disponibles : vous pouvez les voir, les toucher et les comparer.';
+  $('#echant-b').textContent=i===1?'Parlons de vos finitions':'Parlons de vos échantillons';
+  if(foc){mt[i].focus({preventScroll:true})}var z=$('#mat-tabs');if(z.scrollWidth>z.clientWidth)z.scrollTo({left:mt[i].offsetLeft-z.clientWidth/2+74,behavior:calme?'auto':'smooth'})}
+mt.forEach(function(b,i){b.onclick=function(){matiere(i)};b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();matiere((i+d+5)%5,true)}}});
+function sousOnglets(z,noms,f){noms.forEach(function(n,i){var b=el('button','',n);b.type='button';b.onclick=function(){$$('button',z).forEach(function(x){x.setAttribute('aria-pressed',x===b)});f(i)};b.setAttribute('aria-pressed',i===0);z.appendChild(b)});f(0)}
+function relance(c){c.classList.remove('entree');void c.offsetWidth;c.classList.add('entree')}
+/* carrelages */
+sousOnglets($('#sous-c'),CARRELAGES.map(function(g){return g[0]}),function(g){var c=$('#carreaux'),base=CARRELAGES.slice(0,g).reduce(function(s,x){return s+x[1].length},0);c.innerHTML='';
+  CARRELAGES[g][1].forEach(function(f,i){var d=el('div','','<h3>'+f[0]+'</h3><div class="tri"></div>');d.style.setProperty('--i',i);
+    f[1].forEach(function(n,k){var st=posC(base+i,k),b=el('button','','<span class="sw"><i class="sp-c" style="'+st+'"></i></span>'+n);b.type='button';b.onclick=function(){zoom({v:'<i class="sp-c" style="'+st+'"></i>',g:CARRELAGES[g][0],n:n,d:f[0]})};$('.tri',d).appendChild(b)});c.appendChild(d)});relance(c)});
+/* papiers peints */
+sousOnglets($('#sous-p'),PAPIERS.map(function(g){return g[0]}),function(g){var c=$('#les');c.innerHTML='';c.style.setProperty('--n',PAPIERS[g][1].length);
+  PAPIERS[g][1].forEach(function(p,i){var b=el('button','','<span class="le"><img alt="" src="'+IMG[p[1]]+'"></span>'+p[0]);b.type='button';b.style.setProperty('--i',i);b.onclick=function(){zoom({v:'<img alt="" src="'+IMG[p[1]]+'">',g:PAPIERS[g][0],n:p[0],u:p[2]})};c.appendChild(b)});relance(c)});
+/* nuancier de béton ciré : les 45 échantillons de leur nuancier */
+var murT=$('#mur-teinte'),murI=$('i',murT),nomT=$('#teinte-nom'),boutT=[];
+function clair(hex){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*.299+g*.587+b*.114)>150}
+function teinte(i){var t=TEINTES[i];if(nomT.textContent===t.n)return;murI.className='sp-t';murI.style.cssText=posT(i);void murI.offsetWidth;murI.classList.add('va');murT.style.setProperty('--teinte',t.c);murT.style.setProperty('--sur-teinte',clair(t.c)?'#262410':'#F4EDE0');nomT.textContent=t.n;boutT.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)})}
+TEINTES.forEach(function(t,i){var b=el('button','sw','<i class="sp-t" style="'+posT(i)+'"></i>');b.type='button';b.title=t.n;b.setAttribute('aria-label',t.n);b.onclick=function(){teinte(i)};b.onpointerenter=function(e){if(e.pointerType==='mouse')teinte(i)};(i<36?$('#pastilles'):$('#pastilles2')).appendChild(b);boutT.push(b)});
+teinte(TEINTES.findIndex(function(t){return t.n==='Passion'}));
+
+/* Formulaire : maquette, rien n'est envoyé */
+$('#form').addEventListener('submit',function(e){e.preventDefault();$('#retour').textContent='Maquette : le formulaire n’est pas encore relié, rien n’a été envoyé.'});
+observe();
+</script>
+</body>
+</html>
